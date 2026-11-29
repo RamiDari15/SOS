@@ -1,0 +1,91 @@
+{
+  "seoTitle": "Chapter toolkit | Students Organize For Syria",
+  "seoDescription": "Free tools for starting and running a Students Organize For Syria chapter: organizing steps, messaging guide, and printable templates.",
+  "kicker": "Chapter toolkit",
+  "title": "Built for\n*organizers.*",
+  "intro": "Free, public tools for starting and running a Students Organize For Syria chapter: organizing steps, messaging, and printable templates.",
+  "startMenuLabel": "Start a chapter",
+  "startHeading": "From an idea\nto a chapter.",
+  "startBody": "Every chapter starts with students who refuse to stay on the sidelines. These steps get you from first conversation to first meeting.",
+  "steps": [
+    {
+      "title": "Read the organizing guide",
+      "body": "The New Chapter Organizing Guide walks through recognition steps, launch planning, and chapter standards for Students Organize For Syria chapters.",
+      "link": {
+        "label": "Open the organizing guide",
+        "url": "{guide}"
+      }
+    },
+    {
+      "title": "Check the chapter directory",
+      "body": "See whether your campus already has an active chapter to join, or a past chapter you can bring back.",
+      "link": {
+        "label": "Browse chapters",
+        "url": "/chapters"
+      }
+    },
+    {
+      "title": "Find your co-organizers",
+      "body": "A chapter starts with students who refuse to stay on the sidelines. Bring a few friends in early and share the work from day one.",
+      "link": {
+        "label": "",
+        "url": ""
+      }
+    },
+    {
+      "title": "Tell us about your campus",
+      "body": "The start-a-chapter form asks for your name, email, school, state or region, phone number, and why this campus, why now. The national team will follow up with next steps.",
+      "link": {
+        "label": "Start a chapter",
+        "url": "/get-involved?form=chapter#apply"
+      }
+    },
+    {
+      "title": "Hold your first meeting",
+      "body": "Use the meeting agenda and event checklist below to plan your first gathering, then keep notes so the next organizers can pick up where you left off.",
+      "link": {
+        "label": "",
+        "url": ""
+      }
+    }
+  ],
+  "messagingMenuLabel": "Messaging guide",
+  "messagingHeading": "Say it the\nsame way.",
+  "messagingBody": "Use these when you write posts, flyers, emails, event descriptions, or introductions for partners and press.",
+  "nameRules": [
+    {
+      "title": "Full name first",
+      "body": "Write “Students Organize For Syria” on first mention, then “SOS” after that."
+    },
+    {
+      "title": "Capital F",
+      "body": "It is “Organize For Syria,” with a capital F, everywhere: posts, flyers, emails, and slides."
+    },
+    {
+      "title": "Name your chapter clearly",
+      "body": "Pair the full name with your school, for example “Students Organize For Syria at [your school],” so people know you are part of the national network."
+    },
+    {
+      "title": "Official paperwork",
+      "body": "Some forms ask for the legal name or EIN. Legal name: {legalName}. EIN: {ein}. Questions? Email {email}."
+    }
+  ],
+  "missionLabel": "Mission statement · approved, use word for word",
+  "mission": "Students Organize For Syria’s ultimate goal is to effectively mobilize for Syria from within the diaspora. We are committed to sustaining a strong, united student network that honors the Syrian revolution, champions advocacy, and empowers a new generation to take part in rebuilding and shaping Syria’s future.",
+  "descriptionLabel": "Short description · for bios, flyers, and partner emails",
+  "description": "Students Organize For Syria (SOS) is a national, student-led movement rooted in advocacy, solidarity, and action for Syria. SOS grew from two student efforts, Save Our Syrian Freedom at Arizona State University (2012) and Students for Syrian Relief at Yale (2013), into a unified, nationwide student network. Today, SOS chapters give students concrete ways to organize, advocate, mobilize resources, and grow together.",
+  "templatesMenuLabel": "Run the work",
+  "templatesHeading": "Templates you\ncan use tonight.",
+  "templatesBody": "Open a template to print it or save it as a PDF, or download an editable Markdown copy for Google Docs, Word, or Notion.",
+  "brandKitUrl": "https://drive.google.com/drive/folders/1Q4we0qlR2V6HGYaLCv7QgAB-F9Wh6ZFF",
+  "brandMenuLabel": "Brand kit",
+  "brandHeading": "Logos, colors and templates.",
+  "brandButton": "Open the brand kit (Google Drive)",
+  "contactLabel": "Need something else?",
+  "contactHeading": "Ask the\nnational team.",
+  "contactBody": "Looking for a resource that isn’t here, or have a template other chapters should use? Tell us.",
+  "contactButton": {
+    "label": "Contact us",
+    "url": "/contact?topic=toolkit#contact-form"
+  }
+}

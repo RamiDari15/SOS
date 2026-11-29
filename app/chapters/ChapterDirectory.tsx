@@ -3,6 +3,13 @@
 import { useState } from "react";
 import { Arrow } from "../Interior";
 import { activeChapters, chapterHref, displayName, instagramUrl, pastChapters, type Chapter } from "../chapter-data";
+import page from "../../content/pages/chapters.json";
+import { fill, link, linkProps, str } from "../lib/content";
+
+// Words on /chapters come from content/pages/chapters.json (/admin -> Pages -> Chapters page).
+const counts = { active: activeChapters.length, past: pastChapters.length };
+const reviveLink = link(page.reviveLink);
+const emptyLink = link(page.emptyLink);
 
 function initialsFor(name: string) {
   return name.split(/[\s–-]+/).filter(word => !/^(of|the|at|university)$/i.test(word)).map(word => word[0]).join("").slice(0, 3).toUpperCase();
@@ -47,31 +54,31 @@ export function ChapterDirectory() {
   const nothing = active.length === 0 && past.length === 0;
   return <>
     <section className="network" aria-labelledby="network-title">
-      <div className="network-head"><div><p className="overline">{activeChapters.length} active SOS chapters</p><h1 id="network-title"><span>Find your people.</span> <span>Build where you are.</span></h1><p className="network-intro">Every chapter starts with students who refuse to stay on the sidelines. Find an active chapter near you, revive a past one, or begin organizing at your campus.</p></div><button onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? "Play animation" : "Pause animation"}</button></div>
+      <div className="network-head"><div><p className="overline">{fill(str(page.kicker), counts)}</p><h1 id="network-title"><span>{str(page.titleLine1)}</span> <span>{str(page.titleLine2)}</span></h1><p className="network-intro">{fill(str(page.intro), counts)}</p></div><button onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? "Play animation" : "Pause animation"}</button></div>
       <div className={`orbit ${paused ? "paused" : ""}`}>{[...activeChapters, ...activeChapters].map((c, i) => <a key={`${c.name}-${i}`} href={chapterHref(c)} tabIndex={i >= activeChapters.length ? -1 : undefined} aria-hidden={i >= activeChapters.length ? true : undefined}><CampusIcon chapter={c}/><span className="campus-copy"><b>{displayName(c)}</b><small>{c.location}</small></span><Arrow /></a>)}</div>
-      <p className="verification-note">Active Students Organize For Syria chapters across the United States.</p>
+      {str(page.orbitNote) && <p className="verification-note">{str(page.orbitNote)}</p>}
     </section>
     <section className="directory">
       <div className="directory-tools">
-        <div><p className="overline">Find a campus</p><h2>Chapter directory</h2></div>
+        <div><p className="overline">{str(page.directoryLabel)}</p><h2>{str(page.directoryHeading)}</h2></div>
         <div className="directory-controls">
           <div className="status-filter" role="group" aria-label="Filter by chapter status">{filters.map(f => <button key={f.value} type="button" aria-pressed={status === f.value} onClick={() => setStatus(f.value)}>{f.label}</button>)}</div>
-          <label>Search by school or location<input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Try Michigan or Chicago" /></label>
+          <label>{str(page.searchLabel)}<input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={str(page.searchPlaceholder)} /></label>
         </div>
       </div>
 
       {active.length > 0 && <div className="directory-group">
-        <div className="directory-group-head"><h3>Active chapters</h3><span>{active.length} {active.length === 1 ? "chapter" : "chapters"}</span></div>
+        <div className="directory-group-head"><h3>{str(page.activeHeading)}</h3><span>{active.length} {active.length === 1 ? "chapter" : "chapters"}</span></div>
         <div className="directory-grid">{active.map((c, i) => <ChapterCard key={c.name} chapter={c} index={i}/>)}</div>
       </div>}
 
       {past.length > 0 && <div className="directory-group is-past">
-        <div className="directory-group-head"><h3>Past chapters</h3><span>{past.length} {past.length === 1 ? "chapter" : "chapters"}</span></div>
-        <p className="revive-note">These campuses once had SOS chapters that are not active right now. Are you a student at one of them? <a href="/get-involved?form=chapter#apply">Revive the chapter <Arrow /></a></p>
+        <div className="directory-group-head"><h3>{str(page.pastHeading)}</h3><span>{past.length} {past.length === 1 ? "chapter" : "chapters"}</span></div>
+        <p className="revive-note">{str(page.reviveNote)} {reviveLink && <a {...linkProps(reviveLink.url)}>{reviveLink.label} <Arrow /></a>}</p>
         <div className="directory-grid">{past.map((c, i) => <ChapterCard key={c.name} chapter={c} index={i}/>)}</div>
       </div>}
 
-      {nothing && <p className="empty">No matching chapter. <a href="/get-involved?form=chapter#apply">Start one at your school <Arrow /></a></p>}
+      {nothing && <p className="empty">{str(page.emptyText)} {emptyLink && <a {...linkProps(emptyLink.url)}>{emptyLink.label} <Arrow /></a>}</p>}
     </section>
   </>;
 }

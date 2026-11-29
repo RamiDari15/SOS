@@ -42,3 +42,4 @@ next-env.d.ts
 /work/
 *.tsbuildinfo
 art-src/toolkit/dist/
+.dev.vars

@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { PageHero, Shell } from "../Interior";
 import { statementLinkLabel, statements } from "../site-data";
+import page from "../../content/pages/news.json";
+import { Rich, link, linkProps, pad2, str } from "../lib/content";
 
-export const metadata: Metadata = {
-  title: "News & statements | Students Organize For Syria",
-  description: "Official statements and public positions from Students Organize For Syria, newest first.",
-};
+// Page words come from content/pages/news.json (/admin -> Pages -> News page);
+// the statements are /admin -> Lists -> Official statements.
+const b1 = link(page.closingButton);
+const b2 = link(page.closingButton2);
+export const metadata: Metadata = { title: str(page.seoTitle), description: str(page.seoDescription) };
 
-export default function News(){return <Shell active="news"><PageHero index="06" kicker="News & statements" tone="red" title={<>Our voices.<br /><i>On the record.</i></>} intro="Official statements and public positions from Students Organize For Syria, newest first."/><section className="release-archive" id="statements"><div className="section-label"><span>Statements</span>Official statements</div>{statements.map((s,i)=><article data-reveal key={s.title}><time>{s.date}</time><span>{String(i+1).padStart(2,"0")}</span><div><h2>{s.title}</h2><p>{s.summary}</p></div><a className="statement-link" href={s.url} target="_blank" rel="noreferrer" aria-label={`${s.title} — ${statementLinkLabel(s).replace(" ↗","")} (opens in a new tab)`}>{statementLinkLabel(s)}</a></article>)}</section><section className="news-empty"><div><p className="overline">Stay connected</p><h2>Stories from the movement.</h2></div><div><p>Read stories from organizers, chapters, campaigns, and the wider SOS community in the monthly newsletter. Press coverage and the photo archive live on the Media page.</p><div className="news-actions"><a className="pill pill-dark" href="/newsletter">Join the monthly newsletter ↗</a><a className="pill" href="/media">Visit the media archive ↗</a></div></div></section></Shell>}
+export default function News(){return <Shell active="/media"><PageHero index="06" kicker={str(page.kicker)} tone="red" title={str(page.title)} intro={str(page.intro)}/><section className="release-archive" id="statements"><div className="section-label"><span>{str(page.statementsLabel)}</span>{str(page.statementsHeading)}</div>{statements.map((s,i)=><article data-reveal key={s.title}><time>{s.date}</time><span>{pad2(i)}</span><div><h2>{s.title}</h2><p>{s.summary}</p></div><a className="statement-link" href={s.url} target="_blank" rel="noreferrer" aria-label={`${s.title} — ${statementLinkLabel(s).replace(" ↗","")} (opens in a new tab)`}>{statementLinkLabel(s)}</a></article>)}</section><section className="news-empty"><div><p className="overline">{str(page.closingLabel)}</p><h2><Rich text={page.closingHeading}/></h2></div><div><p><Rich text={page.closingBody}/></p><div className="news-actions">{b1 && <a className="pill pill-dark" {...linkProps(b1.url)}>{b1.label} ↗</a>}{b2 && <a className="pill" {...linkProps(b2.url)}>{b2.label} ↗</a>}</div></div></section></Shell>}

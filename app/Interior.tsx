@@ -3,21 +3,29 @@
 import Link from "next/link";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { contactEmail, facebookUrl, instagramProfileUrl } from "./site-settings";
+import site from "../content/site.json";
+import { Rich, arr, isExternal, link, str, type LinkValue } from "./lib/content";
 
 export const Arrow = () => <span aria-hidden="true">↗</span>;
 
-const NAV_ITEMS: { key?: string; href: string; label: string }[] = [
-  { key: "about", href: "/about", label: "About" },
-  { key: "work", href: "/our-work", label: "Our work" },
-  { key: "campaigns", href: "/campaigns", label: "Campaigns" },
-  { key: "chapters", href: "/chapters", label: "Chapters" },
-  { key: "conferences", href: "/conferences", label: "Conferences" },
-  { key: "news", href: "/media", label: "Media" },
-  { key: "newsletter", href: "/newsletter", label: "Newsletter" },
-  { key: "toolkits", href: "/toolkits", label: "Toolkits" },
-  { key: "donate", href: "/donate", label: "Donate" },
-];
+// Header, menu and footer words, links and logos come from content/site.json (/admin -> "Header, menu & footer").
+type NavLink = { label: string; url: string };
+const navLinks = (value: unknown): NavLink[] => arr<LinkValue>(value).map(link).filter((l): l is NavLink => Boolean(l));
+const MENU = navLinks(site.menu);
+const FOOTER_LINKS = navLinks(site.footerLinks);
+const TOP_LINK = link(site.topBar?.link);
+const MENU_BUTTON = link(site.menuButton);
+const HEADER_LOGO = str(site.headerLogo) || "/brand/sos-logo-black.png";
+const FOOTER_LOGO = str(site.footerLogo) || "/brand/sos-english-cream.png";
 
+/** Menu links use a plain <a> for outside sites and Next's <Link> for pages on this site. */
+function NavAnchor({ item, className, onClick, current }: { item: NavLink; className?: string; onClick?: () => void; current?: boolean }) {
+  const children = <>{item.label}{className === "nav-action" && <> <Arrow /></>}</>;
+  if (isExternal(item.url)) return <a className={className} href={item.url} target="_blank" rel="noreferrer" onClick={onClick}>{children}</a>;
+  return <Link className={className} href={item.url} aria-current={current ? "page" : undefined} onClick={onClick}>{children}</Link>;
+}
+
+/** `active` is the menu address to highlight, e.g. "/about". */
 export function Shell({ children, active }: { children: ReactNode; active?: string }) {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -55,29 +63,30 @@ export function Shell({ children, active }: { children: ReactNode; active?: stri
 
   return <div className="site">
     <a className="skip-link" href="#main-content">Skip to content</a>
-    <div className="signal"><span>Students shaping Syria’s future</span><Link href="/get-involved">Join the movement <Arrow /></Link></div>
+    {(str(site.topBar?.text) || TOP_LINK) && <div className="signal">{str(site.topBar?.text) && <span>{str(site.topBar?.text)}</span>}{TOP_LINK && (isExternal(TOP_LINK.url) ? <a href={TOP_LINK.url} target="_blank" rel="noreferrer">{TOP_LINK.label} <Arrow /></a> : <Link href={TOP_LINK.url}>{TOP_LINK.label} <Arrow /></Link>)}</div>}
     <header className="nav-wrap">
-      <Link className="brand" href="/" aria-label="Students Organize For Syria home"><img src="/brand/sos-logo-black.png" width={480} height={279} alt="" /></Link>
+      <Link className="brand" href="/" aria-label="Students Organize For Syria home"><img src={HEADER_LOGO} width={480} height={279} alt="" /></Link>
       <button ref={menuButton} type="button" className="menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="site-nav">{open ? "Close" : "Menu"}</button>
       <nav id="site-nav" className={open ? "nav-open" : ""} aria-label="Main navigation">
-        {NAV_ITEMS.map(item => {
-          const current = item.key !== undefined && active === item.key;
-          return <Link key={item.href} className={current ? "active" : ""} href={item.href} aria-current={current ? "page" : undefined} onClick={close}>{item.label}</Link>;
+        {MENU.map(item => {
+          const current = Boolean(active) && active === item.url;
+          return <NavAnchor key={item.url + item.label} item={item} className={current ? "active" : ""} current={current} onClick={close}/>;
         })}
-        <Link className="nav-action" href="/get-involved" onClick={close}>Take action <Arrow /></Link>
+        {MENU_BUTTON && <NavAnchor item={MENU_BUTTON} className="nav-action" onClick={close}/>}
       </nav>
     </header>
     {/* While the mobile menu is open, the page behind it is inert so focus and screen readers stay in the menu. */}
     <main id="main-content" tabIndex={-1} inert={open || undefined}>{children}</main>
     <footer inert={open || undefined}>
-      <Link className="footer-mark" href="/" aria-label="Students Organize For Syria home"><img src="/brand/sos-english-cream.png" width={900} height={382} alt="" /></Link>
-      <p>Students Organize For Syria<br />Building community power.<br />Shaping what comes next.<br/><a href={`mailto:${contactEmail}`}>{contactEmail}</a><br/><a href={instagramProfileUrl}>Instagram</a> · <a href={facebookUrl}>Facebook</a></p>
-      <nav className="footer-nav" aria-label="Footer"><Link href="/about">About</Link><Link href="/our-work">Our work</Link><Link href="/campaigns">Campaigns</Link><Link href="/chapters">Chapters</Link><Link href="/conferences">Conferences</Link><Link href="/media">Media</Link><Link href="/newsletter">Newsletter</Link><Link href="/toolkits">Toolkits</Link><Link href="/donate">Donate</Link><Link href="/contact">Contact</Link></nav>
-      <div className="footer-meta"><span>© 2026 Students Organize For Syria</span><span>Student-led. Always.</span></div>
+      <Link className="footer-mark" href="/" aria-label="Students Organize For Syria home"><img src={FOOTER_LOGO} width={900} height={382} alt="" /></Link>
+      <p><Rich text={site.footerText}/><br/><a href={`mailto:${contactEmail}`}>{contactEmail}</a><br/><a href={instagramProfileUrl}>Instagram</a> · <a href={facebookUrl}>Facebook</a></p>
+      <nav className="footer-nav" aria-label="Footer">{FOOTER_LINKS.map(item => <NavAnchor key={item.url + item.label} item={item}/>)}</nav>
+      <div className="footer-meta"><span>{str(site.copyright)}</span><span>{str(site.footerTagline)}</span></div>
     </footer>
   </div>;
 }
 
-export function PageHero({ index, kicker, title, intro, tone = "paper" }: { index: string; kicker: string; title: ReactNode; intro: string; tone?: "paper" | "green" | "red" }) {
-  return <section className={`page-hero ${tone}`}><div className="section-label"><span>{index}</span>{kicker}</div><h1>{title}</h1>{intro && <p>{intro}</p>}</section>;
+/** Big page heading. `title` is editor text (Enter = new line, *words* = accent) or ready-made markup. */
+export function PageHero({ index, kicker, title, intro, tone = "paper" }: { index: string; kicker: string; title: ReactNode; intro?: string; tone?: "paper" | "green" | "red" }) {
+  return <section className={`page-hero ${tone}`}><div className="section-label"><span>{index}</span>{kicker}</div><h1>{typeof title === "string" ? <Rich text={title}/> : title}</h1>{intro && <p>{intro}</p>}</section>;
 }

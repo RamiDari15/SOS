@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Arrow, Shell } from "./Interior";
 import { CampusIcon } from "./chapters/ChapterDirectory";
 import { activeChapters, chapterHref, displayName, pastChapters, type Chapter } from "./chapter-data";
+import page from "../content/pages/home.json";
+import { Rich, arr, fill, isExternal, link, linkProps, pad2, plain, str } from "./lib/content";
 
 const heroCampuses = activeChapters.filter(c => c.logo).slice(0, 4);
 const railChapters = [...activeChapters, ...pastChapters];
@@ -13,53 +15,65 @@ function RailCard({ chapter, hidden }: { chapter: Chapter; hidden?: boolean }) {
   return <a className={past ? "is-past" : undefined} href={chapterHref(chapter)} tabIndex={hidden ? -1 : undefined}><CampusIcon chapter={chapter}/><span className="campus-copy"><b>{displayName(chapter)}</b><small>{past ? "Past chapter · Revive it" : chapter.location}</small></span><Arrow /></a>;
 }
 
+// Every word, link and picture below comes from content/pages/home.json (/admin -> Pages -> Home page).
+const hero = page.hero ?? ({} as typeof page.hero);
+const badge = hero.badge ?? ({} as typeof hero.badge);
+const movement = page.movement ?? ({} as typeof page.movement);
+const work = page.work ?? ({} as typeof page.work);
+const chaptersSection = page.chapters ?? ({} as typeof page.chapters);
+const counts = { active: activeChapters.length, past: pastChapters.length };
+const CARD_TONES = ["green", "paper", "red"];
+const heroButton = link(hero.button);
+const pointsLink = link(hero.pointsLink);
+const movementLink = link(movement.link);
+const chaptersButton = link(chaptersSection.button);
+const chaptersLink = link(chaptersSection.link);
+const heroPhoto = str(hero.photo);
+
 export default function Home() {
   return (
     <Shell>
       <section className="hero hero-impact">
-        <div className="impact-photo" aria-hidden="true"><div className="impact-photo-inner"></div><div className="hero-campus-bubbles">{heroCampuses.map(c => <CampusIcon key={c.name} chapter={c}/>)}</div><span className="photo-stamp">{activeChapters.length} active chapters<br/>One connected movement</span></div>
+        <div className="impact-photo" aria-hidden="true"><div className="impact-photo-inner" style={heroPhoto ? { backgroundImage: `linear-gradient(180deg,rgba(27,28,26,.04),rgba(27,28,26,.18)),url(${JSON.stringify(heroPhoto)})` } : undefined}></div><div className="hero-campus-bubbles">{heroCampuses.map(c => <CampusIcon key={c.name} chapter={c}/>)}</div>{str(hero.photoStamp) && <span className="photo-stamp"><Rich text={fill(hero.photoStamp, counts)}/></span>}</div>
         <div className="impact-copy">
-          <div className="hero-eyebrow"><span>Student-led</span><span>Nationwide</span><span>Syria-focused</span></div>
-          <h1 className="hero-logo"><img src="/brand/sos-logo-black-1400.png" width={1400} height={814} alt="SOS: Students Organize For Syria" /></h1>
-          <div className="impact-bottom"><p>We mobilize students to honor the revolution, build solidarity, and empower a new generation to engage in shaping Syria’s future.</p><div><a className="pill pill-green" href="/get-involved?form=member#apply">Join the movement <Arrow /></a><a className="impact-link" href="#chapters">Explore {activeChapters.length} active chapters ↓</a></div></div>
+          <div className="hero-eyebrow">{arr<string>(hero.tags).map(str).filter(Boolean).map(tag => <span key={tag}>{tag}</span>)}</div>
+          <h1 className="hero-logo"><img src={str(hero.logo) || "/brand/sos-logo-black-1400.png"} width={1400} height={814} alt={str(hero.logoAlt) || "SOS: Students Organize For Syria"} /></h1>
+          <div className="impact-bottom"><p>{str(hero.intro)}</p><div>{heroButton && <a className="pill pill-green" {...linkProps(heroButton.url)}>{heroButton.label} <Arrow /></a>}{str(hero.chaptersLink) && <a className="impact-link" href="#chapters">{fill(str(hero.chaptersLink), counts)}</a>}</div></div>
         </div>
-        <a className="impact-badge" href="/get-involved?form=chapter#apply"><span>Bring SOS to your campus</span><b>Start a chapter</b><i>↗</i></a>
-        <div className="impact-proof"><span><b>01</b>Organize campuses</span><span><b>02</b>Advocate for Syria</span><span><b>03</b>Mobilize community</span><a href="/about">Our story <Arrow/></a></div>
+        {link({ label: badge.label, url: badge.url }) && <a className="impact-badge" {...linkProps(str(badge.url))}><span>{str(badge.small)}</span><b>{str(badge.label)}</b><i>↗</i></a>}
+        <div className="impact-proof">{arr<string>(hero.points).map(str).filter(Boolean).map((point, i) => <span key={point}><b>{pad2(i)}</b>{point}</span>)}{pointsLink && <a {...linkProps(pointsLink.url)}>{pointsLink.label} <Arrow/></a>}</div>
       </section>
 
-      <div className="marquee" aria-hidden="true"><div>STUDENT-LED / COMMUNITY-POWERED / SYRIA-FOCUSED / BOLD ENOUGH TO BUILD WHAT COMES NEXT / </div></div>
+      {str(page.ticker) && <div className="marquee" aria-hidden="true"><div>{str(page.ticker)} </div></div>}
 
       <section className="manifesto" id="movement" data-reveal>
-        <div className="section-label"><span>01</span> The movement</div>
-        <p className="manifesto-lead">SOS began with students responding to crisis. Today, we are students <strong>shaping what comes next.</strong></p>
+        <div className="section-label"><span>01</span> {str(movement.label)}</div>
+        <p className="manifesto-lead"><Rich text={movement.lead} bold="strong"/></p>
         <div className="manifesto-grid">
-          <div className="manifesto-art"><img src="/art/olive-branch.jpg" alt="Print of a pale green olive branch across a deep green circle with the words Rooted in memory, growing forward" /></div>
+          {str(movement.image) && <div className="manifesto-art"><img src={str(movement.image)} alt={str(movement.imageAlt)} /></div>}
           <div className="manifesto-copy">
-            <h2>Building power,<br />not just programs.</h2>
-            <p>Students Organize For Syria’s ultimate goal is to effectively mobilize for Syria from within the diaspora. We are committed to sustaining a strong, united student network that honors the Syrian revolution, champions advocacy, and empowers a new generation to take part in rebuilding and shaping Syria’s future.</p>
-            <p>Training, mentorship, and partnerships make our organizers stronger. <b>The movement is the mission.</b></p>
-            <a className="line-link" href="#campaigns">What we’re building <Arrow /></a>
+            <h2><Rich text={movement.heading}/></h2>
+            {arr<string>(movement.paragraphs).filter(p => str(p)).map((p, i) => <p key={i}><Rich text={p}/></p>)}
+            {movementLink && <a className="line-link" {...linkProps(movementLink.url)}>{movementLink.label} <Arrow /></a>}
           </div>
         </div>
       </section>
 
       <section className="campaigns" id="campaigns">
         <div className="campaign-intro" data-reveal>
-          <div className="section-label light"><span>02</span> Our work</div>
-          <p>Our work gives student organizers a clear way to turn attention into action, and action into lasting community power.</p>
+          <div className="section-label light"><span>02</span> {str(work.label)}</div>
+          <p>{str(work.intro)}</p>
         </div>
         <div className="campaign-stack">
-          <article className="campaign-card green" data-reveal><span>Organize</span><h3>Campus<br />power</h3><p>Build chapters that make Syria visible, mobilize peers, and create local action.</p><a href="#chapters" aria-label="Find a campus chapter"><Arrow /></a></article>
-          <article className="campaign-card paper" data-reveal><span>Advocate</span><h3>Change the<br />narrative</h3><p>Center Syrian voices in public conversation and move people from awareness to solidarity.</p><a href="/media" aria-label="Read our statements and press"><Arrow /></a></article>
-          <article className="campaign-card red" data-reveal><span>Sustain</span><h3>Back the<br />organizers</h3><p>Give young leaders the tools, relationships, and pathways to stay in the work.</p><a href="/get-involved" aria-label="Get involved"><Arrow /></a></article>
+          {arr<{ tag?: string; title?: string; body?: string; url?: string; linkName?: string }>(work.cards).filter(c => str(c.title)).map((card, i) => <article key={i} className={`campaign-card ${CARD_TONES[i % CARD_TONES.length]}`} data-reveal><span>{str(card.tag)}</span><h3><Rich text={card.title}/></h3><p>{str(card.body)}</p>{str(card.url) && <a {...linkProps(str(card.url))} aria-label={str(card.linkName) || plain(card.title)}><Arrow /></a>}</article>)}
         </div>
       </section>
 
       <section className="chapter-section" id="chapters">
         <div className="chapter-title" data-reveal>
-          <div className="section-label light"><span>03</span> Across the country</div>
-          <h2>Find your people.<br />Build from where you are.</h2>
-          <p>{activeChapters.length} active chapters and {pastChapters.length} past chapters ready to be revived. Select a campus to see its chapter.</p>
+          <div className="section-label light"><span>03</span> {str(chaptersSection.label)}</div>
+          <h2><Rich text={chaptersSection.heading}/></h2>
+          <p>{fill(str(chaptersSection.intro), counts)}</p>
         </div>
         <div className="chapter-rails" role="region" aria-label="Students Organize For Syria college chapters">
           <ul className="chapter-track row-0">
@@ -68,7 +82,7 @@ export default function Home() {
           </ul>
           <div className="chapter-track row-1" aria-hidden="true">{[...railRowTwo, ...railRowTwo].map((c, i) => <RailCard key={`row1-${i}`} chapter={c} hidden/>)}</div>
         </div>
-        <div className="chapter-cta-row"><a className="pill pill-cream chapter-cta" href="/get-involved?form=chapter#apply">Start a chapter <Arrow /></a><Link className="line-link" href="/chapters">See all chapters <Arrow /></Link></div>
+        <div className="chapter-cta-row">{chaptersButton && <a className="pill pill-cream chapter-cta" {...linkProps(chaptersButton.url)}>{chaptersButton.label} <Arrow /></a>}{chaptersLink && (isExternal(chaptersLink.url) ? <a className="line-link" {...linkProps(chaptersLink.url)}>{chaptersLink.label} <Arrow /></a> : <Link className="line-link" href={chaptersLink.url}>{chaptersLink.label} <Arrow /></Link>)}</div>
       </section>
 
     </Shell>

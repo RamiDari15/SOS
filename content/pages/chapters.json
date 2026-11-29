@@ -1,0 +1,51 @@
+{
+  "seoTitle": "Chapters | Students Organize For Syria",
+  "seoDescription": "Find one of {active} active Students Organize For Syria campus chapters, revive one of {past} past chapters, or start a chapter at your school.",
+  "kicker": "{active} active SOS chapters",
+  "titleLine1": "Find your people.",
+  "titleLine2": "Build where you are.",
+  "intro": "Every chapter starts with students who refuse to stay on the sidelines. Find an active chapter near you, revive a past one, or begin organizing at your campus.",
+  "orbitNote": "Active Students Organize For Syria chapters across the United States.",
+  "directoryLabel": "Find a campus",
+  "directoryHeading": "Chapter directory",
+  "searchLabel": "Search by school or location",
+  "searchPlaceholder": "Try Michigan or Chicago",
+  "activeHeading": "Active chapters",
+  "pastHeading": "Past chapters",
+  "reviveNote": "These campuses once had SOS chapters that are not active right now. Are you a student at one of them?",
+  "reviveLink": {
+    "label": "Revive the chapter",
+    "url": "/get-involved?form=chapter#apply"
+  },
+  "emptyText": "No matching chapter.",
+  "emptyLink": {
+    "label": "Start one at your school",
+    "url": "/get-involved?form=chapter#apply"
+  },
+  "chapterPage": {
+    "activeKicker": "Active chapter",
+    "pastKicker": "Past chapter",
+    "activeTitleEnd": "organizes here.",
+    "pastTitleEnd": "organized here.",
+    "activeIntro": "{location}. An active chapter of Students Organize For Syria.",
+    "pastIntro": "{location}. This SOS chapter is not active right now. Students here can bring it back.",
+    "label": "Campus chapter",
+    "activeHeading": "Built by students.\nConnected nationally.",
+    "pastHeading": "Ready for\nits next chapter.",
+    "activeBody": "Study here? Join the chapter and organize with students on your campus.",
+    "activeInstagramBody": "Follow the chapter on Instagram for meetings and events.",
+    "pastBody": "Want to bring SOS back to this campus? The national team will help you restart the chapter, from finding co-organizers to planning your first event.",
+    "activeButton": {
+      "label": "Join this chapter",
+      "url": "/get-involved?form=member#apply"
+    },
+    "pastButton": {
+      "label": "Revive this chapter",
+      "url": "/get-involved?form=chapter#apply"
+    },
+    "allLink": {
+      "label": "All chapters",
+      "url": "/chapters"
+    }
+  }
+}

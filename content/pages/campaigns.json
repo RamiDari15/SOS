@@ -1,0 +1,18 @@
+{
+  "seoTitle": "Campaigns | Students Organize For Syria",
+  "seoDescription": "Campaigns give chapters a shared objective, a public voice, and a concrete way to mobilize their campuses.",
+  "kicker": "Campaigns",
+  "title": "Attention is not enough.\n*We move it to action.*",
+  "intro": "Campaigns give chapters a shared objective, a public voice, and a concrete way to mobilize their campuses.",
+  "activeLabel": "Active campaigns",
+  "activeTag": "No active campaign right now",
+  "activeHeading": "The next action\nstarts here.",
+  "activeBody": "SOS does not have an active national campaign at the moment. Join the newsletter to hear when students mobilize next, and explore the campaigns students have led before.",
+  "activeButton": {
+    "label": "Get the announcement",
+    "url": "/newsletter"
+  },
+  "archiveLabel": "Archive",
+  "archiveHeading": "Documented work",
+  "archiveNote": "Explore past campaigns that brought students together around education, advocacy, solidarity, and direct support."
+}

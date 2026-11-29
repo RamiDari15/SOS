@@ -1,0 +1,42 @@
+{
+  "seoTitle": "Our work | Students Organize For Syria",
+  "seoDescription": "Our chapters give students concrete ways to organize, advocate, mobilize resources, and grow together.",
+  "kicker": "Our work",
+  "title": "Power is something\nwe *practice.*",
+  "intro": "Our chapters give students concrete ways to organize, advocate, mobilize resources, and grow together.",
+  "areas": [
+    {
+      "title": "Organize campuses",
+      "body": "Build student chapters that turn campuses into engines for community, education, advocacy, and action."
+    },
+    {
+      "title": "Advocate for Syria",
+      "body": "Equip students to center informed Syrian voices and move public conversation toward justice and solidarity."
+    },
+    {
+      "title": "Mobilize resources",
+      "body": "Turn attention into material support through focused fundraising, partnerships, and community campaigns."
+    },
+    {
+      "title": "Develop organizers",
+      "body": "Offer training, mentorship, conferences, and pathways that help students stay in the work for the long haul."
+    }
+  ],
+  "modelLabel": "How the movement works",
+  "modelHeading": "Education. Advocacy. Fundraising.",
+  "pillars": [
+    {
+      "title": "Education",
+      "caption": "Education & awareness"
+    },
+    {
+      "title": "Advocacy",
+      "caption": "Advocacy & solidarity"
+    },
+    {
+      "title": "Fundraising",
+      "caption": "Fundraising & direct support"
+    }
+  ],
+  "note": "Education, advocacy, and fundraising work together to turn campus energy into sustained support for Syria."
+}

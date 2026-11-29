@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Shell } from "../Interior";
 import { activeChapters, pastChapters } from "../chapter-data";
 import { ChapterDirectory } from "./ChapterDirectory";
+import page from "../../content/pages/chapters.json";
+import { fill, str } from "../lib/content";
 
-export const metadata: Metadata = {
-  title: "Chapters | Students Organize For Syria",
-  description: `Find one of ${activeChapters.length} active Students Organize For Syria campus chapters, revive one of ${pastChapters.length} past chapters, or start a chapter at your school.`,
-};
+const counts = { active: activeChapters.length, past: pastChapters.length };
+export const metadata: Metadata = { title: str(page.seoTitle), description: fill(str(page.seoDescription), counts) };
 
-export default function Chapters(){return <Shell active="chapters"><ChapterDirectory/></Shell>}
+export default function Chapters(){return <Shell active="/chapters"><ChapterDirectory/></Shell>}

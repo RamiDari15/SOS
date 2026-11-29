@@ -20,14 +20,690 @@ local_backend: true
 publish_mode: simple
 site_url: https://organize4syria.com
 display_url: https://organize4syria.com
-logo_url: /favicon.svg
+logo_url: /brand/sos-logo-black.png
 
 media_folder: public/uploads
 public_folder: /uploads
 
 collections:
+  # Pages: the words, pictures and buttons on each page (content/pages/*.json).
+  - name: pages
+    label: Pages (words, pictures, buttons)
+    label_singular: page
+    editor: {preview: false}
+    files:
+    - name: home
+      label: Home page
+      file: content/pages/home.json
+      fields:
+      - name: hero
+        label: 1. Top of the page (logo, buttons, photo)
+        widget: object
+        collapsed: false
+        fields:
+        - {name: tags, label: Small tags above the logo, label_singular: tag, widget: list, required: false, collapsed: false, field: {name: tag, label: Tag, widget: string, required: false}}
+        - {name: logo, label: Big logo, widget: image, required: false, choose_url: false}
+        - {name: logoAlt, label: Logo description (for blind visitors), widget: string, required: false}
+        - {name: intro, label: Sentence next to the button, widget: text, required: false}
+        - name: button
+          label: Green button
+          widget: object
+          collapsed: false
+          required: false
+          hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+          fields:
+          - {name: label, label: Button text, widget: string, required: false}
+          - {name: url, label: Goes to (link), widget: string, required: false}
+        - {name: chaptersLink, label: Small link to the chapter list, widget: string, required: false, hint: 'Type {active} where the number of active chapters should appear, and {past} for past chapters.'}
+        - {name: photo, label: Big picture on the right, widget: image, required: false, choose_url: false, hint: A tall picture works best.}
+        - {name: photoStamp, label: Dark label on the picture, widget: text, required: false, hint: 'Type {active} where the number of active chapters should appear, and {past} for past chapters. Enter = new line.'}
+        - name: badge
+          label: Red box in the corner
+          widget: object
+          collapsed: false
+          fields:
+          - {name: small, label: Small text, widget: string, required: false}
+          - {name: label, label: Big text, widget: string, required: false}
+          - {name: url, label: Goes to (link), widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+        - {name: points, label: Points in the dark strip, label_singular: point, widget: list, required: false, collapsed: false, field: {name: point, label: Point, widget: string, required: false}}
+        - name: pointsLink
+          label: Green link at the end of the strip
+          widget: object
+          collapsed: false
+          required: false
+          hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+          fields:
+          - {name: label, label: Button text, widget: string, required: false}
+          - {name: url, label: Goes to (link), widget: string, required: false}
+      - {name: ticker, label: 2. Moving text banner, widget: string, required: false, hint: The words that scroll across the dark band. Leave empty to hide it.}
+      - name: movement
+        label: 3. "The movement" section
+        widget: object
+        collapsed: false
+        fields:
+        - {name: label, label: Section label, widget: string, required: false}
+        - {name: lead, label: Large opening sentence, widget: text, required: false, hint: Put **two stars** around words to make them bold. Bold words show in green.}
+        - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+        - {name: imageAlt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+        - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+        - {name: paragraphs, label: Paragraphs, label_singular: paragraph, widget: list, required: false, collapsed: false, field: {name: paragraph, label: Paragraph, widget: text, required: false, hint: Put **two stars** around words to make them bold.}}
+        - name: link
+          label: Link under the paragraphs
+          widget: object
+          collapsed: false
+          required: false
+          hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+          fields:
+          - {name: label, label: Button text, widget: string, required: false}
+          - {name: url, label: Goes to (link), widget: string, required: false}
+      - name: work
+        label: 4. "Our work" section (three coloured cards)
+        widget: object
+        collapsed: false
+        fields:
+        - {name: label, label: Section label, widget: string, required: false}
+        - {name: intro, label: Intro sentence, widget: text, required: false}
+        - name: cards
+          label: Cards
+          label_singular: card
+          widget: list
+          required: false
+          collapsed: true
+          summary: '{{fields.tag}}'
+          fields:
+          - {name: tag, label: Small label, widget: string, required: false}
+          - {name: title, label: Card heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Card text, widget: text, required: false}
+          - {name: url, label: Arrow button goes to (link), widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+          - {name: linkName, label: What the arrow button does (for blind visitors), widget: string, required: false, hint: e.g. Find a campus chapter}
+          hint: Cards are coloured green, cream, red in this order.
+      - name: chapters
+        label: 5. Chapters section (moving campus cards)
+        widget: object
+        collapsed: false
+        fields:
+        - {name: label, label: Section label, widget: string, required: false}
+        - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+        - {name: intro, label: Text, widget: text, required: false, hint: 'Type {active} where the number of active chapters should appear, and {past} for past chapters.'}
+        - name: button
+          label: Cream button
+          widget: object
+          collapsed: false
+          required: false
+          hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+          fields:
+          - {name: label, label: Button text, widget: string, required: false}
+          - {name: url, label: Goes to (link), widget: string, required: false}
+        - name: link
+          label: Second link
+          widget: object
+          collapsed: false
+          required: false
+          hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+          fields:
+          - {name: label, label: Button text, widget: string, required: false}
+          - {name: url, label: Goes to (link), widget: string, required: false}
+        hint: The moving campus cards come from Lists -> Chapters.
+    - name: about
+      label: About page
+      file: content/pages/about.json
+      fields:
+      - {name: seoTitle, label: Browser tab title (and Google title), widget: string, required: false, hint: Shown on the browser tab and in Google results.}
+      - {name: seoDescription, label: Google description, widget: text, required: false, hint: One or two sentences shown under the title in Google results and link previews.}
+      - {name: kicker, label: Small label above the big heading, widget: string, required: false}
+      - {name: title, label: Big heading at the top, widget: text, required: true, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: intro, label: Short text under the big heading, widget: text, required: false, hint: Leave empty to hide it.}
+      - {name: lead, label: Large opening paragraph, widget: text, required: false}
+      - {name: body, label: Second paragraph, widget: text, required: false}
+      - {name: storyLabel, label: Timeline small label, widget: string, required: false}
+      - {name: storyHeading, label: Timeline heading, widget: string, required: false}
+      - name: story
+        label: Timeline entries
+        label_singular: timeline entry
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.year}} · {{fields.title}}'
+        fields:
+        - {name: year, label: Year (big text on the left), widget: string, required: false}
+        - {name: place, label: Place or date (small text), widget: string, required: false}
+        - {name: title, label: Heading, widget: string, required: false}
+        - {name: body, label: Text, widget: text, required: false}
+        - name: link
+          label: Link
+          widget: object
+          collapsed: false
+          required: false
+          hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+          fields:
+          - {name: label, label: Button text, widget: string, required: false}
+          - {name: url, label: Goes to (link), widget: string, required: false}
+        hint: Shown top to bottom in this order. Drag to reorder.
+      - name: today
+        label: Last timeline entry (our mission)
+        widget: object
+        collapsed: false
+        fields:
+        - {name: year, label: Year text, widget: string, required: false}
+        - {name: place, label: Small text, widget: string, required: false}
+        - {name: title, label: Heading, widget: string, required: false}
+        - {name: body, label: Text, widget: text, required: false}
+      - name: values
+        label: Values (four boxes)
+        label_singular: value
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.title}}'
+        fields:
+        - {name: title, label: Heading, widget: string, required: false}
+        - {name: body, label: Text, widget: text, required: false}
+      - {name: peopleLabel, label: People section small label, widget: string, required: false}
+      - {name: boardHeading, label: People heading when board members are listed, widget: string, required: false}
+      - {name: foundersHeading, label: People heading when no board members are listed, widget: string, required: false}
+      - {name: foundersButton, label: Founders button text, widget: string, required: false}
+      - {name: foundersNote, label: Small note under the founders, widget: string, required: false}
+      - {name: closing, label: Closing sentence, widget: text, required: false}
+      - name: closingButton
+        label: Closing button
+        widget: object
+        collapsed: false
+        required: false
+        hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+        fields:
+        - {name: label, label: Button text, widget: string, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false}
+    - name: our-work
+      label: Our work page
+      file: content/pages/our-work.json
+      fields:
+      - {name: seoTitle, label: Browser tab title (and Google title), widget: string, required: false, hint: Shown on the browser tab and in Google results.}
+      - {name: seoDescription, label: Google description, widget: text, required: false, hint: One or two sentences shown under the title in Google results and link previews.}
+      - {name: kicker, label: Small label above the big heading, widget: string, required: false}
+      - {name: title, label: Big heading at the top, widget: text, required: true, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: intro, label: Short text under the big heading, widget: text, required: false, hint: Leave empty to hide it.}
+      - name: areas
+        label: Work areas
+        label_singular: work area
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.title}}'
+        fields:
+        - {name: title, label: Heading, widget: string, required: false}
+        - {name: body, label: Text, widget: text, required: false}
+      - {name: modelLabel, label: Lower section small label, widget: string, required: false}
+      - {name: modelHeading, label: Lower section heading, widget: string, required: false}
+      - name: pillars
+        label: Three pillars
+        label_singular: pillar
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.title}}'
+        fields:
+        - {name: title, label: Big word, widget: string, required: false}
+        - {name: caption, label: Small caption, widget: string, required: false}
+      - {name: note, label: Small note at the bottom, widget: text, required: false}
+    - name: campaigns
+      label: Campaigns page
+      file: content/pages/campaigns.json
+      fields:
+      - {name: seoTitle, label: Browser tab title (and Google title), widget: string, required: false, hint: Shown on the browser tab and in Google results.}
+      - {name: seoDescription, label: Google description, widget: text, required: false, hint: One or two sentences shown under the title in Google results and link previews.}
+      - {name: kicker, label: Small label above the big heading, widget: string, required: false}
+      - {name: title, label: Big heading at the top, widget: text, required: true, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: intro, label: Short text under the big heading, widget: text, required: false, hint: Leave empty to hide it.}
+      - {name: activeLabel, label: Active campaign small label, widget: string, required: false}
+      - {name: activeTag, label: 'Active campaign box: top line', widget: string, required: false}
+      - {name: activeHeading, label: 'Active campaign box: heading', widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: activeBody, label: 'Active campaign box: text', widget: text, required: false}
+      - name: activeButton
+        label: 'Active campaign box: button'
+        widget: object
+        collapsed: false
+        required: false
+        hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+        fields:
+        - {name: label, label: Button text, widget: string, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false}
+      - {name: archiveLabel, label: Past campaigns small label, widget: string, required: false}
+      - {name: archiveHeading, label: Past campaigns heading, widget: string, required: false}
+      - {name: archiveNote, label: Note under the past campaigns, widget: text, required: false}
+    - name: chapters
+      label: Chapters page (and each chapter's own page)
+      file: content/pages/chapters.json
+      fields:
+      - {name: seoTitle, label: Browser tab title (and Google title), widget: string, required: false, hint: Shown on the browser tab and in Google results.}
+      - {name: seoDescription, label: Google description, widget: text, required: false, hint: 'Shown under the title in Google results. Type {active} where the number of active chapters should appear, and {past} for past chapters.'}
+      - {name: kicker, label: Small label above the heading, widget: string, required: false, hint: 'Type {active} where the number of active chapters should appear, and {past} for past chapters.'}
+      - {name: titleLine1, label: 'Heading, first line', widget: string, required: false}
+      - {name: titleLine2, label: 'Heading, second line', widget: string, required: false}
+      - {name: intro, label: Intro text, widget: text, required: false, hint: 'Type {active} where the number of active chapters should appear, and {past} for past chapters.'}
+      - {name: orbitNote, label: Note under the moving campus cards, widget: string, required: false}
+      - {name: directoryLabel, label: Directory small label, widget: string, required: false}
+      - {name: directoryHeading, label: Directory heading, widget: string, required: false}
+      - {name: searchLabel, label: Search box label, widget: string, required: false}
+      - {name: searchPlaceholder, label: Grey example text in the search box, widget: string, required: false}
+      - {name: activeHeading, label: Active chapters heading, widget: string, required: false}
+      - {name: pastHeading, label: Past chapters heading, widget: string, required: false}
+      - {name: reviveNote, label: Note above past chapters, widget: text, required: false}
+      - name: reviveLink
+        label: Link after that note
+        widget: object
+        collapsed: false
+        required: false
+        hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+        fields:
+        - {name: label, label: Button text, widget: string, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false}
+      - {name: emptyText, label: Message when a search finds nothing, widget: string, required: false}
+      - name: emptyLink
+        label: Link after that message
+        widget: object
+        collapsed: false
+        required: false
+        hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+        fields:
+        - {name: label, label: Button text, widget: string, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false}
+      - name: chapterPage
+        label: Each chapter's own page
+        widget: object
+        collapsed: false
+        fields:
+        - {name: activeKicker, label: Small label (active chapter), widget: string, required: false}
+        - {name: pastKicker, label: Small label (past chapter), widget: string, required: false}
+        - {name: activeTitleEnd, label: Words after the school name (active), widget: string, required: false}
+        - {name: pastTitleEnd, label: Words after the school name (past), widget: string, required: false}
+        - {name: activeIntro, label: Intro (active), widget: text, required: false, hint: 'Type {location} where the city and state should appear.'}
+        - {name: pastIntro, label: Intro (past), widget: text, required: false, hint: 'Type {location} where the city and state should appear.'}
+        - {name: label, label: Small label above the details, widget: string, required: false}
+        - {name: activeHeading, label: Heading (active), widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+        - {name: pastHeading, label: Heading (past), widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+        - {name: activeBody, label: Text (active), widget: text, required: false}
+        - {name: activeInstagramBody, label: Extra sentence when the chapter has Instagram, widget: text, required: false}
+        - {name: pastBody, label: Text (past), widget: text, required: false}
+        - name: activeButton
+          label: Button (active)
+          widget: object
+          collapsed: false
+          required: false
+          hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+          fields:
+          - {name: label, label: Button text, widget: string, required: false}
+          - {name: url, label: Goes to (link), widget: string, required: false}
+        - name: pastButton
+          label: Button (past)
+          widget: object
+          collapsed: false
+          required: false
+          hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+          fields:
+          - {name: label, label: Button text, widget: string, required: false}
+          - {name: url, label: Goes to (link), widget: string, required: false}
+        - name: allLink
+          label: Back to all chapters link
+          widget: object
+          collapsed: false
+          required: false
+          hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+          fields:
+          - {name: label, label: Button text, widget: string, required: false}
+          - {name: url, label: Goes to (link), widget: string, required: false}
+        hint: The same words are used on every chapter's page. Each chapter's name, city, logo and Instagram are in Lists -> Chapters.
+    - name: conferences
+      label: Conferences page
+      file: content/pages/conferences.json
+      fields:
+      - {name: seoTitle, label: Browser tab title (and Google title), widget: string, required: false, hint: Shown on the browser tab and in Google results.}
+      - {name: seoDescription, label: Google description, widget: text, required: false, hint: One or two sentences shown under the title in Google results and link previews.}
+      - {name: kicker, label: Small label above the big heading, widget: string, required: false}
+      - {name: title, label: Big heading at the top, widget: text, required: true, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: intro, label: Short text under the big heading, widget: text, required: false, hint: Leave empty to hide it.}
+      - {name: speakersButton, label: '"Explore speakers" button text', widget: string, required: false}
+      - {name: image, label: Picture at the bottom, widget: image, required: false, choose_url: false}
+      - {name: imageAlt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+      - {name: closingLabel, label: Bottom section small label, widget: string, required: false}
+      - {name: closingHeading, label: Bottom section heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - name: closingButton
+        label: Bottom section button
+        widget: object
+        collapsed: false
+        required: false
+        hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+        fields:
+        - {name: label, label: Button text, widget: string, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false}
+    - name: media
+      label: Media page (gallery, statements, press)
+      file: content/pages/media.json
+      fields:
+      - {name: seoTitle, label: Browser tab title (and Google title), widget: string, required: false, hint: Shown on the browser tab and in Google results.}
+      - {name: seoDescription, label: Google description, widget: text, required: false, hint: One or two sentences shown under the title in Google results and link previews.}
+      - {name: kicker, label: Small label above the big heading, widget: string, required: false}
+      - {name: title, label: Big heading at the top, widget: text, required: true, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: intro, label: Short text under the big heading, widget: text, required: false, hint: Leave empty to hide it.}
+      - {name: galleryLabel, label: Gallery small label, widget: string, required: false}
+      - {name: galleryHeading, label: Gallery heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: galleryIntro, label: Gallery text, widget: text, required: false}
+      - name: gallery
+        label: Gallery pictures
+        label_singular: picture
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.caption}}'
+        fields:
+        - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+        - {name: alt, label: Picture description (for blind visitors), widget: string, required: false}
+        - {name: caption, label: Caption, widget: string, required: false}
+        hint: Drag to reorder. Remove all pictures to hide the gallery.
+      - {name: statementsLabel, label: Statements small label, widget: string, required: false}
+      - {name: statementsHeading, label: Statements heading, widget: string, required: false}
+      - {name: pressLabel, label: Press small label, widget: string, required: false}
+      - {name: pressHeading, label: Press heading, widget: string, required: false}
+      - {name: pressLinkLabel, label: Text on each press link, widget: string, required: false}
+      - name: boxes
+        label: Boxes at the bottom
+        label_singular: box
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.title}}'
+        fields:
+        - {name: title, label: Heading, widget: string, required: false}
+        - {name: body, label: Text, widget: text, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+    - name: news
+      label: News page
+      file: content/pages/news.json
+      fields:
+      - {name: seoTitle, label: Browser tab title (and Google title), widget: string, required: false, hint: Shown on the browser tab and in Google results.}
+      - {name: seoDescription, label: Google description, widget: text, required: false, hint: One or two sentences shown under the title in Google results and link previews.}
+      - {name: kicker, label: Small label above the big heading, widget: string, required: false}
+      - {name: title, label: Big heading at the top, widget: text, required: true, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: intro, label: Short text under the big heading, widget: text, required: false, hint: Leave empty to hide it.}
+      - {name: statementsLabel, label: Statements small label, widget: string, required: false}
+      - {name: statementsHeading, label: Statements heading, widget: string, required: false}
+      - {name: closingLabel, label: Bottom section small label, widget: string, required: false}
+      - {name: closingHeading, label: Bottom section heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: closingBody, label: Bottom section text, widget: text, required: false}
+      - name: closingButton
+        label: First button
+        widget: object
+        collapsed: false
+        required: false
+        hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+        fields:
+        - {name: label, label: Button text, widget: string, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false}
+      - name: closingButton2
+        label: Second button
+        widget: object
+        collapsed: false
+        required: false
+        hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+        fields:
+        - {name: label, label: Button text, widget: string, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false}
+    - name: newsletter
+      label: Newsletter page
+      file: content/pages/newsletter.json
+      fields:
+      - {name: seoTitle, label: Browser tab title (and Google title), widget: string, required: false, hint: Shown on the browser tab and in Google results.}
+      - {name: seoDescription, label: Google description, widget: text, required: false, hint: One or two sentences shown under the title in Google results and link previews.}
+      - {name: label, label: Small label above the heading, widget: string, required: false}
+      - {name: title, label: Big heading, widget: text, required: true, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: intro, label: Intro text, widget: text, required: false}
+      - name: perks
+        label: What subscribers get
+        label_singular: item
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.title}}'
+        fields:
+        - {name: title, label: Heading, widget: string, required: false}
+        - {name: body, label: Text, widget: text, required: false}
+      - {name: howOften, label: '"How often" answer', widget: string, required: false}
+      - {name: privacy, label: '"Your privacy" answer', widget: text, required: false}
+      - {name: latestLabel, label: Recent statements small label, widget: string, required: false}
+      - {name: latestHeading, label: Recent statements heading, widget: string, required: false}
+      - name: latestLink
+        label: Link to all statements
+        widget: object
+        collapsed: false
+        required: false
+        hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+        fields:
+        - {name: label, label: Button text, widget: string, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false}
+    - name: donate
+      label: Donate page
+      file: content/pages/donate.json
+      fields:
+      - {name: seoTitle, label: Browser tab title (and Google title), widget: string, required: false, hint: Shown on the browser tab and in Google results.}
+      - {name: seoDescription, label: Google description, widget: text, required: false, hint: One or two sentences shown under the title in Google results and link previews.}
+      - {name: kicker, label: Small label above the big heading, widget: string, required: false}
+      - {name: title, label: Big heading at the top, widget: text, required: true, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: intro, label: Short text under the big heading, widget: text, required: false, hint: Leave empty to hide it.}
+      - {name: storyLabel, label: Left side small label, widget: string, required: false}
+      - {name: storyHeading, label: Left side heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: storyBody, label: Left side text, widget: text, required: false}
+      - {name: contactLabel, label: Donation contact label, widget: string, required: false, hint: The email shown under it is the contact email in Site settings.}
+      - {name: panelLabel, label: 'Giving box: small label', widget: string, required: false}
+      - {name: panelHeading, label: 'Giving box: heading', widget: string, required: false}
+      - {name: panelBody, label: 'Giving box: text', widget: text, required: false}
+      - {name: amounts, label: Amount buttons (dollars), label_singular: amount, widget: list, required: false, collapsed: false, field: {name: amount, label: Amount, widget: string, required: false, hint: 'Numbers only, e.g. 100'}}
+      - {name: defaultAmount, label: Amount selected at first, widget: string, required: false, hint: Must match one of the amount buttons.}
+      - {name: checkoutUrl, label: Online checkout link, widget: string, required: false, hint: 'When you have an online donation page (PayPal, Stripe, Givebutter, etc.), paste its full https:// link here. A big "Give online" button then appears in the giving box.'}
+      - {name: checkoutLabel, label: Online checkout button text, widget: string, required: false}
+      - {name: statusNote, label: Note shown while there is no checkout link, widget: string, required: false, hint: e.g. Online checkout opens soon. Leave empty to hide.}
+      - {name: taxNote, label: Tax note, widget: text, required: false, hint: The board-approved tax-deductibility sentence. Shown above the legal name.}
+      - {name: usesLabel, label: '"Where your money goes" small label', widget: string, required: false}
+      - {name: usesHeading, label: '"Where your money goes" heading', widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+    - name: get-involved
+      label: Get involved page
+      file: content/pages/get-involved.json
+      fields:
+      - {name: seoTitle, label: Browser tab title (and Google title), widget: string, required: false, hint: Shown on the browser tab and in Google results.}
+      - {name: seoDescription, label: Google description, widget: text, required: false, hint: One or two sentences shown under the title in Google results and link previews.}
+      - {name: kicker, label: Small label above the big heading, widget: string, required: false}
+      - {name: title, label: Big heading at the top, widget: text, required: true, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: intro, label: Short text under the big heading, widget: text, required: false, hint: Leave empty to hide it.}
+      - name: paths
+        label: Ways to get involved (boxes)
+        label_singular: box
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.title}}'
+        fields:
+        - {name: title, label: Heading, widget: string, required: false}
+        - {name: body, label: Text, widget: text, required: false}
+        - {name: linkLabel, label: Link text, widget: string, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+      - {name: guideLabel, label: 'Organizing guide: small label', widget: string, required: false}
+      - {name: guideHeading, label: 'Organizing guide: heading', widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: guideBody, label: 'Organizing guide: text', widget: text, required: false}
+      - {name: guideButton, label: 'Organizing guide: button text', widget: string, required: false, hint: The guide's address is in Site settings. Empty there = this box is hidden.}
+      - {name: formsLabel, label: 'Forms: small label', widget: string, required: false}
+      - {name: formsHeading, label: 'Forms: heading', widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: formsBody, label: 'Forms: text', widget: text, required: false}
+    - name: contact
+      label: Contact page
+      file: content/pages/contact.json
+      fields:
+      - {name: seoTitle, label: Browser tab title (and Google title), widget: string, required: false, hint: Shown on the browser tab and in Google results.}
+      - {name: seoDescription, label: Google description, widget: text, required: false, hint: One or two sentences shown under the title in Google results and link previews.}
+      - {name: kicker, label: Small label above the big heading, widget: string, required: false}
+      - {name: title, label: Big heading at the top, widget: text, required: true, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: intro, label: Short text under the big heading, widget: text, required: false, hint: Leave empty to hide it.}
+      - {name: label, label: Left side small label, widget: string, required: false}
+      - {name: heading, label: Left side heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: body, label: Left side text, widget: text, required: false}
+    - name: toolkits
+      label: Toolkits page
+      file: content/pages/toolkits.json
+      fields:
+      - {name: seoTitle, label: Browser tab title (and Google title), widget: string, required: false, hint: Shown on the browser tab and in Google results.}
+      - {name: seoDescription, label: Google description, widget: text, required: false, hint: One or two sentences shown under the title in Google results and link previews.}
+      - {name: kicker, label: Small label above the big heading, widget: string, required: false}
+      - {name: title, label: Big heading at the top, widget: text, required: true, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: intro, label: Short text under the big heading, widget: text, required: false, hint: Leave empty to hide it.}
+      - {name: startMenuLabel, label: Section 1 name, widget: string, required: false}
+      - {name: startHeading, label: Section 1 heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: startBody, label: Section 1 text, widget: text, required: false}
+      - name: steps
+        label: Section 1 steps
+        label_singular: step
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.title}}'
+        fields:
+        - {name: title, label: Heading, widget: string, required: false}
+        - {name: body, label: Text, widget: text, required: false}
+        - name: link
+          label: Link
+          widget: object
+          collapsed: false
+          required: false
+          hint: 'Type {guide} as the link to use the organizing guide address from Site settings. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+          fields:
+          - {name: label, label: Button text, widget: string, required: false}
+          - {name: url, label: Goes to (link), widget: string, required: false}
+      - {name: messagingMenuLabel, label: Section 2 name, widget: string, required: false}
+      - {name: messagingHeading, label: Section 2 heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: messagingBody, label: Section 2 text, widget: text, required: false}
+      - name: nameRules
+        label: Naming rules
+        label_singular: rule
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.title}}'
+        fields:
+        - {name: title, label: Heading, widget: string, required: false}
+        - {name: body, label: Text, widget: text, required: false, hint: '{legalName}, {ein} and {email} are filled in automatically.'}
+      - {name: missionLabel, label: Mission box label, widget: string, required: false}
+      - {name: mission, label: Mission statement, widget: text, required: false, hint: Board-approved wording. Change only with board approval.}
+      - {name: descriptionLabel, label: Description box label, widget: string, required: false}
+      - {name: description, label: Short description, widget: text, required: false}
+      - {name: templatesMenuLabel, label: Section 3 name, widget: string, required: false}
+      - {name: templatesHeading, label: Section 3 heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: templatesBody, label: Section 3 text, widget: text, required: false}
+      - {name: brandKitUrl, label: Brand kit link (Google Drive), widget: string, required: false, hint: Leave empty to hide the brand kit section.}
+      - {name: brandMenuLabel, label: Brand kit section name, widget: string, required: false}
+      - {name: brandHeading, label: Brand kit heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: brandButton, label: Brand kit button text, widget: string, required: false}
+      - {name: contactLabel, label: Bottom section small label, widget: string, required: false}
+      - {name: contactHeading, label: Bottom section heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: contactBody, label: Bottom section text, widget: text, required: false}
+      - name: contactButton
+        label: Bottom section button
+        widget: object
+        collapsed: false
+        required: false
+        hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+        fields:
+        - {name: label, label: Button text, widget: string, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false}
+    - name: not-found
+      label: '"Page not found" message'
+      file: content/pages/not-found.json
+      fields:
+      - {name: kicker, label: Small label above the big heading, widget: string, required: false}
+      - {name: title, label: Big heading at the top, widget: text, required: true, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - {name: intro, label: Short text under the big heading, widget: text, required: false, hint: Leave empty to hide it.}
+      - name: button
+        label: Green button
+        widget: object
+        collapsed: false
+        required: false
+        hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+        fields:
+        - {name: label, label: Button text, widget: string, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false}
+      - name: link
+        label: Second link
+        widget: object
+        collapsed: false
+        required: false
+        hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+        fields:
+        - {name: label, label: Button text, widget: string, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false}
+  - name: site
+    label: Header, menu & footer
+    editor: {preview: false}
+    files:
+    - name: site
+      label: Header, menu & footer
+      file: content/site.json
+      fields:
+      - name: topBar
+        label: Green bar at the very top
+        widget: object
+        collapsed: false
+        fields:
+        - {name: text, label: Text, widget: string, required: false}
+        - name: link
+          label: Link
+          widget: object
+          collapsed: false
+          required: false
+          hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+          fields:
+          - {name: label, label: Button text, widget: string, required: false}
+          - {name: url, label: Goes to (link), widget: string, required: false}
+        hint: Leave both empty to hide the bar.
+      - {name: headerLogo, label: Logo in the header, widget: image, required: false, choose_url: false, hint: Also used on the printable toolkit pages.}
+      - name: menu
+        label: Main menu
+        label_singular: menu link
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.label}}'
+        fields:
+        - {name: label, label: Text, widget: string, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+        hint: Drag to reorder. On phones these show in the Menu button.
+      - name: menuButton
+        label: Black button at the end of the menu
+        widget: object
+        collapsed: false
+        required: false
+        hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+        fields:
+        - {name: label, label: Button text, widget: string, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false}
+      - {name: footerLogo, label: Logo in the footer, widget: image, required: false, choose_url: false, hint: 'A light-coloured logo: the footer is dark.'}
+      - {name: footerText, label: Footer text, widget: text, required: false, hint: 'Press Enter for a new line. The email, Instagram and Facebook links under it come from Site settings.'}
+      - name: footerLinks
+        label: Footer links
+        label_singular: footer link
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.label}}'
+        fields:
+        - {name: label, label: Text, widget: string, required: false}
+        - {name: url, label: Goes to (link), widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+      - {name: copyright, label: Copyright line, widget: string, required: false}
+      - {name: footerTagline, label: Small line at the bottom right, widget: string, required: false}
+      - {name: seoTitle, label: Home page browser tab title (and Google title), widget: string, required: false, hint: Also used for pages without their own title.}
+      - {name: seoDescription, label: Home page Google description, widget: text, required: false}
+      - {name: shareImage, label: Picture shown when the site is shared, widget: image, required: false, choose_url: false, hint: Shown when someone posts a link on social media or in a text. 1200 × 630 pixels is best.}
+      - {name: shareImageAlt, label: Share picture description, widget: string, required: false}
+      - {name: legalName, label: Legal name, widget: string, required: false, hint: Shown on the Donate page and the toolkit. e.g. STUDENTS ORGANIZE FOR SYRIA INC}
+      - {name: ein, label: EIN (tax ID number), widget: string, required: false}
+
+  # Lists: chapters, statements, people and other repeating items (content/*.json).
   - name: content
-    label: Website content
+    label: Lists (chapters, statements, people, settings)
     editor: { preview: false }
     files:
       - name: settings

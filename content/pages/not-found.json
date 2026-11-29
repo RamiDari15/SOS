@@ -1,0 +1,13 @@
+{
+  "kicker": "Page not found",
+  "title": "This page\n*isn’t here.*",
+  "intro": "The link may be old or mistyped. The chapter directory has every current and past Students Organize For Syria chapter.",
+  "button": {
+    "label": "Go to the homepage",
+    "url": "/"
+  },
+  "link": {
+    "label": "Find a chapter",
+    "url": "/chapters"
+  }
+}

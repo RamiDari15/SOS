@@ -1,0 +1,16 @@
+{
+  "seoTitle": "Conferences | Students Organize For Syria",
+  "seoDescription": "National conferences that bring students, activists, artists, professionals, and organizations together for Syria.",
+  "kicker": "National conferences",
+  "title": "Ideas gather.\n*Movements grow.*",
+  "intro": "SOS brings students, activists, artists, professionals, and organizations together to imagine what solidarity requires from the next generation.",
+  "speakersButton": "Explore speakers and organizations",
+  "image": "/art/gathering-plan.jpg",
+  "imageAlt": "Red and green floor-plan drawing of a student gathering with round tables, a stage and rows of chairs",
+  "closingLabel": "Build the next gathering",
+  "closingHeading": "What should students build together now?",
+  "closingButton": {
+    "label": "Propose a partnership",
+    "url": "/contact"
+  }
+}

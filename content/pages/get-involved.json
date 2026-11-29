@@ -1,0 +1,46 @@
+{
+  "seoTitle": "Get involved | Students Organize For Syria",
+  "seoDescription": "Join a chapter, start one at your campus, partner with us, or support student organizers.",
+  "kicker": "Get involved",
+  "title": "There is a place\nfor you *in this.*",
+  "intro": "Start with your campus, your community, your skills, or your support. Movement power grows when people choose to build together.",
+  "paths": [
+    {
+      "title": "Join a chapter",
+      "body": "Connect with students and add your skills to the movement.",
+      "linkLabel": "Join the movement",
+      "url": "/get-involved?form=member#apply"
+    },
+    {
+      "title": "Start a chapter",
+      "body": "Bring Students Organize For Syria to your campus and build a local home for action.",
+      "linkLabel": "Organize your campus",
+      "url": "/get-involved?form=chapter#apply"
+    },
+    {
+      "title": "Chapter toolkits",
+      "body": "Free templates, messaging, and brand files for anyone organizing a Students Organize For Syria chapter.",
+      "linkLabel": "Get organizer tools",
+      "url": "/toolkits"
+    },
+    {
+      "title": "Partner with us",
+      "body": "Support student organizing through expertise, access, or resources.",
+      "linkLabel": "Build with us",
+      "url": "/contact?topic=partner#contact-form"
+    },
+    {
+      "title": "Support the work",
+      "body": "Help chapters and organizers sustain their work for the long term.",
+      "linkLabel": "Fuel the movement",
+      "url": "/donate"
+    }
+  ],
+  "guideLabel": "New chapter organizing guide",
+  "guideHeading": "Start with the essentials.\nKeep the full guide close.",
+  "guideBody": "The public overview covers the essentials. The New Chapter Organizing Guide walks through recognition steps, launch planning, and chapter standards for Students Organize For Syria chapters.",
+  "guideButton": "Open the organizing guide",
+  "formsLabel": "Take the next step",
+  "formsHeading": "Turn intention\ninto action.",
+  "formsBody": "Tell us about your campus, your interests, and how you want to contribute. The Students Organize For Syria team will help connect you with the right next step."
+}

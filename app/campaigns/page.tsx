@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { PageHero, Shell } from "../Interior";import { pastCampaigns } from "../site-data";
-export const metadata: Metadata = {
-  title: "Campaigns | Students Organize For Syria",
-  description: "Campaigns give chapters a shared objective, a public voice, and a concrete way to mobilize their campuses.",
-};
+import { PageHero, Shell } from "../Interior";
+import { pastCampaigns } from "../site-data";
+import page from "../../content/pages/campaigns.json";
+import { Rich, link, linkProps, pad2, str } from "../lib/content";
 
-export default function Campaigns(){return <Shell active="campaigns"><PageHero index="03" kicker="Campaigns" tone="red" title={<>Attention is not enough.<br /><i>We move it to action.</i></>} intro="Campaigns give chapters a shared objective, a public voice, and a concrete way to mobilize their campuses."/><section className="campaign-status"><p className="overline">Active campaigns</p><div className="empty-campaign motion-frame"><span>No active campaign right now</span><h2>The next action<br />starts here.</h2><p>SOS does not have an active national campaign at the moment. Join the newsletter to hear when students mobilize next, and explore the campaigns students have led before.</p><a className="pill pill-dark" href="/newsletter">Get the announcement ↗</a></div></section><section className="past-work"><div className="section-label"><span>Archive</span>Documented work</div><div className="past-grid">{pastCampaigns.map((c,i)=><article key={c.title} data-reveal><span>{String(i+1).padStart(2,"0")}</span><p>{c.partner}</p><h2>{c.title}</h2><p>{c.body}</p></article>)}</div><p className="verification-note">Explore past campaigns that brought students together around education, advocacy, solidarity, and direct support.</p></section></Shell>}
+// Page words come from content/pages/campaigns.json (/admin -> Pages -> Campaigns page);
+// the campaign list itself is /admin -> Lists -> Past campaigns.
+const button = link(page.activeButton);
+export const metadata: Metadata = { title: str(page.seoTitle), description: str(page.seoDescription) };
+
+export default function Campaigns(){return <Shell active="/campaigns"><PageHero index="03" kicker={str(page.kicker)} tone="red" title={str(page.title)} intro={str(page.intro)}/><section className="campaign-status"><p className="overline">{str(page.activeLabel)}</p><div className="empty-campaign motion-frame"><span>{str(page.activeTag)}</span><h2><Rich text={page.activeHeading}/></h2><p><Rich text={page.activeBody}/></p>{button && <a className="pill pill-dark" {...linkProps(button.url)}>{button.label} ↗</a>}</div></section><section className="past-work"><div className="section-label"><span>{str(page.archiveLabel)}</span>{str(page.archiveHeading)}</div><div className="past-grid">{pastCampaigns.map((c,i)=><article key={c.title} data-reveal><span>{pad2(i)}</span><p>{c.partner}</p><h2>{c.title}</h2><p>{c.body}</p></article>)}</div>{str(page.archiveNote) && <p className="verification-note">{str(page.archiveNote)}</p>}</section></Shell>}

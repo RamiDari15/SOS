@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, ReactNode, useEffect, useId, useRef, useState } from "react";
+import { Rich } from "./lib/content";
 import { Arrow } from "./Interior";
 import { CONTACT_TOPICS, FormType, HONEYPOT_FIELD, MEMBER_ROLES, ORG_EMAIL, ORG_NAME, buildMailto } from "./lib/forms";
 
@@ -262,14 +263,14 @@ function MovementForm({ mode }: { mode: "member" | "chapter" }) {
 }
 
 /** `initialMode` comes from `?form=` on the server (see modeFromParam), so the right form renders on first paint. */
-export function MovementForms({ initialMode = "member" }: { initialMode?: "member" | "chapter" }) {
+export function MovementForms({ initialMode = "member", label, heading, body }: { initialMode?: "member" | "chapter"; label?: string; heading?: string; body?: string }) {
   const [mode, setMode] = useState<"member" | "chapter">(initialMode);
   return (
     <section className="application-zone" id="apply">
       <div className="application-intro">
-        <p className="overline">Take the next step</p>
-        <h2>Turn intention<br />into action.</h2>
-        <p>Tell us about your campus, your interests, and how you want to contribute. The {ORG_NAME} team will help connect you with the right next step.</p>
+        <p className="overline">{label ?? "Take the next step"}</p>
+        <h2>{heading ? <Rich text={heading}/> : <>Turn intention<br />into action.</>}</h2>
+        <p>{body ?? `Tell us about your campus, your interests, and how you want to contribute. The ${ORG_NAME} team will help connect you with the right next step.`}</p>
         <div className="form-tabs" role="group" aria-label="Choose a form">
           <button type="button" className={mode === "member" ? "active" : ""} aria-pressed={mode === "member"} onClick={() => setMode("member")}>Join a chapter</button>
           <button type="button" className={mode === "chapter" ? "active" : ""} aria-pressed={mode === "chapter"} onClick={() => setMode("chapter")}>Start a chapter</button>

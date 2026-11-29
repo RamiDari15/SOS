@@ -1,0 +1,89 @@
+{
+  "hero": {
+    "tags": [
+      "Student-led",
+      "Nationwide",
+      "Syria-focused"
+    ],
+    "logo": "/brand/sos-logo-black-1400.png",
+    "logoAlt": "SOS: Students Organize For Syria",
+    "intro": "We mobilize students to honor the revolution, build solidarity, and empower a new generation to engage in shaping Syria’s future.",
+    "button": {
+      "label": "Join the movement",
+      "url": "/get-involved?form=member#apply"
+    },
+    "chaptersLink": "Explore {active} active chapters ↓",
+    "photo": "/art/movement-poster.jpg",
+    "photoStamp": "{active} active chapters\nOne connected movement",
+    "badge": {
+      "small": "Bring SOS to your campus",
+      "label": "Start a chapter",
+      "url": "/get-involved?form=chapter#apply"
+    },
+    "points": [
+      "Organize campuses",
+      "Advocate for Syria",
+      "Mobilize community"
+    ],
+    "pointsLink": {
+      "label": "Our story",
+      "url": "/about"
+    }
+  },
+  "ticker": "STUDENT-LED / COMMUNITY-POWERED / SYRIA-FOCUSED / BOLD ENOUGH TO BUILD WHAT COMES NEXT / ",
+  "movement": {
+    "label": "The movement",
+    "lead": "SOS began with students responding to crisis. Today, we are students **shaping what comes next.**",
+    "image": "/art/olive-branch.jpg",
+    "imageAlt": "Print of a pale green olive branch across a deep green circle with the words Rooted in memory, growing forward",
+    "heading": "Building power,\nnot just programs.",
+    "paragraphs": [
+      "Students Organize For Syria’s ultimate goal is to effectively mobilize for Syria from within the diaspora. We are committed to sustaining a strong, united student network that honors the Syrian revolution, champions advocacy, and empowers a new generation to take part in rebuilding and shaping Syria’s future.",
+      "Training, mentorship, and partnerships make our organizers stronger. **The movement is the mission.**"
+    ],
+    "link": {
+      "label": "What we’re building",
+      "url": "#campaigns"
+    }
+  },
+  "work": {
+    "label": "Our work",
+    "intro": "Our work gives student organizers a clear way to turn attention into action, and action into lasting community power.",
+    "cards": [
+      {
+        "tag": "Organize",
+        "title": "Campus\npower",
+        "body": "Build chapters that make Syria visible, mobilize peers, and create local action.",
+        "url": "#chapters",
+        "linkName": "Find a campus chapter"
+      },
+      {
+        "tag": "Advocate",
+        "title": "Change the\nnarrative",
+        "body": "Center Syrian voices in public conversation and move people from awareness to solidarity.",
+        "url": "/media",
+        "linkName": "Read our statements and press"
+      },
+      {
+        "tag": "Sustain",
+        "title": "Back the\norganizers",
+        "body": "Give young leaders the tools, relationships, and pathways to stay in the work.",
+        "url": "/get-involved",
+        "linkName": "Get involved"
+      }
+    ]
+  },
+  "chapters": {
+    "label": "Across the country",
+    "heading": "Find your people.\nBuild from where you are.",
+    "intro": "{active} active chapters and {past} past chapters ready to be revived. Select a campus to see its chapter.",
+    "button": {
+      "label": "Start a chapter",
+      "url": "/get-involved?form=chapter#apply"
+    },
+    "link": {
+      "label": "See all chapters",
+      "url": "/chapters"
+    }
+  }
+}

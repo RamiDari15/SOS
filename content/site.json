@@ -1,0 +1,104 @@
+{
+  "seoTitle": "Students Organize For Syria | Shape the Future",
+  "seoDescription": "A student-led movement building community power and the next generation of Syrian advocates, leaders, and changemakers.",
+  "shareImage": "/og.png",
+  "shareImageAlt": "We are shaping the future — Students Organize For Syria",
+  "legalName": "STUDENTS ORGANIZE FOR SYRIA INC",
+  "ein": "81-3410686",
+  "topBar": {
+    "text": "Students shaping Syria’s future",
+    "link": {
+      "label": "Join the movement",
+      "url": "/get-involved"
+    }
+  },
+  "headerLogo": "/brand/sos-logo-black.png",
+  "menu": [
+    {
+      "label": "About",
+      "url": "/about"
+    },
+    {
+      "label": "Our work",
+      "url": "/our-work"
+    },
+    {
+      "label": "Campaigns",
+      "url": "/campaigns"
+    },
+    {
+      "label": "Chapters",
+      "url": "/chapters"
+    },
+    {
+      "label": "Conferences",
+      "url": "/conferences"
+    },
+    {
+      "label": "Media",
+      "url": "/media"
+    },
+    {
+      "label": "Newsletter",
+      "url": "/newsletter"
+    },
+    {
+      "label": "Toolkits",
+      "url": "/toolkits"
+    },
+    {
+      "label": "Donate",
+      "url": "/donate"
+    }
+  ],
+  "menuButton": {
+    "label": "Take action",
+    "url": "/get-involved"
+  },
+  "footerLogo": "/brand/sos-english-cream.png",
+  "footerText": "Students Organize For Syria\nBuilding community power.\nShaping what comes next.",
+  "footerLinks": [
+    {
+      "label": "About",
+      "url": "/about"
+    },
+    {
+      "label": "Our work",
+      "url": "/our-work"
+    },
+    {
+      "label": "Campaigns",
+      "url": "/campaigns"
+    },
+    {
+      "label": "Chapters",
+      "url": "/chapters"
+    },
+    {
+      "label": "Conferences",
+      "url": "/conferences"
+    },
+    {
+      "label": "Media",
+      "url": "/media"
+    },
+    {
+      "label": "Newsletter",
+      "url": "/newsletter"
+    },
+    {
+      "label": "Toolkits",
+      "url": "/toolkits"
+    },
+    {
+      "label": "Donate",
+      "url": "/donate"
+    },
+    {
+      "label": "Contact",
+      "url": "/contact"
+    }
+  ],
+  "copyright": "© 2026 Students Organize For Syria",
+  "footerTagline": "Student-led. Always."
+}

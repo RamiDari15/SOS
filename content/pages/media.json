@@ -1,0 +1,59 @@
+{
+  "seoTitle": "Media | Students Organize For Syria",
+  "seoDescription": "Photos, official statements, and press coverage from the Students Organize For Syria archive.",
+  "kicker": "Media archive",
+  "title": "The student voice\n*travels.*",
+  "intro": "",
+  "galleryLabel": "Visual language",
+  "galleryHeading": "The look\n*of the movement.*",
+  "galleryIntro": "Original posters and prints in the SOS style: bold type, ink, and color drawn from a student movement committed to keeping Syria present.",
+  "gallery": [
+    {
+      "image": "/art/movement-poster.jpg",
+      "alt": "Poster illustration: rows of abstract halftone figures beneath a pale green sun, holding a red SOS banner and a black Together banner",
+      "caption": "Community is where organizing begins."
+    },
+    {
+      "image": "/art/voices-poster.jpg",
+      "alt": "Red letterpress poster with a black megaphone sending out sound waves and the words Our voice carries further",
+      "caption": "Art carries the message beyond the meeting room."
+    },
+    {
+      "image": "/art/olive-branch.jpg",
+      "alt": "Print of a pale green olive branch across a deep green circle with the words Rooted in memory, growing forward",
+      "caption": "A visual language rooted in memory and movement."
+    },
+    {
+      "image": "/art/gathering-plan.jpg",
+      "alt": "Red and green floor-plan drawing of a student gathering with round tables, a stage and rows of chairs",
+      "caption": "Ideas become plans, and plans become action."
+    },
+    {
+      "image": "/art/archive-pattern.jpg",
+      "alt": "Geometric green star pattern around a cream arched panel reading SOS Archive, Rooted in history",
+      "caption": "Our history remains present in everything we build."
+    },
+    {
+      "image": "/art/window-print.jpg",
+      "alt": "Abstract print of broad green, red and pale green paint strokes behind a black window frame",
+      "caption": "Campaigns turn shared purpose into public action."
+    }
+  ],
+  "statementsLabel": "Statements",
+  "statementsHeading": "Press release archive",
+  "pressLabel": "Press",
+  "pressHeading": "SOS in the news",
+  "pressLinkLabel": "Read coverage",
+  "boxes": [
+    {
+      "title": "Monthly newsletter",
+      "body": "Read stories from organizers, chapters, campaigns, and the wider SOS community.",
+      "url": "/newsletter"
+    },
+    {
+      "title": "Press releases",
+      "body": "Explore official statements and public positions from across SOS history.",
+      "url": "#statements"
+    }
+  ]
+}

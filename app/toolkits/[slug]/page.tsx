@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Shell } from "../../Interior";
 import { PrintButton } from "../ToolkitActions";
+import site from "../../../content/site.json";
+import { str } from "../../lib/content";
 import { CONTACT_EMAIL, ORG_NAME, findTemplate, templateFile, templates, type TemplateSection } from "../toolkit-data";
 
 export function generateStaticParams() {
@@ -30,14 +32,14 @@ export default async function TemplatePage({ params }: { params: Promise<{ slug:
   const t = findTemplate((await params).slug);
   if (!t) notFound();
   const others = templates.filter(o => o.slug !== t.slug);
-  return <Shell active="toolkits">
+  return <Shell active="/toolkits">
     <div className="template-toolbar">
       <Link className="line-link" href="/toolkits#templates"><span aria-hidden="true">←</span> All templates</Link>
       <div><a className="line-link" href={templateFile(t)} download={`${t.slug}.md`}>Download .md</a><PrintButton/></div>
     </div>
     <article className="template-sheet">
       <header className="sheet-header">
-        <p className="sheet-brand"><img src="/brand/sos-logo-black.png" width={480} height={279} alt={ORG_NAME} /><span>Chapter toolkit</span></p>
+        <p className="sheet-brand"><img src={str(site.headerLogo) || "/brand/sos-logo-black.png"} width={480} height={279} alt={ORG_NAME} /><span>Chapter toolkit</span></p>
         <h1>{t.title}</h1>
         <p className="sheet-summary">{t.summary}</p>
       </header>

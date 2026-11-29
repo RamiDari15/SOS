@@ -4,6 +4,11 @@ import { PageHero, Shell } from "../../Interior";
 import type { Metadata } from "next";
 import { chapterSlug, chapters, findChapter, instagramUrl, nationalEmail } from "../../chapter-data";
 import { CampusIcon } from "../ChapterDirectory";
+import content from "../../../content/pages/chapters.json";
+import { Rich, fill, link, linkProps, str } from "../../lib/content";
+
+// Words on each chapter page come from content/pages/chapters.json -> chapterPage (/admin -> Pages -> Chapters page).
+const t = content.chapterPage ?? ({} as typeof content.chapterPage);
 
 export function generateStaticParams() {
   return chapters.map(c => ({ slug: chapterSlug(c) }));
@@ -27,21 +32,21 @@ export default async function Chapter({ params }: { params: Promise<{ slug: stri
   const { name, location, logo, instagram, email } = chapter;
   const isActive = chapter.status === "active";
 
-  return <Shell active="chapters">
+  const button = link(isActive ? t.activeButton : t.pastButton);
+  const all = link(t.allLink);
+  return <Shell active="/chapters">
     <PageHero
       index="Chapter"
-      kicker={isActive ? "Active chapter" : "Past chapter"}
+      kicker={str(isActive ? t.activeKicker : t.pastKicker)}
       tone="green"
-      title={<>{name}<br /><i>{isActive ? "organizes here." : "organized here."}</i></>}
-      intro={isActive
-        ? `${location}. An active chapter of Students Organize For Syria.`
-        : `${location}. This SOS chapter is not active right now. Students here can bring it back.`}
+      title={<>{name}<br /><i>{str(isActive ? t.activeTitleEnd : t.pastTitleEnd)}</i></>}
+      intro={fill(str(isActive ? t.activeIntro : t.pastIntro), { location, name })}
     />
     <section className={`chapter-profile ${isActive ? "is-active" : "is-past"}`}>
       <div className={`profile-art chapter-logo-art${logo ? "" : " is-mark"}`}>{logo ? <img src={logo} alt={`${name} logo`}/> : <CampusIcon chapter={chapter}/>}</div>
       <div>
-        <p className="overline">Campus chapter</p>
-        <h2>{isActive ? <>Built by students.<br />Connected nationally.</> : <>Ready for<br />its next chapter.</>}</h2>
+        <p className="overline">{str(t.label)}</p>
+        <h2><Rich text={isActive ? t.activeHeading : t.pastHeading}/></h2>
         <dl>
           <div><dt>Campus</dt><dd>{name}</dd></div>
           <div><dt>Location</dt><dd>{location}</dd></div>
@@ -53,13 +58,11 @@ export default async function Chapter({ params }: { params: Promise<{ slug: stri
           <div><dt>Network</dt><dd>Students Organize For Syria</dd></div>
         </dl>
         {isActive
-          ? <p>Study here? Join the chapter and organize with students on your campus.{instagram ? " Follow the chapter on Instagram for meetings and events." : ""}</p>
-          : <p>Want to bring SOS back to this campus? The national team will help you restart the chapter, from finding co-organizers to planning your first event.</p>}
+          ? <p>{str(t.activeBody)}{instagram && str(t.activeInstagramBody) ? ` ${str(t.activeInstagramBody)}` : ""}</p>
+          : <p>{str(t.pastBody)}</p>}
         <div className="chapter-actions">
-          {isActive
-            ? <a className="pill pill-green" href="/get-involved?form=member#apply">Join this chapter ↗</a>
-            : <a className="pill pill-green" href="/get-involved?form=chapter#apply">Revive this chapter ↗</a>}
-          <Link className="line-link" href="/chapters">All chapters ↗</Link>
+          {button && <a className="pill pill-green" {...linkProps(button.url)}>{button.label} ↗</a>}
+          {all && <Link className="line-link" href={all.url}>{all.label} ↗</Link>}
         </div>
       </div>
     </section>

@@ -1,0 +1,33 @@
+{
+  "seoTitle": "Newsletter | Students Organize For Syria",
+  "seoDescription": "A monthly email from Students Organize For Syria with chapter updates, organizer voices, opportunities to act, and new statements.",
+  "label": "What you’ll get",
+  "title": "Stay close\nto the movement.",
+  "intro": "A monthly email from Students Organize For Syria with chapter updates, organizer voices, opportunities to act, and new statements.",
+  "perks": [
+    {
+      "title": "Chapter updates",
+      "body": "What chapters across the country are organizing, from campus events to new and revived chapters."
+    },
+    {
+      "title": "Organizer voices",
+      "body": "Stories and reflections from the students doing the work."
+    },
+    {
+      "title": "Opportunities to act",
+      "body": "Campaigns, events, and ways to show up for Syria on your campus and in your community."
+    },
+    {
+      "title": "New statements",
+      "body": "New official statements."
+    }
+  ],
+  "howOften": "Monthly.",
+  "privacy": "We use your email only to send Students Organize For Syria updates. We never sell or share it.",
+  "latestLabel": "Latest from SOS",
+  "latestHeading": "Recent statements",
+  "latestLink": {
+    "label": "All statements",
+    "url": "/media#statements"
+  }
+}

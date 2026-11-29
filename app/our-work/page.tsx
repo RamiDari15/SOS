@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { PageHero, Shell } from "../Interior";
-const work=[["Organize campuses","Build student chapters that turn campuses into engines for community, education, advocacy, and action."],["Advocate for Syria","Equip students to center informed Syrian voices and move public conversation toward justice and solidarity."],["Mobilize resources","Turn attention into material support through focused fundraising, partnerships, and community campaigns."],["Develop organizers","Offer training, mentorship, conferences, and pathways that help students stay in the work for the long haul."]];
-export const metadata: Metadata = {
-  title: "Our work | Students Organize For Syria",
-  description: "Our chapters give students concrete ways to organize, advocate, mobilize resources, and grow together.",
-};
+import page from "../../content/pages/our-work.json";
+import { arr, pad2, str } from "../lib/content";
 
-export default function Work(){return <Shell active="work"><PageHero index="02" kicker="Our work" tone="green" title={<>Power is something<br />we <i>practice.</i></>} intro="Our chapters give students concrete ways to organize, advocate, mobilize resources, and grow together."/><section className="work-index">{work.map(([title,body],i)=><article data-reveal key={title}><span>0{i+1}</span><div><h2>{title}</h2></div><p>{body}</p></article>)}</section><section className="legacy-model"><p className="overline">How the movement works</p><h2>Education. Advocacy. Fundraising.</h2><div className="pillars"><article><b>Education</b><span>Education & awareness</span></article><article><b>Advocacy</b><span>Advocacy & solidarity</span></article><article><b>Fundraising</b><span>Fundraising & direct support</span></article></div><p className="verification-note">Education, advocacy, and fundraising work together to turn campus energy into sustained support for Syria.</p></section></Shell>}
+// Words come from content/pages/our-work.json (/admin -> Pages -> Our work page).
+type Item = { title?: string; body?: string; caption?: string };
+export const metadata: Metadata = { title: str(page.seoTitle), description: str(page.seoDescription) };
+
+export default function Work(){return <Shell active="/our-work"><PageHero index="02" kicker={str(page.kicker)} tone="green" title={str(page.title)} intro={str(page.intro)}/><section className="work-index">{arr<Item>(page.areas).filter(a=>str(a.title)).map((a,i)=><article data-reveal key={i}><span>{pad2(i)}</span><div><h2>{str(a.title)}</h2></div><p>{str(a.body)}</p></article>)}</section><section className="legacy-model"><p className="overline">{str(page.modelLabel)}</p><h2>{str(page.modelHeading)}</h2><div className="pillars">{arr<Item>(page.pillars).filter(p=>str(p.title)).map((p,i)=><article key={i}><b>{str(p.title)}</b><span>{str(p.caption)}</span></article>)}</div>{str(page.note) && <p className="verification-note">{str(page.note)}</p>}</section></Shell>}

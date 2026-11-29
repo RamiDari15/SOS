@@ -1,0 +1,20 @@
+{
+  "seoTitle": "News & statements | Students Organize For Syria",
+  "seoDescription": "Official statements and public positions from Students Organize For Syria, newest first.",
+  "kicker": "News & statements",
+  "title": "Our voices.\n*On the record.*",
+  "intro": "Official statements and public positions from Students Organize For Syria, newest first.",
+  "statementsLabel": "Statements",
+  "statementsHeading": "Official statements",
+  "closingLabel": "Stay connected",
+  "closingHeading": "Stories from the movement.",
+  "closingBody": "Read stories from organizers, chapters, campaigns, and the wider SOS community in the monthly newsletter. Press coverage and the photo archive live on the Media page.",
+  "closingButton": {
+    "label": "Join the monthly newsletter",
+    "url": "/newsletter"
+  },
+  "closingButton2": {
+    "label": "Visit the media archive",
+    "url": "/media"
+  }
+}

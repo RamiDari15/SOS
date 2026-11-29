@@ -1,11 +1,28 @@
 import type { Metadata } from "next";
 import { PageHero, Shell } from "../Interior";
 import { givingSlots } from "../site-data";
+import { contactEmail } from "../site-settings";
 import { DonatePanel } from "./DonatePanel";
+import page from "../../content/pages/donate.json";
+import site from "../../content/site.json";
+import { Rich, arr, pad2, str } from "../lib/content";
 
-export const metadata: Metadata = {
-  title: "Donate | Students Organize For Syria",
-  description: "Support students who organize, educate their campuses, advocate for Syria, and sustain a national community.",
+// Words, amounts and the optional online checkout link come from content/pages/donate.json
+// (/admin -> Pages -> Donate page). The "Where your money goes" boxes are /admin -> Lists -> Donate page photos.
+export const metadata: Metadata = { title: str(page.seoTitle), description: str(page.seoDescription) };
+
+const panel = {
+  label: str(page.panelLabel),
+  heading: str(page.panelHeading),
+  body: str(page.panelBody),
+  amounts: arr<unknown>(page.amounts).map(a => str(String(a ?? "")).replace(/[^0-9.]/g, "")).filter(Boolean),
+  defaultAmount: str(page.defaultAmount).replace(/[^0-9.]/g, ""),
+  checkoutUrl: str(page.checkoutUrl),
+  checkoutLabel: str(page.checkoutLabel) || "Give online",
+  statusNote: str(page.statusNote),
+  taxNote: str(page.taxNote),
+  legalName: str(site.legalName),
+  ein: str(site.ein),
 };
 
-export default function Donate(){return <Shell active="donate"><PageHero index="09" kicker="Support the movement" tone="green" title={<>Fuel student<br/><i>power.</i></>} intro="Your support can help students organize, educate their campuses, advocate for Syria, and sustain a national community."/><div className="palette-proof" aria-hidden="true"><i/><i/><i/><i/><i/></div><section className="donation-stage"><div className="donation-story"><p className="overline">Give today</p><h2>Back the people<br/>building what’s next.</h2><p>Every gift helps students organize on their campuses and stay connected as a national network. Send your pledge to our team below and we will follow up by email; online checkout opens soon.</p><p className="donation-note"><b>Donation contact</b><br/><a href="mailto:sos@organize4syria.com?subject=Donation%20inquiry">sos@organize4syria.com</a></p></div><DonatePanel/></section><section className="giving-uses"><div className="giving-head"><p className="overline">Your support at work</p><h2>Where your<br/><i>money goes.</i></h2></div><div className="giving-grid">{givingSlots.map((slot,i)=><figure key={slot.title} data-reveal>{/* Real photos: add rights-cleared images to public/donate/ and set `image` on the slot in app/site-data.ts (givingSlots). */}{slot.image ? <img src={slot.image} alt={slot.alt ?? ""}/> : <div className="giving-placeholder" aria-hidden="true"><span>{String(i+1).padStart(2,"0")}</span><small>Photo coming soon</small></div>}<figcaption><span>{String(i+1).padStart(2,"0")}</span><h3>{slot.title}</h3><p>{slot.caption}</p></figcaption></figure>)}</div></section></Shell>}
+export default function Donate(){return <Shell active="/donate"><PageHero index="09" kicker={str(page.kicker)} tone="green" title={str(page.title)} intro={str(page.intro)}/><div className="palette-proof" aria-hidden="true"><i/><i/><i/><i/><i/></div><section className="donation-stage"><div className="donation-story"><p className="overline">{str(page.storyLabel)}</p><h2><Rich text={page.storyHeading}/></h2><p><Rich text={page.storyBody}/></p>{str(page.contactLabel) && <p className="donation-note"><b>{str(page.contactLabel)}</b><br/><a href={`mailto:${contactEmail}?subject=Donation%20inquiry`}>{contactEmail}</a></p>}</div><DonatePanel {...panel}/></section><section className="giving-uses"><div className="giving-head"><p className="overline">{str(page.usesLabel)}</p><h2><Rich text={page.usesHeading}/></h2></div><div className="giving-grid">{givingSlots.map((slot,i)=><figure key={slot.title} data-reveal>{slot.image ? <img src={slot.image} alt={slot.alt ?? ""}/> : <div className="giving-placeholder" aria-hidden="true"><span>{pad2(i)}</span><small>Photo coming soon</small></div>}<figcaption><span>{pad2(i)}</span><h3>{slot.title}</h3><p>{slot.caption}</p></figcaption></figure>)}</div></section></Shell>}

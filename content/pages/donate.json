@@ -1,0 +1,28 @@
+{
+  "seoTitle": "Donate | Students Organize For Syria",
+  "seoDescription": "Support students who organize, educate their campuses, advocate for Syria, and sustain a national community.",
+  "kicker": "Support the movement",
+  "title": "Fuel student\n*power.*",
+  "intro": "Your support can help students organize, educate their campuses, advocate for Syria, and sustain a national community.",
+  "storyLabel": "Give today",
+  "storyHeading": "Back the people\nbuilding what’s next.",
+  "storyBody": "Every gift helps students organize on their campuses and stay connected as a national network. Send your pledge to our team below and we will follow up by email; online checkout opens soon.",
+  "contactLabel": "Donation contact",
+  "panelLabel": "Choose an amount",
+  "panelHeading": "Make an investment in student organizing.",
+  "panelBody": "Pick an amount and tell us where to reach you. Your pledge goes straight to our team, and we will reply with how to complete your gift.",
+  "amounts": [
+    "25",
+    "50",
+    "100",
+    "250",
+    "500"
+  ],
+  "defaultAmount": "50",
+  "checkoutUrl": "",
+  "checkoutLabel": "Give online",
+  "statusNote": "Online checkout opens soon",
+  "taxNote": "",
+  "usesLabel": "Your support at work",
+  "usesHeading": "Where your\n*money goes.*"
+}

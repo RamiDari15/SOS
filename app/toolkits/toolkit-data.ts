@@ -1,46 +1,48 @@
 // =============================================================================
 // SOS TOOLKIT CONTENT
-// Everything on /toolkits and the printable templates comes from this file.
+// The words on /toolkits come from content/pages/toolkits.json (edited in /admin).
+// The printable templates below are still written here (code-only).
 // The downloadable copies live in public/toolkit/docs/<slug>.md. If you change a
 // template here, update its .md file too (same headings, same blanks).
 // =============================================================================
 
 import { contactEmail, facebookLabel, facebookUrl, instagramHandle, instagramProfileUrl, organizingGuideUrl } from "../site-settings";
+import page from "../../content/pages/toolkits.json";
+import site from "../../content/site.json";
+import { arr, fill, isExternal, link, str } from "../lib/content";
 
 export const ORG_NAME = "Students Organize For Syria";
-export const LEGAL_NAME = "STUDENTS ORGANIZE FOR SYRIA INC";
-export const EIN = "81-3410686";
+export const LEGAL_NAME = str(site.legalName) || "STUDENTS ORGANIZE FOR SYRIA INC";
+export const EIN = str(site.ein) || "81-3410686";
 // Email, social links and the organizing-guide link are edited in /admin -> Site settings.
 export const CONTACT_EMAIL = contactEmail;
 export const GUIDE_URL = organizingGuideUrl;
 
-/** Board-approved mission (wording unchanged; "For" capitalised to match the official name). Do not edit without board approval. */
-export const MISSION =
-  "Students Organize For Syria’s ultimate goal is to effectively mobilize for Syria from within the diaspora. We are committed to sustaining a strong, united student network that honors the Syrian revolution, champions advocacy, and empowers a new generation to take part in rebuilding and shaping Syria’s future.";
+// The words on /toolkits (steps, naming rules, mission, description, brand kit link) are edited in
+// /admin -> Pages -> Toolkits page (content/pages/toolkits.json).
+const placeholders = { legalName: LEGAL_NAME, ein: EIN, email: CONTACT_EMAIL, guide: GUIDE_URL };
 
-/** Built only from copy already published on the site (About page, homepage, chapters). */
-export const BOILERPLATE =
-  "Students Organize For Syria (SOS) is a national, student-led movement rooted in advocacy, solidarity, and action for Syria. SOS grew from two student efforts, Save Our Syrian Freedom at Arizona State University (2012) and Students for Syrian Relief at Yale (2013), into a unified, nationwide student network. Today, SOS chapters give students concrete ways to organize, advocate, mobilize resources, and grow together.";
+/** Board-approved mission. Do not edit without board approval. */
+export const MISSION = str(page.mission);
+
+export const BOILERPLATE = str(page.description);
 
 export const socials = [
   { label: "Instagram", handle: `@${instagramHandle}`, url: instagramProfileUrl },
   { label: "Facebook", handle: facebookLabel, url: facebookUrl },
 ] as const;
 
-export const nameRules: { title: string; body: string }[] = [
-  { title: "Full name first", body: "Write “Students Organize For Syria” on first mention, then “SOS” after that." },
-  { title: "Capital F", body: "It is “Organize For Syria,” with a capital F, everywhere: posts, flyers, emails, and slides." },
-  { title: "Name your chapter clearly", body: "Pair the full name with your school, for example “Students Organize For Syria at [your school],” so people know you are part of the national network." },
-  { title: "Official paperwork", body: `Some forms ask for the legal name or EIN. Legal name: ${LEGAL_NAME}. EIN: ${EIN}. Questions? Email ${CONTACT_EMAIL}.` },
-];
+export const nameRules: { title: string; body: string }[] = arr<{ title?: string; body?: string }>(page.nameRules)
+  .filter(r => str(r.title))
+  .map(r => ({ title: str(r.title), body: fill(str(r.body), placeholders) }));
 
-export const chapterSteps: { title: string; body: string; link?: { href: string; label: string; external?: boolean } }[] = [
-  { title: "Read the organizing guide", body: "The New Chapter Organizing Guide walks through recognition steps, launch planning, and chapter standards for Students Organize For Syria chapters.", link: GUIDE_URL ? { href: GUIDE_URL, label: "Open the organizing guide", external: true } : undefined },
-  { title: "Check the chapter directory", body: "See whether your campus already has an active chapter to join, or a past chapter you can bring back.", link: { href: "/chapters", label: "Browse chapters" } },
-  { title: "Find your co-organizers", body: "A chapter starts with students who refuse to stay on the sidelines. Bring a few friends in early and share the work from day one." },
-  { title: "Tell us about your campus", body: "The start-a-chapter form asks for your name, email, school, state or region, phone number, and why this campus, why now. The national team will follow up with next steps.", link: { href: "/get-involved?form=chapter#apply", label: "Start a chapter" } },
-  { title: "Hold your first meeting", body: "Use the meeting agenda and event checklist below to plan your first gathering, then keep notes so the next organizers can pick up where you left off." },
-];
+export const chapterSteps: { title: string; body: string; link?: { href: string; label: string; external?: boolean } }[] = arr<{ title?: string; body?: string; link?: unknown }>(page.steps)
+  .filter(s => str(s.title))
+  .map(s => {
+    const l = link(s.link);
+    const href = l ? fill(l.url, placeholders).trim() : "";
+    return { title: str(s.title), body: fill(str(s.body), placeholders), link: l && href && !href.includes("{") ? { href, label: l.label, external: isExternal(href) } : undefined };
+  });
 
 // -----------------------------------------------------------------------------
 // Printable templates. Generic organizing tools: they contain prompts and blanks,
@@ -121,7 +123,6 @@ export const templates: Template[] = [
 export const findTemplate = (slug: string) => templates.find(t => t.slug === slug);
 export const templateFile = (t: Template) => `/toolkit/docs/${t.slug}.md`;
 
-// -----------------------------------------------------------------------------
-// Brand kit: a Google Drive folder the national team keeps up to date. Paste its share link
-// here to show the "Brand kit" button on /toolkits; while it is empty the section is hidden.
-export const BRAND_KIT_URL: string = "https://drive.google.com/drive/folders/1Q4we0qlR2V6HGYaLCv7QgAB-F9Wh6ZFF";
+// Brand kit: a Google Drive folder the national team keeps up to date. Its link is edited in
+// /admin -> Pages -> Toolkits page -> "Brand kit link"; while it is empty the section is hidden.
+export const BRAND_KIT_URL: string = str(page.brandKitUrl);
