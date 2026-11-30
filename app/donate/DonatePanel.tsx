@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { FormStatus, Honeypot, SubmitButton, SuccessPanel, useFormSubmission } from "../Forms";
-import { ORG_EMAIL, ORG_NAME } from "../lib/forms";
+import { FormStatus, Honeypot, SubmitButton, SuccessPanel, WithEmail, fieldText, formText, useFormSubmission } from "../Forms";
+import { ORG_NAME } from "../lib/forms";
 
 const DEFAULT_PRESETS = ["25", "50", "100", "250", "500"];
 
@@ -39,8 +39,8 @@ export function DonatePanel(text: Partial<DonatePanelText>) {
     const { name, email, amount: given } = status.fields;
     const first = name?.split(" ")[0];
     return <div className="donation-panel">
-      <SuccessPanel className="donation-success" title={first ? `Thank you, ${first}.` : "Thank you."} again="Make another gift" onAgain={reset}>
-        Your {given || "gift"} pledge went to the {ORG_NAME} team. We’ll email <b>{email || "you"}</b> with how to complete your donation.
+      <SuccessPanel className="donation-success" title={first ? formText("donate", "successTitle", "Thank you, {firstName}.", { firstName: first }) : "Thank you."} again={formText("donate", "againButton", "Make another gift")} onAgain={reset}>
+        {formText("donate", "successText", `Your {amount} pledge went to the ${ORG_NAME} team. We’ll email {email} with how to complete your donation.`, { amount: given || "gift", email: email || "you" })}
       </SuccessPanel>
       {legal}
     </div>;
@@ -53,20 +53,20 @@ export function DonatePanel(text: Partial<DonatePanelText>) {
     {text.checkoutUrl && <p><a className="pill pill-green" href={text.checkoutUrl} target="_blank" rel="noreferrer">{text.checkoutLabel || "Give online"} ↗</a></p>}
     <div className="amount-grid" role="group" aria-label="Giving amount">
       {PRESETS.map(v => <button type="button" aria-pressed={choice === v} className={choice === v ? "active" : ""} onClick={() => setChoice(v)} key={v}>${v}</button>)}
-      <button type="button" aria-pressed={isOther} className={isOther ? "active" : ""} onClick={() => setChoice("other")}>Other</button>
+      <button type="button" aria-pressed={isOther} className={isOther ? "active" : ""} onClick={() => setChoice("other")}>{formText("donate", "otherButton", "Other")}</button>
     </div>
-    {isOther && <label className="amount-other">Your amount (USD)<span><b aria-hidden="true">$</b><input type="text" inputMode="decimal" autoComplete="off" value={custom} onChange={e => setCustom(e.target.value)} placeholder="75" required autoFocus/></span></label>}
+    {isOther && <label className="amount-other">{fieldText("donate", "amount", "Your amount (USD)").label}<span><b aria-hidden="true">$</b><input type="text" inputMode="decimal" autoComplete="off" value={custom} onChange={e => setCustom(e.target.value)} placeholder={fieldText("donate", "amount", "", "75").placeholder} required autoFocus/></span></label>}
     <input type="hidden" name="amount" value={amount ? `$${amount}` : ""}/>
     {errorFor("amount")}
     <div className="give-fields">
-      <label><span>Name</span><input {...fieldProps("name")} autoComplete="name" required maxLength={120} placeholder="Your full name"/>{errorFor("name")}</label>
-      <label><span>Email</span><input {...fieldProps("email")} type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com"/>{errorFor("email")}</label>
-      <label className="give-note"><span>Note (optional)</span><textarea {...fieldProps("note")} rows={2} maxLength={2000} placeholder="In honor of someone, a chapter to support, or a question"/>{errorFor("note")}</label>
+      <label><span>{fieldText("donate", "name", "Name").label}</span><input {...fieldProps("name")} autoComplete="name" required maxLength={120} placeholder={fieldText("donate", "name", "", "Your full name").placeholder}/>{errorFor("name")}</label>
+      <label><span>{fieldText("donate", "email", "Email").label}</span><input {...fieldProps("email")} type="email" autoComplete="email" required maxLength={254} placeholder={fieldText("donate", "email", "", "you@example.com").placeholder}/>{errorFor("email")}</label>
+      <label className="give-note"><span>{fieldText("donate", "note", "Note (optional)").label}</span><textarea {...fieldProps("note")} rows={2} maxLength={2000} placeholder={fieldText("donate", "note", "", "In honor of someone, a chapter to support, or a question").placeholder}/>{errorFor("note")}</label>
     </div>
     <Honeypot/>
-    <div className="give-submit"><SubmitButton busy={busy}>Give {amountText}</SubmitButton></div>
+    <div className="give-submit"><SubmitButton busy={busy}>{formText("donate", "button", "Give {amount}", { amount: amountText })}</SubmitButton></div>
     <FormStatus status={status}/>
-    <p className="give-alt">Sent to our team at <a href={`mailto:${ORG_EMAIL}?subject=${encodeURIComponent("Donation inquiry")}`}>{ORG_EMAIL}</a>.</p>
+    <p className="give-alt"><WithEmail subject="Donation inquiry" text={formText("donate", "fineprint", "Sent to our team at {email}.")}/></p>
     {!text.checkoutUrl && text.statusNote && <div className="give-status"><i aria-hidden="true"/><span>{text.statusNote}</span></div>}
     {legal}
   </form>;

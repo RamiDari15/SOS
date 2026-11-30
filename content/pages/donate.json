@@ -24,5 +24,6 @@
   "statusNote": "Online checkout opens soon",
   "taxNote": "",
   "usesLabel": "Your support at work",
-  "usesHeading": "Where your\n*money goes.*"
+  "usesHeading": "Where your\n*money goes.*",
+  "extraSections": []
 }

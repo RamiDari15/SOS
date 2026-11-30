@@ -47,5 +47,6 @@
       "label": "All chapters",
       "url": "/chapters"
     }
-  }
+  },
+  "extraSections": []
 }

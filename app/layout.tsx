@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Archivo, Archivo_Black } from "next/font/google";
 import site from "../content/site.json";
+import theme from "../content/theme.json";
 import { str } from "./lib/content";
 import "./globals.css";
 import "./styles/chapters.css";
@@ -10,6 +11,7 @@ import "./styles/content.css";
 import "./styles/toolkit.css";
 import "./styles/fit.css";
 import "./styles/scroll.css";
+import "./styles/blocks.css";
 
 const archivo = Archivo({ variable: "--font-body", subsets: ["latin"] });
 const archivoBlack = Archivo_Black({ variable: "--font-display", weight: "400", subsets: ["latin"] });
@@ -32,6 +34,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+// Site colours, edited in /admin -> "Colours" (content/theme.json). Only real colour codes are used.
+const COLOUR_KEYS = ["green", "red", "ink", "paper", "cream", "acid", "emerald", "forest"] as const;
+const themeCss = COLOUR_KEYS
+  .map(key => [key, str((theme as Record<string, unknown>)[key])] as const)
+  .filter(([, value]) => /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(value))
+  .map(([key, value]) => `--${key}:${value}`)
+  .join(";");
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${archivo.variable} ${archivoBlack.variable}`}>{children}</body></html>;
+  return <html lang="en"><body className={`${archivo.variable} ${archivoBlack.variable}`}>{themeCss && <style>{`:root{${themeCss}}`}</style>}{children}</body></html>;
 }

@@ -3,6 +3,7 @@
  * Used by the server route (app/api/forms/route.ts) for validation and by
  * the client (app/Forms.tsx) for the mailto fallback. No secrets here.
  */
+import formsText from "../../content/forms.json";
 
 export const FORM_TYPES = ["contact", "member", "chapter", "newsletter", "donation"] as const;
 export type FormType = (typeof FORM_TYPES)[number];
@@ -16,26 +17,24 @@ export const ORG_NAME = "Students Organize For Syria";
  */
 export const ORG_EMAIL = "sos@organize4syria.com";
 
-export const CONTACT_TOPICS = [
-  "Start or join a chapter",
-  "Toolkit request",
-  "Partnership",
-  "Press or statement",
-  "General inquiry",
-] as const;
+// Form wording, contact topics and member roles are edited in /admin -> Forms (content/forms.json).
+// The server checks submitted choices against the same lists, so they always match.
+const clean = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+type Topic = { label?: unknown; shortcut?: unknown };
+const topicEntries = (Array.isArray(formsText.contact?.topics) ? (formsText.contact.topics as Topic[]) : [])
+  .map(t => ({ label: clean(t.label), shortcut: clean(t.shortcut).toLowerCase() }))
+  .filter(t => t.label);
 
-/** `/contact?topic=…` values used by links across the site, mapped to the select option. */
-const TOPIC_PARAMS: Record<string, (typeof CONTACT_TOPICS)[number]> = {
-  toolkit: "Toolkit request",
-  chapter: "Start or join a chapter",
-  partner: "Partnership",
-  partnership: "Partnership",
-  press: "Press or statement",
-};
+export const CONTACT_TOPICS: readonly string[] = topicEntries.length ? topicEntries.map(t => t.label) : ["General inquiry"];
+
+/** `/contact?topic=…` values used by links across the site, mapped to the select option by its shortcut. */
+const TOPIC_ALIASES: Record<string, string> = { partnership: "partner" };
 
 export function topicFromParam(param: unknown): string {
   const value = Array.isArray(param) ? param[0] : param;
-  return typeof value === "string" ? TOPIC_PARAMS[value.toLowerCase()] ?? "" : "";
+  if (typeof value !== "string") return "";
+  const key = TOPIC_ALIASES[value.toLowerCase()] ?? value.toLowerCase();
+  return topicEntries.find(t => t.shortcut === key)?.label ?? "";
 }
 
 export function modeFromParam(param: unknown): "member" | "chapter" {
@@ -43,7 +42,8 @@ export function modeFromParam(param: unknown): "member" | "chapter" {
   return value === "chapter" ? "chapter" : "member";
 }
 
-export const MEMBER_ROLES = ["General member", "Chapter officer", "Volunteer for campaigns", "Not sure yet"] as const;
+const roles = (Array.isArray(formsText.join?.roles) ? (formsText.join.roles as unknown[]) : []).map(clean).filter(Boolean);
+export const MEMBER_ROLES: readonly string[] = roles.length ? roles : ["Not sure yet"];
 
 type FieldKind = "text" | "email" | "tel" | "multiline" | "choice" | "consent";
 export type FieldSpec = {

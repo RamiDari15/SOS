@@ -87,5 +87,6 @@
   "contactButton": {
     "label": "Contact us",
     "url": "/contact?topic=toolkit#contact-form"
-  }
+  },
+  "extraSections": []
 }

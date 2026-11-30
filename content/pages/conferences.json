@@ -12,5 +12,6 @@
   "closingButton": {
     "label": "Propose a partnership",
     "url": "/contact"
-  }
+  },
+  "extraSections": []
 }

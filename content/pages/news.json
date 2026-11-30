@@ -16,5 +16,6 @@
   "closingButton2": {
     "label": "Visit the media archive",
     "url": "/media"
-  }
+  },
+  "extraSections": []
 }

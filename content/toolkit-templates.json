@@ -1,0 +1,392 @@
+{
+  "templates": [
+    {
+      "slug": "meeting-agenda",
+      "title": "Chapter meeting agenda",
+      "short": "Meeting agenda",
+      "summary": "Plan a focused chapter meeting, record decisions, and leave with clear owners for every next step.",
+      "sections": [
+        {
+          "kind": "fields",
+          "heading": "Meeting details",
+          "note": "",
+          "items": [
+            "Chapter",
+            "Date",
+            "Time",
+            "Location or video link",
+            "Facilitator",
+            "Note-taker"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "prompts",
+          "heading": "Purpose",
+          "note": "",
+          "items": [
+            "What should this meeting decide or produce?"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "table",
+          "heading": "Agenda",
+          "note": "A simple flow: welcome, follow-ups from last time, main discussion, decisions, next steps, announcements.",
+          "items": [],
+          "columns": [
+            "Time",
+            "Item",
+            "Lead",
+            "Outcome wanted"
+          ],
+          "rows": 6
+        },
+        {
+          "kind": "prompts",
+          "heading": "Decisions made",
+          "note": "",
+          "items": [
+            "Decision 1",
+            "Decision 2",
+            "Decision 3"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "table",
+          "heading": "Action items",
+          "note": "",
+          "items": [],
+          "columns": [
+            "Task",
+            "Owner",
+            "Due"
+          ],
+          "rows": 5
+        },
+        {
+          "kind": "fields",
+          "heading": "Next meeting",
+          "note": "",
+          "items": [
+            "Date and time",
+            "Location or link",
+            "Who sends the reminder"
+          ],
+          "columns": [],
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "slug": "event-checklist",
+      "title": "Event planning checklist",
+      "short": "Event checklist",
+      "summary": "Walk an event from first idea to follow-up, with a checklist for each stage.",
+      "sections": [
+        {
+          "kind": "fields",
+          "heading": "Event basics",
+          "note": "",
+          "items": [
+            "Event name",
+            "Date and time",
+            "Location",
+            "Lead organizer",
+            "Goal (what should people know, feel, or do afterwards?)",
+            "Expected audience"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "checklist",
+          "heading": "Four or more weeks before",
+          "note": "",
+          "items": [
+            "Agree on the goal and the audience",
+            "Choose a date that avoids exams and major campus events",
+            "Check your school’s rules for registering events and booking rooms",
+            "Reserve the room or space",
+            "Invite and confirm speakers or partners",
+            "Draft a budget and identify funding",
+            "Assign roles: lead, promotion, logistics, host"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "checklist",
+          "heading": "Two weeks before",
+          "note": "",
+          "items": [
+            "Create graphics using the SOS brand kit",
+            "Post on your chapter’s social media and campus channels",
+            "Set up an RSVP or sign-in method",
+            "Confirm accessibility needs (location, captions, seating)",
+            "Order supplies, food, or printing if needed",
+            "Share speaker details: time, place, run of show"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "checklist",
+          "heading": "Week of",
+          "note": "",
+          "items": [
+            "Send reminders to RSVPs and volunteers",
+            "Confirm the room, tech, and setup time",
+            "Prepare a run of show with timings",
+            "Print sign-in sheets and any handouts",
+            "Plan how you will share photos (ask for consent first)"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "checklist",
+          "heading": "Day of",
+          "note": "",
+          "items": [
+            "Arrive early to set up and test tech",
+            "Welcome people and collect sign-ins",
+            "Keep to the run of show",
+            "Take photos only of people who agreed",
+            "Clean up and return the space"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "checklist",
+          "heading": "After",
+          "note": "",
+          "items": [
+            "Thank speakers, partners, and volunteers",
+            "Follow up with attendees (next meeting, how to get involved)",
+            "Post a recap",
+            "Hold a short debrief: what worked, what to change",
+            "Record attendance and results for your semester report"
+          ],
+          "columns": [],
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "slug": "campaign-worksheet",
+      "title": "Campaign planning worksheet",
+      "short": "Campaign worksheet",
+      "summary": "Turn an issue into a campaign with a clear goal, audience, message, plan, and way to measure results.",
+      "sections": [
+        {
+          "kind": "fields",
+          "heading": "Campaign basics",
+          "note": "",
+          "items": [
+            "Campaign name",
+            "Chapter",
+            "Campaign lead",
+            "Start date",
+            "End date"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "prompts",
+          "heading": "The issue",
+          "note": "",
+          "items": [
+            "What problem are we responding to?",
+            "Why does it matter to our campus or community now?",
+            "Whose voices should we center, and how will we involve them?"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "prompts",
+          "heading": "Goal",
+          "note": "",
+          "items": [
+            "What does success look like? (Something you can count or clearly observe.)",
+            "What is the one thing we want people to do?"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "prompts",
+          "heading": "Audience",
+          "note": "",
+          "items": [
+            "Who do we need to reach?",
+            "Who can make the change we want?",
+            "Who are likely allies or partners?"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "prompts",
+          "heading": "Message",
+          "note": "",
+          "items": [
+            "Our message in one sentence",
+            "Three supporting points",
+            "Call to action"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "table",
+          "heading": "Plan",
+          "note": "List each tactic: an event, a tabling day, a fundraiser, an advocacy action, a social push.",
+          "items": [],
+          "columns": [
+            "Tactic",
+            "Date",
+            "Owner",
+            "Resources needed"
+          ],
+          "rows": 6
+        },
+        {
+          "kind": "prompts",
+          "heading": "Budget and resources",
+          "note": "",
+          "items": [
+            "What will this cost, and where will the money come from?",
+            "What materials, space, or skills do we need?"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "prompts",
+          "heading": "Safety and care",
+          "note": "",
+          "items": [
+            "What risks should we plan for (physical, online, privacy)?",
+            "How will we look after organizers and participants?"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "prompts",
+          "heading": "Measuring and debrief",
+          "note": "",
+          "items": [
+            "How will we track progress?",
+            "What did we achieve?",
+            "What would we do differently next time?"
+          ],
+          "columns": [],
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "slug": "semester-report",
+      "title": "End-of-semester chapter report",
+      "short": "Semester report",
+      "summary": "Capture what your chapter did this term so the national team and next year’s organizers can build on it.",
+      "sections": [
+        {
+          "kind": "fields",
+          "heading": "Chapter details",
+          "note": "",
+          "items": [
+            "Chapter / school",
+            "Semester",
+            "Prepared by",
+            "Date"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "table",
+          "heading": "Chapter leadership",
+          "note": "",
+          "items": [],
+          "columns": [
+            "Role",
+            "Name",
+            "Contact"
+          ],
+          "rows": 5
+        },
+        {
+          "kind": "fields",
+          "heading": "Membership",
+          "note": "",
+          "items": [
+            "Approximate number of active members",
+            "How members found the chapter",
+            "How you keep in touch (group chat, email list, social)"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "table",
+          "heading": "Events and actions",
+          "note": "",
+          "items": [],
+          "columns": [
+            "Date",
+            "Event or action",
+            "Attendance",
+            "Partners"
+          ],
+          "rows": 6
+        },
+        {
+          "kind": "prompts",
+          "heading": "Campaigns and fundraising",
+          "note": "",
+          "items": [
+            "Campaigns you ran or joined",
+            "Funds raised, and where they went",
+            "Partners you worked with"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "prompts",
+          "heading": "Reflection",
+          "note": "",
+          "items": [
+            "Highlights we are proud of",
+            "Challenges we faced",
+            "Support we would like from the national team"
+          ],
+          "columns": [],
+          "rows": 0
+        },
+        {
+          "kind": "prompts",
+          "heading": "Next semester",
+          "note": "",
+          "items": [
+            "Goals for next semester",
+            "Who is leading next semester?",
+            "Links to photos, posts, or press"
+          ],
+          "columns": [],
+          "rows": 0
+        }
+      ]
+    }
+  ]
+}

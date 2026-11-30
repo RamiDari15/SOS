@@ -6,6 +6,7 @@ import { statementLinkLabel, statements } from "../site-data";
 import { contactEmail } from "../site-settings";
 import page from "../../content/pages/newsletter.json";
 import { Rich, arr, linkProps, link, str } from "../lib/content";
+import { Blocks } from "../Blocks";
 
 // Words come from content/pages/newsletter.json (/admin -> Pages -> Newsletter page).
 // The "Recent statements" cards are the top three in /admin -> Lists -> Official statements.
@@ -67,6 +68,6 @@ export default function Newsletter() {
         </div>
         <p className="newsletter-unsubscribe">Want to stop getting emails? Email <a href={UNSUBSCRIBE}>{contactEmail}</a> with “Unsubscribe”.</p>
       </section>
-    </Shell>
+    <Blocks blocks={page.extraSections}/></Shell>
   );
 }

@@ -10,7 +10,23 @@
   </head>
   <body>
     <!-- Decap CMS: edits the files in content/ and saves them to GitHub. Guide: docs/ADMIN-GUIDE.md -->
-    <script>window.CMS_MANUAL_INIT = true;</script>
+    <script>
+      window.CMS_MANUAL_INIT = true;
+      // The editor ignores its settings file unless the server labels it as YAML, and some hosts
+      // send .yml files as a generic download. Relabel it here so the editor loads on any host.
+      (function () {
+        var original = window.fetch;
+        window.fetch = function (input, init) {
+          return original.apply(this, arguments).then(function (res) {
+            var url = typeof input === "string" ? input : (input && input.url) || "";
+            if (!/\/admin\/config\.yml(\?|$)/.test(url) || /yaml/.test(res.headers.get("content-type") || "")) return res;
+            return res.text().then(function (body) {
+              return new Response(body, { status: res.status, statusText: res.statusText, headers: { "content-type": "text/yaml" } });
+            });
+          });
+        };
+      })();
+    </script>
     <script src="https://unpkg.com/decap-cms@3.16.3/dist/decap-cms.js"></script>
     <script>
       // Sign in through this site's own /api/admin-auth (see app/lib/admin-auth.ts).

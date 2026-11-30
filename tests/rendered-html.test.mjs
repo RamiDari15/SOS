@@ -116,16 +116,24 @@ test("/newsletter is a finished signup page with the latest statements", async (
   assert.match(html, /We never sell or share it/);
 });
 
-test("toolkit templates render, download files exist, unknown template is 404", async () => {
+test("toolkit templates render, their .md downloads work, unknown template is 404", async () => {
   for (const slug of ["meeting-agenda", "event-checklist", "campaign-worksheet", "semester-report"]) {
     const res = await request(`/toolkits/${slug}`);
     assert.equal(res.status, 200, `/toolkits/${slug}`);
     const html = await res.text();
     assert.notEqual(h1Text(html), "", `/toolkits/${slug} has an h1`);
-    assert.match(html, new RegExp(`href="/toolkit/docs/${slug}\\.md"`), `${slug} links its .md download`);
-    await readFile(new URL(`../public/toolkit/docs/${slug}.md`, import.meta.url), "utf8");
+    assert.match(html, new RegExp(`href="/toolkits/${slug}/download"`), `${slug} links its .md download`);
+    const md = await request(`/toolkits/${slug}/download`);
+    assert.equal(md.status, 200, `/toolkits/${slug}/download`);
+    assert.match(md.headers.get("content-type") ?? "", /text\/markdown/);
+    assert.match(md.headers.get("content-disposition") ?? "", new RegExp(`${slug}\\.md`));
+    assert.match(await md.text(), /^# /);
   }
   assert.equal((await request("/toolkits/not-a-template")).status, 404);
+  assert.equal((await request("/toolkits/not-a-template/download")).status, 404);
+  const old = await request("/toolkit/docs/meeting-agenda.md", { redirect: "manual" });
+  assert.ok([301, 302, 307, 308].includes(old.status), "old .md links redirect");
+  assert.match(old.headers.get("location") ?? "", /\/toolkits\/meeting-agenda\/download$/);
 });
 
 test("unknown chapter returns 404", async () => {

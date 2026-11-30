@@ -36,12 +36,26 @@ collections:
       label: Home page
       file: content/pages/home.json
       fields:
+      - name: sectionOrder
+        label: Section order (below the top of the page)
+        label_singular: section
+        widget: list
+        required: false
+        collapsed: false
+        hint: Drag to change the order. Remove a section to hide it from the home page; add it back with the button. The top of the page (logo and photo) always comes first.
+        field: {name: section, label: Section, widget: select, options: [{label: Moving text banner, value: ticker}, {label: The movement, value: movement}, {label: Our work (three cards), value: work}, {label: Chapters (moving campus cards), value: chapters}, {label: My extra sections, value: extra}]}
       - name: hero
         label: 1. Top of the page (logo, buttons, photo)
         widget: object
         collapsed: false
         fields:
-        - {name: tags, label: Small tags above the logo, label_singular: tag, widget: list, required: false, collapsed: false, field: {name: tag, label: Tag, widget: string, required: false}}
+        - name: tags
+          label: Small tags above the logo
+          label_singular: tag
+          widget: list
+          required: false
+          collapsed: false
+          field: {name: tag, label: Tag, widget: string, required: false}
         - {name: logo, label: Big logo, widget: image, required: false, choose_url: false}
         - {name: logoAlt, label: Logo description (for blind visitors), widget: string, required: false}
         - {name: intro, label: Sentence next to the button, widget: text, required: false}
@@ -65,7 +79,13 @@ collections:
           - {name: small, label: Small text, widget: string, required: false}
           - {name: label, label: Big text, widget: string, required: false}
           - {name: url, label: Goes to (link), widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
-        - {name: points, label: Points in the dark strip, label_singular: point, widget: list, required: false, collapsed: false, field: {name: point, label: Point, widget: string, required: false}}
+        - name: points
+          label: Points in the dark strip
+          label_singular: point
+          widget: list
+          required: false
+          collapsed: false
+          field: {name: point, label: Point, widget: string, required: false}
         - name: pointsLink
           label: Green link at the end of the strip
           widget: object
@@ -86,7 +106,13 @@ collections:
         - {name: image, label: Picture, widget: image, required: false, choose_url: false}
         - {name: imageAlt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
         - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
-        - {name: paragraphs, label: Paragraphs, label_singular: paragraph, widget: list, required: false, collapsed: false, field: {name: paragraph, label: Paragraph, widget: text, required: false, hint: Put **two stars** around words to make them bold.}}
+        - name: paragraphs
+          label: Paragraphs
+          label_singular: paragraph
+          widget: list
+          required: false
+          collapsed: false
+          field: {name: paragraph, label: Paragraph, widget: text, required: false, hint: Put **two stars** around words to make them bold.}
         - name: link
           label: Link under the paragraphs
           widget: object
@@ -144,6 +170,132 @@ collections:
           - {name: label, label: Button text, widget: string, required: false}
           - {name: url, label: Goes to (link), widget: string, required: false}
         hint: The moving campus cards come from Lists -> Chapters.
+      - name: extraSections
+        label: Extra sections at the bottom of this page
+        label_singular: section
+        widget: list
+        required: false
+        collapsed: true
+        typeKey: type
+        types:
+        - name: text
+          label: Text (heading + paragraphs + buttons)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: textImage
+          label: Text next to a picture
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: layout, label: Picture on which side, widget: select, default: imageLeft, options: [{label: Left, value: imageLeft}, {label: Right, value: imageRight}]}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: image
+          label: Big picture
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: caption, label: Caption, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: cards
+          label: Row of boxes
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Intro text, widget: text, required: false}
+          - name: cards
+            label: Boxes
+            label_singular: box
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+            - {name: title, label: Heading, widget: string, required: false}
+            - {name: body, label: Text, widget: text, required: false}
+            - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+            - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+            - {name: url, label: 'Goes to (link, optional)', widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+          - name: button
+            label: Button under the boxes
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: quote
+          label: Big quote
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: body, label: Quote, widget: text, required: false}
+          - {name: caption, label: Who said it, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: video
+          label: Video (YouTube or Vimeo)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: url, label: Video link, widget: string, required: false, hint: 'Paste the YouTube or Vimeo address, e.g. https://www.youtube.com/watch?v=...'}
+          - {name: caption, label: Text under the video, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        hint: 'Add your own sections: text, text with a picture, a big picture, a row of boxes, a quote or a video. Drag to reorder, X to remove.'
     - name: about
       label: About page
       file: content/pages/about.json
@@ -213,6 +365,132 @@ collections:
         fields:
         - {name: label, label: Button text, widget: string, required: false}
         - {name: url, label: Goes to (link), widget: string, required: false}
+      - name: extraSections
+        label: Extra sections at the bottom of this page
+        label_singular: section
+        widget: list
+        required: false
+        collapsed: true
+        typeKey: type
+        types:
+        - name: text
+          label: Text (heading + paragraphs + buttons)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: textImage
+          label: Text next to a picture
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: layout, label: Picture on which side, widget: select, default: imageLeft, options: [{label: Left, value: imageLeft}, {label: Right, value: imageRight}]}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: image
+          label: Big picture
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: caption, label: Caption, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: cards
+          label: Row of boxes
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Intro text, widget: text, required: false}
+          - name: cards
+            label: Boxes
+            label_singular: box
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+            - {name: title, label: Heading, widget: string, required: false}
+            - {name: body, label: Text, widget: text, required: false}
+            - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+            - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+            - {name: url, label: 'Goes to (link, optional)', widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+          - name: button
+            label: Button under the boxes
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: quote
+          label: Big quote
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: body, label: Quote, widget: text, required: false}
+          - {name: caption, label: Who said it, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: video
+          label: Video (YouTube or Vimeo)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: url, label: Video link, widget: string, required: false, hint: 'Paste the YouTube or Vimeo address, e.g. https://www.youtube.com/watch?v=...'}
+          - {name: caption, label: Text under the video, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        hint: 'Add your own sections: text, text with a picture, a big picture, a row of boxes, a quote or a video. Drag to reorder, X to remove.'
     - name: our-work
       label: Our work page
       file: content/pages/our-work.json
@@ -245,6 +523,132 @@ collections:
         - {name: title, label: Big word, widget: string, required: false}
         - {name: caption, label: Small caption, widget: string, required: false}
       - {name: note, label: Small note at the bottom, widget: text, required: false}
+      - name: extraSections
+        label: Extra sections at the bottom of this page
+        label_singular: section
+        widget: list
+        required: false
+        collapsed: true
+        typeKey: type
+        types:
+        - name: text
+          label: Text (heading + paragraphs + buttons)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: textImage
+          label: Text next to a picture
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: layout, label: Picture on which side, widget: select, default: imageLeft, options: [{label: Left, value: imageLeft}, {label: Right, value: imageRight}]}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: image
+          label: Big picture
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: caption, label: Caption, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: cards
+          label: Row of boxes
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Intro text, widget: text, required: false}
+          - name: cards
+            label: Boxes
+            label_singular: box
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+            - {name: title, label: Heading, widget: string, required: false}
+            - {name: body, label: Text, widget: text, required: false}
+            - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+            - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+            - {name: url, label: 'Goes to (link, optional)', widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+          - name: button
+            label: Button under the boxes
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: quote
+          label: Big quote
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: body, label: Quote, widget: text, required: false}
+          - {name: caption, label: Who said it, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: video
+          label: Video (YouTube or Vimeo)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: url, label: Video link, widget: string, required: false, hint: 'Paste the YouTube or Vimeo address, e.g. https://www.youtube.com/watch?v=...'}
+          - {name: caption, label: Text under the video, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        hint: 'Add your own sections: text, text with a picture, a big picture, a row of boxes, a quote or a video. Drag to reorder, X to remove.'
     - name: campaigns
       label: Campaigns page
       file: content/pages/campaigns.json
@@ -270,6 +674,132 @@ collections:
       - {name: archiveLabel, label: Past campaigns small label, widget: string, required: false}
       - {name: archiveHeading, label: Past campaigns heading, widget: string, required: false}
       - {name: archiveNote, label: Note under the past campaigns, widget: text, required: false}
+      - name: extraSections
+        label: Extra sections at the bottom of this page
+        label_singular: section
+        widget: list
+        required: false
+        collapsed: true
+        typeKey: type
+        types:
+        - name: text
+          label: Text (heading + paragraphs + buttons)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: textImage
+          label: Text next to a picture
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: layout, label: Picture on which side, widget: select, default: imageLeft, options: [{label: Left, value: imageLeft}, {label: Right, value: imageRight}]}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: image
+          label: Big picture
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: caption, label: Caption, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: cards
+          label: Row of boxes
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Intro text, widget: text, required: false}
+          - name: cards
+            label: Boxes
+            label_singular: box
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+            - {name: title, label: Heading, widget: string, required: false}
+            - {name: body, label: Text, widget: text, required: false}
+            - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+            - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+            - {name: url, label: 'Goes to (link, optional)', widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+          - name: button
+            label: Button under the boxes
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: quote
+          label: Big quote
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: body, label: Quote, widget: text, required: false}
+          - {name: caption, label: Who said it, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: video
+          label: Video (YouTube or Vimeo)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: url, label: Video link, widget: string, required: false, hint: 'Paste the YouTube or Vimeo address, e.g. https://www.youtube.com/watch?v=...'}
+          - {name: caption, label: Text under the video, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        hint: 'Add your own sections: text, text with a picture, a big picture, a row of boxes, a quote or a video. Drag to reorder, X to remove.'
     - name: chapters
       label: Chapters page (and each chapter's own page)
       file: content/pages/chapters.json
@@ -352,6 +882,132 @@ collections:
           - {name: label, label: Button text, widget: string, required: false}
           - {name: url, label: Goes to (link), widget: string, required: false}
         hint: The same words are used on every chapter's page. Each chapter's name, city, logo and Instagram are in Lists -> Chapters.
+      - name: extraSections
+        label: Extra sections at the bottom of this page
+        label_singular: section
+        widget: list
+        required: false
+        collapsed: true
+        typeKey: type
+        types:
+        - name: text
+          label: Text (heading + paragraphs + buttons)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: textImage
+          label: Text next to a picture
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: layout, label: Picture on which side, widget: select, default: imageLeft, options: [{label: Left, value: imageLeft}, {label: Right, value: imageRight}]}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: image
+          label: Big picture
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: caption, label: Caption, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: cards
+          label: Row of boxes
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Intro text, widget: text, required: false}
+          - name: cards
+            label: Boxes
+            label_singular: box
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+            - {name: title, label: Heading, widget: string, required: false}
+            - {name: body, label: Text, widget: text, required: false}
+            - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+            - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+            - {name: url, label: 'Goes to (link, optional)', widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+          - name: button
+            label: Button under the boxes
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: quote
+          label: Big quote
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: body, label: Quote, widget: text, required: false}
+          - {name: caption, label: Who said it, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: video
+          label: Video (YouTube or Vimeo)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: url, label: Video link, widget: string, required: false, hint: 'Paste the YouTube or Vimeo address, e.g. https://www.youtube.com/watch?v=...'}
+          - {name: caption, label: Text under the video, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        hint: 'Add your own sections: text, text with a picture, a big picture, a row of boxes, a quote or a video. Drag to reorder, X to remove.'
     - name: conferences
       label: Conferences page
       file: content/pages/conferences.json
@@ -375,6 +1031,132 @@ collections:
         fields:
         - {name: label, label: Button text, widget: string, required: false}
         - {name: url, label: Goes to (link), widget: string, required: false}
+      - name: extraSections
+        label: Extra sections at the bottom of this page
+        label_singular: section
+        widget: list
+        required: false
+        collapsed: true
+        typeKey: type
+        types:
+        - name: text
+          label: Text (heading + paragraphs + buttons)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: textImage
+          label: Text next to a picture
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: layout, label: Picture on which side, widget: select, default: imageLeft, options: [{label: Left, value: imageLeft}, {label: Right, value: imageRight}]}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: image
+          label: Big picture
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: caption, label: Caption, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: cards
+          label: Row of boxes
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Intro text, widget: text, required: false}
+          - name: cards
+            label: Boxes
+            label_singular: box
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+            - {name: title, label: Heading, widget: string, required: false}
+            - {name: body, label: Text, widget: text, required: false}
+            - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+            - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+            - {name: url, label: 'Goes to (link, optional)', widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+          - name: button
+            label: Button under the boxes
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: quote
+          label: Big quote
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: body, label: Quote, widget: text, required: false}
+          - {name: caption, label: Who said it, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: video
+          label: Video (YouTube or Vimeo)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: url, label: Video link, widget: string, required: false, hint: 'Paste the YouTube or Vimeo address, e.g. https://www.youtube.com/watch?v=...'}
+          - {name: caption, label: Text under the video, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        hint: 'Add your own sections: text, text with a picture, a big picture, a row of boxes, a quote or a video. Drag to reorder, X to remove.'
     - name: media
       label: Media page (gallery, statements, press)
       file: content/pages/media.json
@@ -415,6 +1197,132 @@ collections:
         - {name: title, label: Heading, widget: string, required: false}
         - {name: body, label: Text, widget: text, required: false}
         - {name: url, label: Goes to (link), widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+      - name: extraSections
+        label: Extra sections at the bottom of this page
+        label_singular: section
+        widget: list
+        required: false
+        collapsed: true
+        typeKey: type
+        types:
+        - name: text
+          label: Text (heading + paragraphs + buttons)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: textImage
+          label: Text next to a picture
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: layout, label: Picture on which side, widget: select, default: imageLeft, options: [{label: Left, value: imageLeft}, {label: Right, value: imageRight}]}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: image
+          label: Big picture
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: caption, label: Caption, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: cards
+          label: Row of boxes
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Intro text, widget: text, required: false}
+          - name: cards
+            label: Boxes
+            label_singular: box
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+            - {name: title, label: Heading, widget: string, required: false}
+            - {name: body, label: Text, widget: text, required: false}
+            - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+            - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+            - {name: url, label: 'Goes to (link, optional)', widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+          - name: button
+            label: Button under the boxes
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: quote
+          label: Big quote
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: body, label: Quote, widget: text, required: false}
+          - {name: caption, label: Who said it, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: video
+          label: Video (YouTube or Vimeo)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: url, label: Video link, widget: string, required: false, hint: 'Paste the YouTube or Vimeo address, e.g. https://www.youtube.com/watch?v=...'}
+          - {name: caption, label: Text under the video, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        hint: 'Add your own sections: text, text with a picture, a big picture, a row of boxes, a quote or a video. Drag to reorder, X to remove.'
     - name: news
       label: News page
       file: content/pages/news.json
@@ -447,6 +1355,132 @@ collections:
         fields:
         - {name: label, label: Button text, widget: string, required: false}
         - {name: url, label: Goes to (link), widget: string, required: false}
+      - name: extraSections
+        label: Extra sections at the bottom of this page
+        label_singular: section
+        widget: list
+        required: false
+        collapsed: true
+        typeKey: type
+        types:
+        - name: text
+          label: Text (heading + paragraphs + buttons)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: textImage
+          label: Text next to a picture
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: layout, label: Picture on which side, widget: select, default: imageLeft, options: [{label: Left, value: imageLeft}, {label: Right, value: imageRight}]}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: image
+          label: Big picture
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: caption, label: Caption, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: cards
+          label: Row of boxes
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Intro text, widget: text, required: false}
+          - name: cards
+            label: Boxes
+            label_singular: box
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+            - {name: title, label: Heading, widget: string, required: false}
+            - {name: body, label: Text, widget: text, required: false}
+            - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+            - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+            - {name: url, label: 'Goes to (link, optional)', widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+          - name: button
+            label: Button under the boxes
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: quote
+          label: Big quote
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: body, label: Quote, widget: text, required: false}
+          - {name: caption, label: Who said it, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: video
+          label: Video (YouTube or Vimeo)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: url, label: Video link, widget: string, required: false, hint: 'Paste the YouTube or Vimeo address, e.g. https://www.youtube.com/watch?v=...'}
+          - {name: caption, label: Text under the video, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        hint: 'Add your own sections: text, text with a picture, a big picture, a row of boxes, a quote or a video. Drag to reorder, X to remove.'
     - name: newsletter
       label: Newsletter page
       file: content/pages/newsletter.json
@@ -479,6 +1513,132 @@ collections:
         fields:
         - {name: label, label: Button text, widget: string, required: false}
         - {name: url, label: Goes to (link), widget: string, required: false}
+      - name: extraSections
+        label: Extra sections at the bottom of this page
+        label_singular: section
+        widget: list
+        required: false
+        collapsed: true
+        typeKey: type
+        types:
+        - name: text
+          label: Text (heading + paragraphs + buttons)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: textImage
+          label: Text next to a picture
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: layout, label: Picture on which side, widget: select, default: imageLeft, options: [{label: Left, value: imageLeft}, {label: Right, value: imageRight}]}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: image
+          label: Big picture
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: caption, label: Caption, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: cards
+          label: Row of boxes
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Intro text, widget: text, required: false}
+          - name: cards
+            label: Boxes
+            label_singular: box
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+            - {name: title, label: Heading, widget: string, required: false}
+            - {name: body, label: Text, widget: text, required: false}
+            - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+            - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+            - {name: url, label: 'Goes to (link, optional)', widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+          - name: button
+            label: Button under the boxes
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: quote
+          label: Big quote
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: body, label: Quote, widget: text, required: false}
+          - {name: caption, label: Who said it, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: video
+          label: Video (YouTube or Vimeo)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: url, label: Video link, widget: string, required: false, hint: 'Paste the YouTube or Vimeo address, e.g. https://www.youtube.com/watch?v=...'}
+          - {name: caption, label: Text under the video, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        hint: 'Add your own sections: text, text with a picture, a big picture, a row of boxes, a quote or a video. Drag to reorder, X to remove.'
     - name: donate
       label: Donate page
       file: content/pages/donate.json
@@ -495,7 +1655,13 @@ collections:
       - {name: panelLabel, label: 'Giving box: small label', widget: string, required: false}
       - {name: panelHeading, label: 'Giving box: heading', widget: string, required: false}
       - {name: panelBody, label: 'Giving box: text', widget: text, required: false}
-      - {name: amounts, label: Amount buttons (dollars), label_singular: amount, widget: list, required: false, collapsed: false, field: {name: amount, label: Amount, widget: string, required: false, hint: 'Numbers only, e.g. 100'}}
+      - name: amounts
+        label: Amount buttons (dollars)
+        label_singular: amount
+        widget: list
+        required: false
+        collapsed: false
+        field: {name: amount, label: Amount, widget: string, required: false, hint: 'Numbers only, e.g. 100'}
       - {name: defaultAmount, label: Amount selected at first, widget: string, required: false, hint: Must match one of the amount buttons.}
       - {name: checkoutUrl, label: Online checkout link, widget: string, required: false, hint: 'When you have an online donation page (PayPal, Stripe, Givebutter, etc.), paste its full https:// link here. A big "Give online" button then appears in the giving box.'}
       - {name: checkoutLabel, label: Online checkout button text, widget: string, required: false}
@@ -503,6 +1669,132 @@ collections:
       - {name: taxNote, label: Tax note, widget: text, required: false, hint: The board-approved tax-deductibility sentence. Shown above the legal name.}
       - {name: usesLabel, label: '"Where your money goes" small label', widget: string, required: false}
       - {name: usesHeading, label: '"Where your money goes" heading', widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+      - name: extraSections
+        label: Extra sections at the bottom of this page
+        label_singular: section
+        widget: list
+        required: false
+        collapsed: true
+        typeKey: type
+        types:
+        - name: text
+          label: Text (heading + paragraphs + buttons)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: textImage
+          label: Text next to a picture
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: layout, label: Picture on which side, widget: select, default: imageLeft, options: [{label: Left, value: imageLeft}, {label: Right, value: imageRight}]}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: image
+          label: Big picture
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: caption, label: Caption, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: cards
+          label: Row of boxes
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Intro text, widget: text, required: false}
+          - name: cards
+            label: Boxes
+            label_singular: box
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+            - {name: title, label: Heading, widget: string, required: false}
+            - {name: body, label: Text, widget: text, required: false}
+            - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+            - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+            - {name: url, label: 'Goes to (link, optional)', widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+          - name: button
+            label: Button under the boxes
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: quote
+          label: Big quote
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: body, label: Quote, widget: text, required: false}
+          - {name: caption, label: Who said it, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: video
+          label: Video (YouTube or Vimeo)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: url, label: Video link, widget: string, required: false, hint: 'Paste the YouTube or Vimeo address, e.g. https://www.youtube.com/watch?v=...'}
+          - {name: caption, label: Text under the video, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        hint: 'Add your own sections: text, text with a picture, a big picture, a row of boxes, a quote or a video. Drag to reorder, X to remove.'
     - name: get-involved
       label: Get involved page
       file: content/pages/get-involved.json
@@ -531,6 +1823,132 @@ collections:
       - {name: formsLabel, label: 'Forms: small label', widget: string, required: false}
       - {name: formsHeading, label: 'Forms: heading', widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
       - {name: formsBody, label: 'Forms: text', widget: text, required: false}
+      - name: extraSections
+        label: Extra sections at the bottom of this page
+        label_singular: section
+        widget: list
+        required: false
+        collapsed: true
+        typeKey: type
+        types:
+        - name: text
+          label: Text (heading + paragraphs + buttons)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: textImage
+          label: Text next to a picture
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: layout, label: Picture on which side, widget: select, default: imageLeft, options: [{label: Left, value: imageLeft}, {label: Right, value: imageRight}]}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: image
+          label: Big picture
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: caption, label: Caption, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: cards
+          label: Row of boxes
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Intro text, widget: text, required: false}
+          - name: cards
+            label: Boxes
+            label_singular: box
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+            - {name: title, label: Heading, widget: string, required: false}
+            - {name: body, label: Text, widget: text, required: false}
+            - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+            - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+            - {name: url, label: 'Goes to (link, optional)', widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+          - name: button
+            label: Button under the boxes
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: quote
+          label: Big quote
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: body, label: Quote, widget: text, required: false}
+          - {name: caption, label: Who said it, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: video
+          label: Video (YouTube or Vimeo)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: url, label: Video link, widget: string, required: false, hint: 'Paste the YouTube or Vimeo address, e.g. https://www.youtube.com/watch?v=...'}
+          - {name: caption, label: Text under the video, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        hint: 'Add your own sections: text, text with a picture, a big picture, a row of boxes, a quote or a video. Drag to reorder, X to remove.'
     - name: contact
       label: Contact page
       file: content/pages/contact.json
@@ -543,6 +1961,132 @@ collections:
       - {name: label, label: Left side small label, widget: string, required: false}
       - {name: heading, label: Left side heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
       - {name: body, label: Left side text, widget: text, required: false}
+      - name: extraSections
+        label: Extra sections at the bottom of this page
+        label_singular: section
+        widget: list
+        required: false
+        collapsed: true
+        typeKey: type
+        types:
+        - name: text
+          label: Text (heading + paragraphs + buttons)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: textImage
+          label: Text next to a picture
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: layout, label: Picture on which side, widget: select, default: imageLeft, options: [{label: Left, value: imageLeft}, {label: Right, value: imageRight}]}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: image
+          label: Big picture
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: caption, label: Caption, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: cards
+          label: Row of boxes
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Intro text, widget: text, required: false}
+          - name: cards
+            label: Boxes
+            label_singular: box
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+            - {name: title, label: Heading, widget: string, required: false}
+            - {name: body, label: Text, widget: text, required: false}
+            - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+            - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+            - {name: url, label: 'Goes to (link, optional)', widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+          - name: button
+            label: Button under the boxes
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: quote
+          label: Big quote
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: body, label: Quote, widget: text, required: false}
+          - {name: caption, label: Who said it, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: video
+          label: Video (YouTube or Vimeo)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: url, label: Video link, widget: string, required: false, hint: 'Paste the YouTube or Vimeo address, e.g. https://www.youtube.com/watch?v=...'}
+          - {name: caption, label: Text under the video, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        hint: 'Add your own sections: text, text with a picture, a big picture, a row of boxes, a quote or a video. Drag to reorder, X to remove.'
     - name: toolkits
       label: Toolkits page
       file: content/pages/toolkits.json
@@ -610,6 +2154,175 @@ collections:
         fields:
         - {name: label, label: Button text, widget: string, required: false}
         - {name: url, label: Goes to (link), widget: string, required: false}
+      - name: extraSections
+        label: Extra sections at the bottom of this page
+        label_singular: section
+        widget: list
+        required: false
+        collapsed: true
+        typeKey: type
+        types:
+        - name: text
+          label: Text (heading + paragraphs + buttons)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: textImage
+          label: Text next to a picture
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: layout, label: Picture on which side, widget: select, default: imageLeft, options: [{label: Left, value: imageLeft}, {label: Right, value: imageRight}]}
+          - name: button
+            label: Main button
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - name: button2
+            label: Second link
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: image
+          label: Big picture
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+          - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+          - {name: caption, label: Caption, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: cards
+          label: Row of boxes
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: body, label: Intro text, widget: text, required: false}
+          - name: cards
+            label: Boxes
+            label_singular: box
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+            - {name: title, label: Heading, widget: string, required: false}
+            - {name: body, label: Text, widget: text, required: false}
+            - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+            - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+            - {name: url, label: 'Goes to (link, optional)', widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+          - name: button
+            label: Button under the boxes
+            widget: object
+            collapsed: false
+            required: false
+            hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+            fields:
+            - {name: label, label: Button text, widget: string, required: false}
+            - {name: url, label: Goes to (link), widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: quote
+          label: Big quote
+          widget: object
+          summary: '{{fields.caption}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: body, label: Quote, widget: text, required: false}
+          - {name: caption, label: Who said it, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        - name: video
+          label: Video (YouTube or Vimeo)
+          widget: object
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: label, label: Small label above, widget: string, required: false}
+          - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+          - {name: url, label: Video link, widget: string, required: false, hint: 'Paste the YouTube or Vimeo address, e.g. https://www.youtube.com/watch?v=...'}
+          - {name: caption, label: Text under the video, widget: string, required: false}
+          - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+        hint: 'Add your own sections: text, text with a picture, a big picture, a row of boxes, a quote or a video. Drag to reorder, X to remove.'
+    - name: toolkit-templates
+      label: Toolkit printable templates
+      file: content/toolkit-templates.json
+      fields:
+      - name: templates
+        label: Templates
+        label_singular: template
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.title}}'
+        fields:
+        - {name: title, label: Full title, widget: string, required: false}
+        - {name: short, label: Short name (on the Toolkits page), widget: string, required: false}
+        - {name: summary, label: One-sentence summary, widget: text, required: false}
+        - {name: slug, label: Page address, widget: string, required: false, hint: 'Lower-case words with dashes, e.g. meeting-agenda. The template opens at /toolkits/<this>. Changing it breaks old links.'}
+        - name: sections
+          label: Sections
+          label_singular: section
+          widget: list
+          required: false
+          collapsed: true
+          summary: '{{fields.heading}}'
+          fields:
+          - {name: kind, label: Kind of section, widget: select, default: fields, options: [{label: 'Fill-in lines (label: ______)', value: fields}, {label: Checklist (tick boxes), value: checklist}, {label: Questions with space to write, value: prompts}, {label: Table, value: table}]}
+          - {name: heading, label: Heading, widget: string, required: false}
+          - {name: note, label: Note under the heading, widget: text, required: false}
+          - name: items
+            label: Lines / checklist items / questions (not for tables)
+            label_singular: item
+            widget: list
+            required: false
+            collapsed: false
+            field: {name: item, label: Item, widget: string, required: false}
+          - name: columns
+            label: Table columns (tables only)
+            label_singular: column
+            widget: list
+            required: false
+            collapsed: false
+            field: {name: column, label: Column, widget: string, required: false}
+          - {name: rows, label: Number of empty table rows (tables only), widget: number, value_type: int, min: 1, max: 30, required: false}
+        hint: The downloadable .md copy is made automatically from these words.
     - name: not-found
       label: '"Page not found" message'
       file: content/pages/not-found.json
@@ -635,8 +2348,10 @@ collections:
         fields:
         - {name: label, label: Button text, widget: string, required: false}
         - {name: url, label: Goes to (link), widget: string, required: false}
+
+  # Header, menu, footer, colours (content/theme.json) and form wording (content/forms.json).
   - name: site
-    label: Header, menu & footer
+    label: Header, menu, footer, colours & forms
     editor: {preview: false}
     files:
     - name: site
@@ -700,6 +2415,489 @@ collections:
       - {name: shareImageAlt, label: Share picture description, widget: string, required: false}
       - {name: legalName, label: Legal name, widget: string, required: false, hint: Shown on the Donate page and the toolkit. e.g. STUDENTS ORGANIZE FOR SYRIA INC}
       - {name: ein, label: EIN (tax ID number), widget: string, required: false}
+    - name: theme
+      label: Colours
+      file: content/theme.json
+      description: 'Changes the colour everywhere it is used on the site. Click a swatch to pick, or type a code like #36592c. To undo, type the original code back (listed in the guide). Keep text readable: dark text needs a light background.'
+      fields:
+      - {name: green, label: 'Main green: buttons, links and highlighted words', widget: color, allowInput: true, required: false}
+      - {name: emerald, label: 'Green sections: lighter end of the shading', widget: color, allowInput: true, required: false}
+      - {name: forest, label: 'Green sections: darker end of the shading, and the bar at the very top', widget: color, allowInput: true, required: false}
+      - {name: red, label: 'Red: accent stars, red boxes and red sections', widget: color, allowInput: true, required: false}
+      - {name: ink, label: 'Black: text, dark sections and the footer', widget: color, allowInput: true, required: false}
+      - {name: paper, label: Page background (off-white), widget: color, allowInput: true, required: false}
+      - {name: cream, label: Second background (warm beige), widget: color, allowInput: true, required: false}
+      - {name: acid, label: 'Light green: small highlights on dark or green backgrounds', widget: color, allowInput: true, required: false}
+    - name: forms
+      label: Forms (questions and messages)
+      file: content/forms.json
+      fields:
+      - name: contact
+        label: Contact form (Contact page)
+        widget: object
+        collapsed: true
+        fields:
+        - {name: boxLabel, label: Small label at the top, widget: string, required: false}
+        - {name: boxNumber, label: Small text top right, widget: string, required: false}
+        - name: fields
+          label: Questions
+          widget: object
+          collapsed: true
+          fields:
+          - name: name
+            label: Name box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: email
+            label: Email box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: topic
+            label: Topic menu (the placeholder is the first, unselectable choice)
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: message
+            label: Message box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+        - name: topics
+          label: Topic choices
+          label_singular: topic
+          widget: list
+          required: false
+          collapsed: true
+          summary: '{{fields.label}}'
+          fields:
+          - {name: label, label: Choice, widget: string, required: false}
+          - {name: shortcut, label: Shortcut, widget: string, required: false, hint: 'Lets a link pre-select this topic: /contact?topic=SHORTCUT. Existing shortcuts used by the site: chapter, toolkit, partner, press. Keep them on the matching choices.'}
+        - {name: button, label: Send button text, widget: string, required: false}
+        - {name: successTitle, label: Thank-you heading, widget: string, required: false}
+        - {name: successText, label: Thank-you message, widget: text, required: false}
+        - {name: againButton, label: '"Send another" button text', widget: string, required: false}
+        - {name: fineprint, label: Small print under the form, widget: string, required: false, hint: 'Type {email} where the SOS email address should appear as a link.'}
+      - name: join
+        label: '"Join a chapter" form (Get involved page)'
+        widget: object
+        collapsed: true
+        fields:
+        - {name: tab, label: Tab name, widget: string, required: false}
+        - {name: boxLabel, label: Small label at the top, widget: string, required: false}
+        - {name: boxNumber, label: Small text top right, widget: string, required: false}
+        - name: fields
+          label: Questions
+          widget: object
+          collapsed: true
+          fields:
+          - name: name
+            label: Name box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: email
+            label: Email box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: school
+            label: School box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: major
+            label: Major box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: role
+            label: Role menu
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: affiliations
+            label: Organizations box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: notes
+            label: Anything else box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+        - name: roles
+          label: Role choices
+          label_singular: role
+          widget: list
+          required: false
+          collapsed: false
+          field: {name: role, label: Role, widget: string, required: false}
+        - {name: button, label: Send button text, widget: string, required: false}
+        - {name: successTitle, label: Thank-you heading, widget: string, required: false}
+        - {name: successText, label: Thank-you message, widget: text, required: false}
+        - {name: againButton, label: '"Send another" button text', widget: string, required: false}
+        - {name: fineprint, label: Small print under the form, widget: string, required: false, hint: 'Type {email} where the SOS email address should appear as a link.'}
+      - name: start
+        label: '"Start a chapter" form (Get involved page)'
+        widget: object
+        collapsed: true
+        fields:
+        - {name: tab, label: Tab name, widget: string, required: false}
+        - {name: boxLabel, label: Small label at the top, widget: string, required: false}
+        - {name: boxNumber, label: Small text top right, widget: string, required: false}
+        - name: fields
+          label: Questions
+          widget: object
+          collapsed: true
+          fields:
+          - name: name
+            label: Name box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: email
+            label: Email box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: school
+            label: School box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: region
+            label: State / region box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: phone
+            label: Phone box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: why
+            label: '"Why this campus" box'
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: notes
+            label: Anything else box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+        - {name: button, label: Send button text, widget: string, required: false}
+        - {name: successTitle, label: Thank-you heading, widget: string, required: false}
+        - {name: successText, label: Thank-you message, widget: text, required: false}
+        - {name: againButton, label: '"Send another" button text', widget: string, required: false}
+        - {name: fineprint, label: Small print under the form, widget: string, required: false, hint: 'Type {email} where the SOS email address should appear as a link.'}
+      - name: newsletter
+        label: Newsletter sign-up form
+        widget: object
+        collapsed: true
+        fields:
+        - {name: boxLabel, label: Small label at the top, widget: string, required: false}
+        - {name: boxNumber, label: Small text top right, widget: string, required: false}
+        - name: fields
+          label: Questions
+          widget: object
+          collapsed: true
+          fields:
+          - name: email
+            label: Email box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: firstName
+            label: First name box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: lastName
+            label: Last name box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: school
+            label: School box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+            - {name: hint, label: Small help text under the box, widget: string, required: false}
+          - name: consent
+            label: Tick box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+        - {name: button, label: Send button text, widget: string, required: false}
+        - {name: successTitle, label: Thank-you heading, widget: string, required: false, hint: '{firstName} is replaced by their first name.'}
+        - {name: successText, label: Thank-you message, widget: text, required: false, hint: '{email} is replaced by their email.'}
+        - name: successLink
+          label: Link after the thank-you message
+          widget: object
+          collapsed: false
+          required: false
+          hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+          fields:
+          - {name: label, label: Button text, widget: string, required: false}
+          - {name: url, label: Goes to (link), widget: string, required: false}
+        - {name: againButton, label: '"Subscribe another" button text', widget: string, required: false}
+        - {name: fineprint, label: Small print under the form, widget: text, required: false, hint: 'Type {email} where the SOS email address should appear as a link.'}
+      - name: donate
+        label: Donation form (Donate page)
+        widget: object
+        collapsed: true
+        fields:
+        - name: fields
+          label: Questions
+          widget: object
+          collapsed: true
+          fields:
+          - name: amount
+            label: '"Other amount" box'
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: name
+            label: Name box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: email
+            label: Email box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+          - name: note
+            label: Note box
+            widget: object
+            collapsed: true
+            fields:
+            - {name: label, label: Question / label, widget: string, required: false}
+            - {name: placeholder, label: Grey example text inside the box, widget: string, required: false}
+        - {name: otherButton, label: '"Other" amount button', widget: string, required: false}
+        - {name: button, label: Send button text, widget: string, required: false, hint: '{amount} is replaced by the chosen amount.'}
+        - {name: successTitle, label: Thank-you heading, widget: string, required: false, hint: '{firstName} is replaced by their first name.'}
+        - {name: successText, label: Thank-you message, widget: text, required: false, hint: '{amount} and {email} are filled in.'}
+        - {name: againButton, label: '"Give again" button text', widget: string, required: false}
+        - {name: fineprint, label: Small print, widget: string, required: false, hint: 'Type {email} where the SOS email address should appear as a link.'}
+      - name: messages
+        label: Messages while sending
+        widget: object
+        collapsed: true
+        fields:
+        - {name: sending, label: While sending, widget: string, required: false}
+        - {name: invalid, label: When something is filled in wrong, widget: string, required: false}
+        - {name: notConfigured, label: When online sending is not switched on, widget: string, required: false}
+        - {name: rateLimited, label: When someone sends too many, widget: string, required: false}
+        - {name: failed, label: When sending fails, widget: string, required: false}
+        - {name: fallback, label: Text offering email instead, widget: text, required: false}
+        - {name: emailButton, label: Email button, widget: string, required: false, hint: '{email} is the SOS address.'}
+      hint: Form messages are always delivered to sos@organize4syria.com. You can change the wording of every question and message here; the questions themselves (which boxes exist) are fixed.
+
+  # New pages the owner adds (content/extra-pages.json), shown at /<page address>.
+  - name: extra
+    label: New pages
+    editor: {preview: false}
+    files:
+    - name: extra-pages
+      label: New pages
+      file: content/extra-pages.json
+      fields:
+      - name: pages
+        label: Pages
+        label_singular: page
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.title}}'
+        fields:
+        - {name: title, label: Page title (big heading), widget: text, required: true, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+        - {name: slug, label: Page address, widget: string, required: false, hint: 'Lower-case words with dashes, e.g. spring-campaign. The page will be at organize4syria.com/spring-campaign. Leave empty to make it from the title. Do not reuse a built-in page name (about, donate, chapters…).'}
+        - {name: kicker, label: Small label above the heading, widget: string, required: false}
+        - {name: intro, label: Short text under the heading, widget: text, required: false}
+        - {name: tone, label: Heading background, widget: select, default: paper, options: [{label: Cream, value: paper}, {label: Green, value: green}, {label: Red, value: red}]}
+        - {name: seoTitle, label: Browser tab title (and Google title), widget: string, required: false}
+        - {name: seoDescription, label: Google description, widget: text, required: false}
+        - name: sections
+          label: Sections
+          label_singular: section
+          widget: list
+          required: false
+          collapsed: true
+          typeKey: type
+          types:
+          - name: text
+            label: Text (heading + paragraphs + buttons)
+            widget: object
+            summary: '{{fields.heading}}'
+            fields:
+            - {name: label, label: Small label above, widget: string, required: false}
+            - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+            - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+            - name: button
+              label: Main button
+              widget: object
+              collapsed: false
+              required: false
+              hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+              fields:
+              - {name: label, label: Button text, widget: string, required: false}
+              - {name: url, label: Goes to (link), widget: string, required: false}
+            - name: button2
+              label: Second link
+              widget: object
+              collapsed: false
+              required: false
+              hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+              fields:
+              - {name: label, label: Button text, widget: string, required: false}
+              - {name: url, label: Goes to (link), widget: string, required: false}
+            - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+          - name: textImage
+            label: Text next to a picture
+            widget: object
+            summary: '{{fields.heading}}'
+            fields:
+            - {name: label, label: Small label above, widget: string, required: false}
+            - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+            - {name: body, label: Text, widget: text, required: false, hint: Leave an empty line between paragraphs. Put **two stars** around words to make them bold.}
+            - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+            - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+            - {name: layout, label: Picture on which side, widget: select, default: imageLeft, options: [{label: Left, value: imageLeft}, {label: Right, value: imageRight}]}
+            - name: button
+              label: Main button
+              widget: object
+              collapsed: false
+              required: false
+              hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+              fields:
+              - {name: label, label: Button text, widget: string, required: false}
+              - {name: url, label: Goes to (link), widget: string, required: false}
+            - name: button2
+              label: Second link
+              widget: object
+              collapsed: false
+              required: false
+              hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+              fields:
+              - {name: label, label: Button text, widget: string, required: false}
+              - {name: url, label: Goes to (link), widget: string, required: false}
+            - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+          - name: image
+            label: Big picture
+            widget: object
+            summary: '{{fields.caption}}'
+            fields:
+            - {name: label, label: Small label above, widget: string, required: false}
+            - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+            - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+            - {name: caption, label: Caption, widget: string, required: false}
+            - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+          - name: cards
+            label: Row of boxes
+            widget: object
+            summary: '{{fields.heading}}'
+            fields:
+            - {name: label, label: Small label above, widget: string, required: false}
+            - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+            - {name: body, label: Intro text, widget: text, required: false}
+            - name: cards
+              label: Boxes
+              label_singular: box
+              widget: list
+              required: false
+              collapsed: true
+              summary: '{{fields.title}}'
+              fields:
+              - {name: title, label: Heading, widget: string, required: false}
+              - {name: body, label: Text, widget: text, required: false}
+              - {name: image, label: Picture, widget: image, required: false, choose_url: false}
+              - {name: alt, label: Picture description (for blind visitors and Google), widget: string, required: false, hint: Describe what is in the picture in one sentence.}
+              - {name: url, label: 'Goes to (link, optional)', widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
+            - name: button
+              label: Button under the boxes
+              widget: object
+              collapsed: false
+              required: false
+              hint: 'Optional. Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'
+              fields:
+              - {name: label, label: Button text, widget: string, required: false}
+              - {name: url, label: Goes to (link), widget: string, required: false}
+            - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+          - name: quote
+            label: Big quote
+            widget: object
+            summary: '{{fields.caption}}'
+            fields:
+            - {name: label, label: Small label above, widget: string, required: false}
+            - {name: body, label: Quote, widget: text, required: false}
+            - {name: caption, label: Who said it, widget: string, required: false}
+            - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+          - name: video
+            label: Video (YouTube or Vimeo)
+            widget: object
+            summary: '{{fields.heading}}'
+            fields:
+            - {name: label, label: Small label above, widget: string, required: false}
+            - {name: heading, label: Heading, widget: text, required: false, hint: Press Enter to start a new line. Put *stars* around words to show them in the accent colour.}
+            - {name: url, label: Video link, widget: string, required: false, hint: 'Paste the YouTube or Vimeo address, e.g. https://www.youtube.com/watch?v=...'}
+            - {name: caption, label: Text under the video, widget: string, required: false}
+            - {name: tone, label: Background colour, widget: select, required: false, default: paper, options: [{label: Cream (light), value: paper}, {label: Darker cream, value: cream}, {label: Green, value: green}, {label: Red, value: red}, {label: Black, value: dark}]}
+          hint: 'Build the page from sections: text, text with a picture, a big picture, a row of boxes, a quote or a video.'
+        hint: Each page you add here gets its own address. To show it in the menu, add a link to it in Header, menu & footer -> Main menu.
 
   # Lists: chapters, statements, people and other repeating items (content/*.json).
   - name: content

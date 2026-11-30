@@ -5,6 +5,7 @@ import { CopyButton } from "./ToolkitActions";
 import { BOILERPLATE, BRAND_KIT_URL, CONTACT_EMAIL, MISSION, ORG_NAME, chapterSteps, nameRules, socials, templateFile, templates } from "./toolkit-data";
 import page from "../../content/pages/toolkits.json";
 import { Rich, link, linkProps, str } from "../lib/content";
+import { Blocks } from "../Blocks";
 
 const contactButton = link(page.contactButton);
 
@@ -56,4 +57,4 @@ export default function Toolkits(){return <Shell active="/toolkits">
   </section>}
 
   <section className="toolkit-contact"><div><p className="overline">{str(page.contactLabel)}</p><h2 className="ink"><Rich text={page.contactHeading}/></h2></div><div><p>{str(page.contactBody)}</p>{contactButton && <a className="pill pill-dark" {...linkProps(contactButton.url)}>{contactButton.label} ↗</a>}</div></section>
-</Shell>}
+<Blocks blocks={page.extraSections}/></Shell>}

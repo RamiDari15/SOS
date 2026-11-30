@@ -1,0 +1,207 @@
+{
+  "messages": {
+    "sending": "Sending…",
+    "invalid": "Please fix the highlighted fields and try again.",
+    "notConfigured": "Online submissions aren’t switched on yet.",
+    "rateLimited": "Too many submissions from this connection. Please wait a minute.",
+    "failed": "We couldn’t send your submission.",
+    "fallback": "Nothing you typed has been lost. Send it to us by email instead. The message is already filled in.",
+    "emailButton": "Email {email}"
+  },
+  "contact": {
+    "boxLabel": "Message desk",
+    "boxNumber": "01 — 04",
+    "fields": {
+      "name": {
+        "label": "Name",
+        "placeholder": "Your full name"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "you@school.edu"
+      },
+      "topic": {
+        "label": "What can we help with?",
+        "placeholder": "Select one"
+      },
+      "message": {
+        "label": "Message",
+        "placeholder": "Tell us what you want to build…"
+      }
+    },
+    "topics": [
+      {
+        "label": "Start or join a chapter",
+        "shortcut": "chapter"
+      },
+      {
+        "label": "Toolkit request",
+        "shortcut": "toolkit"
+      },
+      {
+        "label": "Partnership",
+        "shortcut": "partner"
+      },
+      {
+        "label": "Press or statement",
+        "shortcut": "press"
+      },
+      {
+        "label": "General inquiry",
+        "shortcut": ""
+      }
+    ],
+    "button": "Send message",
+    "successTitle": "Message received.",
+    "successText": "Thank you for reaching out. The Students Organize For Syria team will follow up at the email you provided.",
+    "againButton": "Send another",
+    "fineprint": "Messages are directed to {email}."
+  },
+  "join": {
+    "tab": "Join a chapter",
+    "boxLabel": "Member interest",
+    "boxNumber": "Get involved",
+    "fields": {
+      "name": {
+        "label": "Name",
+        "placeholder": "Your full name"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "you@school.edu"
+      },
+      "school": {
+        "label": "School",
+        "placeholder": "University or institution"
+      },
+      "major": {
+        "label": "Major / field",
+        "placeholder": "What do you study?"
+      },
+      "role": {
+        "label": "How would you like to participate?",
+        "placeholder": "Choose a role"
+      },
+      "affiliations": {
+        "label": "Existing student organizations",
+        "placeholder": "Optional — list any affiliations"
+      },
+      "notes": {
+        "label": "Anything else we should know?",
+        "placeholder": "Experience, goals, accessibility needs, or questions"
+      }
+    },
+    "roles": [
+      "General member",
+      "Chapter officer",
+      "Volunteer for campaigns",
+      "Not sure yet"
+    ],
+    "button": "Submit interest",
+    "successTitle": "Interest received.",
+    "successText": "Thank you for stepping forward. The Students Organize For Syria team will follow up at the email you provided.",
+    "againButton": "Submit another",
+    "fineprint": "Questions about applying? Email {email}."
+  },
+  "start": {
+    "tab": "Start a chapter",
+    "boxLabel": "Chapter starter",
+    "boxNumber": "Get involved",
+    "fields": {
+      "name": {
+        "label": "Name",
+        "placeholder": "Your full name"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "you@school.edu"
+      },
+      "school": {
+        "label": "School",
+        "placeholder": "University or institution"
+      },
+      "region": {
+        "label": "State / region",
+        "placeholder": "Where are you organizing?"
+      },
+      "phone": {
+        "label": "Phone number",
+        "placeholder": "(000) 000-0000"
+      },
+      "why": {
+        "label": "Why this campus, why now?",
+        "placeholder": "Tell us about student interest and what you hope to build."
+      },
+      "notes": {
+        "label": "Anything else we should know?",
+        "placeholder": "Experience, goals, accessibility needs, or questions"
+      }
+    },
+    "button": "Submit interest",
+    "successTitle": "Interest received.",
+    "successText": "Thank you for stepping forward. The Students Organize For Syria team will follow up at the email you provided.",
+    "againButton": "Submit another",
+    "fineprint": "Questions about applying? Email {email}."
+  },
+  "newsletter": {
+    "boxLabel": "Monthly newsletter",
+    "boxNumber": "Free",
+    "fields": {
+      "email": {
+        "label": "Email address",
+        "placeholder": "you@school.edu"
+      },
+      "firstName": {
+        "label": "First name",
+        "placeholder": "First name"
+      },
+      "lastName": {
+        "label": "Last name",
+        "placeholder": "Last name"
+      },
+      "school": {
+        "label": "School / chapter",
+        "placeholder": "e.g. UCLA",
+        "hint": "Optional. Helps us connect you with your campus chapter."
+      },
+      "consent": {
+        "label": "I want monthly updates from Students Organize For Syria."
+      }
+    },
+    "button": "Subscribe",
+    "successTitle": "You’re on the list, {firstName}.",
+    "successText": "We’ll email {email} when the Students Organize For Syria newsletter goes out. Want to do more in the meantime?",
+    "successLink": {
+      "label": "Find your next step",
+      "url": "/get-involved"
+    },
+    "againButton": "Subscribe another email",
+    "fineprint": "We use your email only to send Students Organize For Syria updates. We never sell or share it. To unsubscribe, email {email} with “Unsubscribe”."
+  },
+  "donate": {
+    "fields": {
+      "name": {
+        "label": "Name",
+        "placeholder": "Your full name"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "you@example.com"
+      },
+      "note": {
+        "label": "Note (optional)",
+        "placeholder": "In honor of someone, a chapter to support, or a question"
+      },
+      "amount": {
+        "label": "Your amount (USD)",
+        "placeholder": "75"
+      }
+    },
+    "otherButton": "Other",
+    "button": "Give {amount}",
+    "successTitle": "Thank you, {firstName}.",
+    "successText": "Your {amount} pledge went to the Students Organize For Syria team. We’ll email {email} with how to complete your donation.",
+    "againButton": "Make another gift",
+    "fineprint": "Sent to our team at {email}."
+  }
+}

@@ -1,9 +1,39 @@
 "use client";
 
-import { FormEvent, ReactNode, useEffect, useId, useRef, useState } from "react";
-import { Rich } from "./lib/content";
+import { FormEvent, Fragment, ReactNode, useEffect, useId, useRef, useState } from "react";
+import { Rich, fill, link, str } from "./lib/content";
+import formsText from "../content/forms.json";
 import { Arrow } from "./Interior";
 import { CONTACT_TOPICS, FormType, HONEYPOT_FIELD, MEMBER_ROLES, ORG_EMAIL, ORG_NAME, buildMailto } from "./lib/forms";
+
+/* ---------- editable wording (/admin -> Forms, content/forms.json) ---------- */
+
+type FieldText = { label?: string; placeholder?: string; hint?: string };
+type FormKey = "contact" | "join" | "start" | "newsletter" | "donate";
+const TEXT = formsText as unknown as Record<FormKey, Record<string, unknown> & { fields?: Record<string, FieldText> }> & { messages?: Record<string, string> };
+/** Words for one form: t("button"), with {placeholders} filled from `vars`. Falls back to `fallback` if emptied. */
+export function formText(form: FormKey, key: string, fallback = "", vars: Record<string, string> = {}) {
+  return fill(str(TEXT[form]?.[key]) || fallback, vars);
+}
+/** Label, placeholder and hint for one field. */
+export function fieldText(form: FormKey, name: string, label: string, placeholder = "") {
+  const f = TEXT[form]?.fields?.[name] ?? {};
+  return { label: str(f.label) || label, placeholder: str(f.placeholder) || placeholder, hint: str(f.hint) };
+}
+const msg = (key: string, fallback: string) => str(TEXT.messages?.[key]) || fallback;
+
+/** Text where {email} becomes a link to the address all forms go to. */
+export function WithEmail({ text, subject }: { text: string; subject?: string }) {
+  const parts = text.split("{email}");
+  const href = `mailto:${ORG_EMAIL}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
+  return <>{parts.map((part, i) => <Fragment key={i}>{i > 0 && <a href={href}>{ORG_EMAIL}</a>}{part}</Fragment>)}</>;
+}
+
+/** An input/textarea label using the editable wording. */
+function Field({ form, name, label, placeholder, children }: { form: FormKey; name: string; label: string; placeholder?: string; children: (t: { placeholder: string }) => ReactNode }) {
+  const t = fieldText(form, name, label, placeholder);
+  return <label><span>{t.label}</span>{children({ placeholder: t.placeholder })}</label>;
+}
 
 /* ---------- shared submission logic ---------- */
 
@@ -126,17 +156,17 @@ export function Honeypot() {
 /** Live region inside the form: submitting / validation / fallback messages. */
 export function FormStatus({ status }: { status: Status }) {
   let content: ReactNode = null;
-  if (status.kind === "submitting") content = <p>Sending…</p>;
-  if (status.kind === "invalid") content = <p>Please fix the highlighted fields and try again.</p>;
+  if (status.kind === "submitting") content = <p>{msg("sending", "Sending…")}</p>;
+  if (status.kind === "invalid") content = <p>{msg("invalid", "Please fix the highlighted fields and try again.")}</p>;
   if (status.kind === "fallback")
     content = (
       <>
         <p>
-          <strong>{status.reason === "not_configured" ? "Online submissions aren’t switched on yet." : status.reason === "rate_limited" ? "Too many submissions from this connection. Please wait a minute." : "We couldn’t send your submission."}</strong>{" "}
-          Nothing you typed has been lost. Send it to us by email instead. The message is already filled in.
+          <strong>{status.reason === "not_configured" ? msg("notConfigured", "Online submissions aren’t switched on yet.") : status.reason === "rate_limited" ? msg("rateLimited", "Too many submissions from this connection. Please wait a minute.") : msg("failed", "We couldn’t send your submission.")}</strong>{" "}
+          {msg("fallback", "Nothing you typed has been lost. Send it to us by email instead. The message is already filled in.")}
         </p>
         <a className="pill pill-green form-fallback-link" href={status.mailto}>
-          Email {ORG_EMAIL} <Arrow />
+          {fill(msg("emailButton", "Email {email}"), { email: ORG_EMAIL })} <Arrow />
         </a>
       </>
     );
@@ -164,7 +194,7 @@ export function SuccessPanel({ title, children, again, onAgain, className = "" }
 export function SubmitButton({ busy, children }: { busy: boolean; children: ReactNode }) {
   return (
     <button className="pill pill-green" type="submit" aria-disabled={busy || undefined}>
-      {busy ? "Sending…" : children} {!busy && <Arrow />}
+      {busy ? msg("sending", "Sending…") : children} {!busy && <Arrow />}
     </button>
   );
 }
@@ -180,30 +210,30 @@ export function ContactForm({ initialTopic = "" }: { initialTopic?: string }) {
   if (status.kind === "success")
     return (
       <div id="contact-form">
-        <SuccessPanel title="Message received." again="Send another" onAgain={reset}>
-          Thank you for reaching out. The {ORG_NAME} team will follow up at the email you provided.
+        <SuccessPanel title={formText("contact", "successTitle", "Message received.")} again={formText("contact", "againButton", "Send another")} onAgain={reset}>
+          {formText("contact", "successText", `Thank you for reaching out. The ${ORG_NAME} team will follow up at the email you provided.`)}
         </SuccessPanel>
       </div>
     );
 
   return (
     <form className="contact-form cool-form" id="contact-form" onSubmit={onSubmit} aria-busy={busy}>
-      <div className="form-heading"><span>Message desk</span><b>01 — 04</b></div>
-      <label><span>Name</span><input {...fieldProps("name")} autoComplete="name" placeholder="Your full name" required maxLength={120} />{errorFor("name")}</label>
-      <label><span>Email</span><input {...fieldProps("email")} type="email" autoComplete="email" placeholder="you@school.edu" required maxLength={254} />{errorFor("email")}</label>
+      <div className="form-heading"><span>{formText("contact", "boxLabel")}</span><b>{formText("contact", "boxNumber")}</b></div>
+      <Field form="contact" name="name" label="Name" placeholder="Your full name">{t => <><input {...fieldProps("name")} autoComplete="name" placeholder={t.placeholder} required maxLength={120} />{errorFor("name")}</>}</Field>
+      <Field form="contact" name="email" label="Email" placeholder="you@school.edu">{t => <><input {...fieldProps("email")} type="email" autoComplete="email" placeholder={t.placeholder} required maxLength={254} />{errorFor("email")}</>}</Field>
       <label>
-        <span>What can we help with?</span>
+        <span>{fieldText("contact", "topic", "What can we help with?").label}</span>
         <select {...fieldProps("topic")} required value={topic} onChange={(e) => setTopic(e.target.value)}>
-          <option value="" disabled>Select one</option>
+          <option value="" disabled>{fieldText("contact", "topic", "", "Select one").placeholder}</option>
           {CONTACT_TOPICS.map((t) => <option key={t}>{t}</option>)}
         </select>
         {errorFor("topic")}
       </label>
-      <label><span>Message</span><textarea {...fieldProps("message")} rows={6} placeholder="Tell us what you want to build…" required maxLength={5000} />{errorFor("message")}</label>
+      <Field form="contact" name="message" label="Message" placeholder="Tell us what you want to build…">{t => <><textarea {...fieldProps("message")} rows={6} placeholder={t.placeholder} required maxLength={5000} />{errorFor("message")}</>}</Field>
       <Honeypot />
-      <SubmitButton busy={busy}>Send message</SubmitButton>
+      <SubmitButton busy={busy}>{formText("contact", "button", "Send message")}</SubmitButton>
       <FormStatus status={status} />
-      <p className="form-fineprint">Messages are directed to <a href={`mailto:${ORG_EMAIL}`}>{ORG_EMAIL}</a>.</p>
+      <p className="form-fineprint"><WithEmail text={formText("contact", "fineprint", "Messages are directed to {email}.")}/></p>
     </form>
   );
 }
@@ -214,50 +244,51 @@ function MovementForm({ mode }: { mode: "member" | "chapter" }) {
   const { status, onSubmit, fieldProps, errorFor, reset } = useFormSubmission(mode);
   const busy = status.kind === "submitting";
   const member = mode === "member";
+  const f: FormKey = member ? "join" : "start";
 
   if (status.kind === "success")
     return (
-      <SuccessPanel className="application-success" title="Interest received." again="Submit another" onAgain={reset}>
-        Thank you for stepping forward. The {ORG_NAME} team will follow up at the email you provided.
+      <SuccessPanel className="application-success" title={formText(f, "successTitle", "Interest received.")} again={formText(f, "againButton", "Submit another")} onAgain={reset}>
+        {formText(f, "successText", `Thank you for stepping forward. The ${ORG_NAME} team will follow up at the email you provided.`)}
       </SuccessPanel>
     );
 
   return (
     <form className="cool-form application-form" onSubmit={onSubmit} aria-busy={busy} aria-label={member ? "Join a chapter" : "Start a chapter"}>
-      <div className="form-heading"><span>{member ? "Member interest" : "Chapter starter"}</span><b>Get involved</b></div>
+      <div className="form-heading"><span>{formText(f, "boxLabel", member ? "Member interest" : "Chapter starter")}</span><b>{formText(f, "boxNumber")}</b></div>
       <div className="form-row">
-        <label><span>Name</span><input {...fieldProps("name")} autoComplete="name" required maxLength={120} placeholder="Your full name" />{errorFor("name")}</label>
-        <label><span>Email</span><input {...fieldProps("email")} autoComplete="email" required maxLength={254} type="email" placeholder="you@school.edu" />{errorFor("email")}</label>
+        <Field form={f} name="name" label="Name" placeholder="Your full name">{t => <><input {...fieldProps("name")} autoComplete="name" required maxLength={120} placeholder={t.placeholder} />{errorFor("name")}</>}</Field>
+        <Field form={f} name="email" label="Email" placeholder="you@school.edu">{t => <><input {...fieldProps("email")} autoComplete="email" required maxLength={254} type="email" placeholder={t.placeholder} />{errorFor("email")}</>}</Field>
       </div>
       <div className="form-row">
-        <label><span>School</span><input {...fieldProps("school")} autoComplete="organization" required maxLength={160} placeholder="University or institution" />{errorFor("school")}</label>
+        <Field form={f} name="school" label="School" placeholder="University or institution">{t => <><input {...fieldProps("school")} autoComplete="organization" required maxLength={160} placeholder={t.placeholder} />{errorFor("school")}</>}</Field>
         {member
-          ? <label><span>Major / field</span><input {...fieldProps("major")} required maxLength={160} placeholder="What do you study?" />{errorFor("major")}</label>
-          : <label><span>State / region</span><input {...fieldProps("region")} autoComplete="address-level1" required maxLength={160} placeholder="Where are you organizing?" />{errorFor("region")}</label>}
+          ? <Field form={f} name="major" label="Major / field" placeholder="What do you study?">{t => <><input {...fieldProps("major")} required maxLength={160} placeholder={t.placeholder} />{errorFor("major")}</>}</Field>
+          : <Field form={f} name="region" label="State / region" placeholder="Where are you organizing?">{t => <><input {...fieldProps("region")} autoComplete="address-level1" required maxLength={160} placeholder={t.placeholder} />{errorFor("region")}</>}</Field>}
       </div>
       {member ? (
         <>
           <label>
-            <span>How would you like to participate?</span>
+            <span>{fieldText(f, "role", "How would you like to participate?").label}</span>
             <select {...fieldProps("role")} required defaultValue="">
-              <option value="" disabled>Choose a role</option>
+              <option value="" disabled>{fieldText(f, "role", "", "Choose a role").placeholder}</option>
               {MEMBER_ROLES.map((r) => <option key={r}>{r}</option>)}
             </select>
             {errorFor("role")}
           </label>
-          <label><span>Existing student organizations</span><input {...fieldProps("affiliations")} maxLength={500} placeholder="Optional — list any affiliations" />{errorFor("affiliations")}</label>
+          <Field form={f} name="affiliations" label="Existing student organizations" placeholder="Optional — list any affiliations">{t => <><input {...fieldProps("affiliations")} maxLength={500} placeholder={t.placeholder} />{errorFor("affiliations")}</>}</Field>
         </>
       ) : (
         <>
-          <label><span>Phone number</span><input {...fieldProps("phone")} autoComplete="tel" required maxLength={40} type="tel" placeholder="(000) 000-0000" />{errorFor("phone")}</label>
-          <label><span>Why this campus, why now?</span><textarea {...fieldProps("why")} required maxLength={3000} rows={4} placeholder="Tell us about student interest and what you hope to build." />{errorFor("why")}</label>
+          <Field form={f} name="phone" label="Phone number" placeholder="(000) 000-0000">{t => <><input {...fieldProps("phone")} autoComplete="tel" required maxLength={40} type="tel" placeholder={t.placeholder} />{errorFor("phone")}</>}</Field>
+          <Field form={f} name="why" label="Why this campus, why now?" placeholder="Tell us about student interest and what you hope to build.">{t => <><textarea {...fieldProps("why")} required maxLength={3000} rows={4} placeholder={t.placeholder} />{errorFor("why")}</>}</Field>
         </>
       )}
-      <label><span>Anything else we should know?</span><textarea {...fieldProps("notes")} maxLength={3000} rows={4} placeholder="Experience, goals, accessibility needs, or questions" />{errorFor("notes")}</label>
+      <Field form={f} name="notes" label="Anything else we should know?" placeholder="Experience, goals, accessibility needs, or questions">{t => <><textarea {...fieldProps("notes")} maxLength={3000} rows={4} placeholder={t.placeholder} />{errorFor("notes")}</>}</Field>
       <Honeypot />
-      <SubmitButton busy={busy}>Submit interest</SubmitButton>
+      <SubmitButton busy={busy}>{formText(f, "button", "Submit interest")}</SubmitButton>
       <FormStatus status={status} />
-      <p className="form-fineprint">Questions about applying? Email <a href={`mailto:${ORG_EMAIL}`}>{ORG_EMAIL}</a>.</p>
+      <p className="form-fineprint"><WithEmail text={formText(f, "fineprint", "Questions about applying? Email {email}.")}/></p>
     </form>
   );
 }
@@ -272,8 +303,8 @@ export function MovementForms({ initialMode = "member", label, heading, body }: 
         <h2>{heading ? <Rich text={heading}/> : <>Turn intention<br />into action.</>}</h2>
         <p>{body ?? `Tell us about your campus, your interests, and how you want to contribute. The ${ORG_NAME} team will help connect you with the right next step.`}</p>
         <div className="form-tabs" role="group" aria-label="Choose a form">
-          <button type="button" className={mode === "member" ? "active" : ""} aria-pressed={mode === "member"} onClick={() => setMode("member")}>Join a chapter</button>
-          <button type="button" className={mode === "chapter" ? "active" : ""} aria-pressed={mode === "chapter"} onClick={() => setMode("chapter")}>Start a chapter</button>
+          <button type="button" className={mode === "member" ? "active" : ""} aria-pressed={mode === "member"} onClick={() => setMode("member")}>{formText("join", "tab", "Join a chapter")}</button>
+          <button type="button" className={mode === "chapter" ? "active" : ""} aria-pressed={mode === "chapter"} onClick={() => setMode("chapter")}>{formText("start", "tab", "Start a chapter")}</button>
         </div>
       </div>
       <MovementForm key={mode} mode={mode} />
@@ -283,6 +314,8 @@ export function MovementForms({ initialMode = "member", label, heading, body }: 
 
 /* ---------- monthly newsletter signup ---------- */
 
+const newsletterLink = link(TEXT.newsletter?.successLink);
+
 export function NewsletterForm() {
   const { status, onSubmit, fieldProps, errorFor, hintFor, reset } = useFormSubmission("newsletter");
   const busy = status.kind === "submitting";
@@ -290,27 +323,27 @@ export function NewsletterForm() {
   if (status.kind === "success") {
     const { firstName, email } = status.fields;
     return (
-      <SuccessPanel className="newsletter-success" title={firstName ? `You’re on the list, ${firstName}.` : "You’re on the list."} again="Subscribe another email" onAgain={reset}>
-        We’ll email <b>{email || "you"}</b> when the {ORG_NAME} newsletter goes out. Want to do more in the meantime? <a href="/get-involved">Find your next step</a>.
+      <SuccessPanel className="newsletter-success" title={firstName ? formText("newsletter", "successTitle", "You’re on the list, {firstName}.", { firstName }) : "You’re on the list."} again={formText("newsletter", "againButton", "Subscribe another email")} onAgain={reset}>
+        {formText("newsletter", "successText", `We’ll email {email} when the ${ORG_NAME} newsletter goes out.`, { email: email || "you" })}{newsletterLink && <> <a href={newsletterLink.url}>{newsletterLink.label}</a>.</>}
       </SuccessPanel>
     );
   }
 
   return (
     <form className="cool-form newsletter-form" id="subscribe" onSubmit={onSubmit} aria-busy={busy} aria-label="Subscribe to the monthly newsletter">
-      <div className="form-heading"><span>Monthly newsletter</span><b>Free</b></div>
-      <label><span>Email address</span><input {...fieldProps("email")} autoComplete="email" required maxLength={254} type="email" placeholder="you@school.edu" />{errorFor("email")}</label>
+      <div className="form-heading"><span>{formText("newsletter", "boxLabel", "Monthly newsletter")}</span><b>{formText("newsletter", "boxNumber")}</b></div>
+      <Field form="newsletter" name="email" label="Email address" placeholder="you@school.edu">{t => <><input {...fieldProps("email")} autoComplete="email" required maxLength={254} type="email" placeholder={t.placeholder} />{errorFor("email")}</>}</Field>
       <div className="form-row">
-        <label><span>First name</span><input {...fieldProps("firstName")} autoComplete="given-name" required maxLength={80} placeholder="First name" />{errorFor("firstName")}</label>
-        <label><span>Last name</span><input {...fieldProps("lastName")} autoComplete="family-name" required maxLength={80} placeholder="Last name" />{errorFor("lastName")}</label>
+        <Field form="newsletter" name="firstName" label="First name" placeholder="First name">{t => <><input {...fieldProps("firstName")} autoComplete="given-name" required maxLength={80} placeholder={t.placeholder} />{errorFor("firstName")}</>}</Field>
+        <Field form="newsletter" name="lastName" label="Last name" placeholder="Last name">{t => <><input {...fieldProps("lastName")} autoComplete="family-name" required maxLength={80} placeholder={t.placeholder} />{errorFor("lastName")}</>}</Field>
       </div>
-      <label><span>School / chapter</span><input {...fieldProps("school", true)} autoComplete="organization" maxLength={160} placeholder="e.g. UCLA" />{hintFor("school", "Optional. Helps us connect you with your campus chapter.")}{errorFor("school")}</label>
-      <label className="check"><input {...fieldProps("consent")} type="checkbox" required /><span>I want monthly updates from {ORG_NAME}.</span></label>
+      <Field form="newsletter" name="school" label="School / chapter" placeholder="e.g. UCLA">{t => <><input {...fieldProps("school", true)} autoComplete="organization" maxLength={160} placeholder={t.placeholder} />{hintFor("school", fieldText("newsletter", "school", "").hint || "Optional. Helps us connect you with your campus chapter.")}{errorFor("school")}</>}</Field>
+      <label className="check"><input {...fieldProps("consent")} type="checkbox" required /><span>{fieldText("newsletter", "consent", `I want monthly updates from ${ORG_NAME}.`).label}</span></label>
       {errorFor("consent")}
       <Honeypot />
-      <SubmitButton busy={busy}>Subscribe</SubmitButton>
+      <SubmitButton busy={busy}>{formText("newsletter", "button", "Subscribe")}</SubmitButton>
       <FormStatus status={status} />
-      <p className="form-fineprint">We use your email only to send {ORG_NAME} updates. We never sell or share it. To unsubscribe, email <a href={`mailto:${ORG_EMAIL}?subject=Unsubscribe`}>{ORG_EMAIL}</a> with “Unsubscribe”.</p>
+      <p className="form-fineprint"><WithEmail subject="Unsubscribe" text={formText("newsletter", "fineprint", `We use your email only to send ${ORG_NAME} updates. We never sell or share it. To unsubscribe, email {email} with “Unsubscribe”.`)}/></p>
     </form>
   );
 }

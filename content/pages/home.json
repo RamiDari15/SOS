@@ -1,4 +1,11 @@
 {
+  "sectionOrder": [
+    "ticker",
+    "movement",
+    "work",
+    "chapters",
+    "extra"
+  ],
   "hero": {
     "tags": [
       "Student-led",
@@ -85,5 +92,6 @@
       "label": "See all chapters",
       "url": "/chapters"
     }
-  }
+  },
+  "extraSections": []
 }

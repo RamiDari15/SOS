@@ -1,7 +1,7 @@
 // =============================================================================
 // SOS TOOLKIT CONTENT
 // The words on /toolkits come from content/pages/toolkits.json (edited in /admin).
-// The printable templates below are still written here (code-only).
+// The printable templates come from content/toolkit-templates.json (also edited in /admin).
 // The downloadable copies live in public/toolkit/docs/<slug>.md. If you change a
 // template here, update its .md file too (same headings, same blanks).
 // =============================================================================
@@ -9,6 +9,7 @@
 import { contactEmail, facebookLabel, facebookUrl, instagramHandle, instagramProfileUrl, organizingGuideUrl } from "../site-settings";
 import page from "../../content/pages/toolkits.json";
 import site from "../../content/site.json";
+import templatesFile from "../../content/toolkit-templates.json";
 import { arr, fill, isExternal, link, str } from "../lib/content";
 
 export const ORG_NAME = "Students Organize For Syria";
@@ -45,8 +46,8 @@ export const chapterSteps: { title: string; body: string; link?: { href: string;
   });
 
 // -----------------------------------------------------------------------------
-// Printable templates. Generic organizing tools: they contain prompts and blanks,
-// not SOS rules or numbers.
+// Printable templates: edited in /admin -> "Toolkit templates" (content/toolkit-templates.json).
+// The downloadable .md copy of each one is made from the same words (see templateMarkdown).
 // -----------------------------------------------------------------------------
 
 export type TemplateSection =
@@ -57,71 +58,50 @@ export type TemplateSection =
 
 export type Template = { slug: string; title: string; short: string; summary: string; sections: TemplateSection[] };
 
-export const templates: Template[] = [
-  {
-    slug: "meeting-agenda",
-    title: "Chapter meeting agenda",
-    short: "Meeting agenda",
-    summary: "Plan a focused chapter meeting, record decisions, and leave with clear owners for every next step.",
-    sections: [
-      { kind: "fields", heading: "Meeting details", items: ["Chapter", "Date", "Time", "Location or video link", "Facilitator", "Note-taker"] },
-      { kind: "prompts", heading: "Purpose", items: ["What should this meeting decide or produce?"] },
-      { kind: "table", heading: "Agenda", note: "A simple flow: welcome, follow-ups from last time, main discussion, decisions, next steps, announcements.", columns: ["Time", "Item", "Lead", "Outcome wanted"], rows: 6 },
-      { kind: "prompts", heading: "Decisions made", items: ["Decision 1", "Decision 2", "Decision 3"] },
-      { kind: "table", heading: "Action items", columns: ["Task", "Owner", "Due"], rows: 5 },
-      { kind: "fields", heading: "Next meeting", items: ["Date and time", "Location or link", "Who sends the reminder"] },
-    ],
-  },
-  {
-    slug: "event-checklist",
-    title: "Event planning checklist",
-    short: "Event checklist",
-    summary: "Walk an event from first idea to follow-up, with a checklist for each stage.",
-    sections: [
-      { kind: "fields", heading: "Event basics", items: ["Event name", "Date and time", "Location", "Lead organizer", "Goal (what should people know, feel, or do afterwards?)", "Expected audience"] },
-      { kind: "checklist", heading: "Four or more weeks before", items: ["Agree on the goal and the audience", "Choose a date that avoids exams and major campus events", "Check your school’s rules for registering events and booking rooms", "Reserve the room or space", "Invite and confirm speakers or partners", "Draft a budget and identify funding", "Assign roles: lead, promotion, logistics, host"] },
-      { kind: "checklist", heading: "Two weeks before", items: ["Create graphics using the SOS brand kit", "Post on your chapter’s social media and campus channels", "Set up an RSVP or sign-in method", "Confirm accessibility needs (location, captions, seating)", "Order supplies, food, or printing if needed", "Share speaker details: time, place, run of show"] },
-      { kind: "checklist", heading: "Week of", items: ["Send reminders to RSVPs and volunteers", "Confirm the room, tech, and setup time", "Prepare a run of show with timings", "Print sign-in sheets and any handouts", "Plan how you will share photos (ask for consent first)"] },
-      { kind: "checklist", heading: "Day of", items: ["Arrive early to set up and test tech", "Welcome people and collect sign-ins", "Keep to the run of show", "Take photos only of people who agreed", "Clean up and return the space"] },
-      { kind: "checklist", heading: "After", items: ["Thank speakers, partners, and volunteers", "Follow up with attendees (next meeting, how to get involved)", "Post a recap", "Hold a short debrief: what worked, what to change", "Record attendance and results for your semester report"] },
-    ],
-  },
-  {
-    slug: "campaign-worksheet",
-    title: "Campaign planning worksheet",
-    short: "Campaign worksheet",
-    summary: "Turn an issue into a campaign with a clear goal, audience, message, plan, and way to measure results.",
-    sections: [
-      { kind: "fields", heading: "Campaign basics", items: ["Campaign name", "Chapter", "Campaign lead", "Start date", "End date"] },
-      { kind: "prompts", heading: "The issue", items: ["What problem are we responding to?", "Why does it matter to our campus or community now?", "Whose voices should we center, and how will we involve them?"] },
-      { kind: "prompts", heading: "Goal", items: ["What does success look like? (Something you can count or clearly observe.)", "What is the one thing we want people to do?"] },
-      { kind: "prompts", heading: "Audience", items: ["Who do we need to reach?", "Who can make the change we want?", "Who are likely allies or partners?"] },
-      { kind: "prompts", heading: "Message", items: ["Our message in one sentence", "Three supporting points", "Call to action"] },
-      { kind: "table", heading: "Plan", note: "List each tactic: an event, a tabling day, a fundraiser, an advocacy action, a social push.", columns: ["Tactic", "Date", "Owner", "Resources needed"], rows: 6 },
-      { kind: "prompts", heading: "Budget and resources", items: ["What will this cost, and where will the money come from?", "What materials, space, or skills do we need?"] },
-      { kind: "prompts", heading: "Safety and care", items: ["What risks should we plan for (physical, online, privacy)?", "How will we look after organizers and participants?"] },
-      { kind: "prompts", heading: "Measuring and debrief", items: ["How will we track progress?", "What did we achieve?", "What would we do differently next time?"] },
-    ],
-  },
-  {
-    slug: "semester-report",
-    title: "End-of-semester chapter report",
-    short: "Semester report",
-    summary: "Capture what your chapter did this term so the national team and next year’s organizers can build on it.",
-    sections: [
-      { kind: "fields", heading: "Chapter details", items: ["Chapter / school", "Semester", "Prepared by", "Date"] },
-      { kind: "table", heading: "Chapter leadership", columns: ["Role", "Name", "Contact"], rows: 5 },
-      { kind: "fields", heading: "Membership", items: ["Approximate number of active members", "How members found the chapter", "How you keep in touch (group chat, email list, social)"] },
-      { kind: "table", heading: "Events and actions", columns: ["Date", "Event or action", "Attendance", "Partners"], rows: 6 },
-      { kind: "prompts", heading: "Campaigns and fundraising", items: ["Campaigns you ran or joined", "Funds raised, and where they went", "Partners you worked with"] },
-      { kind: "prompts", heading: "Reflection", items: ["Highlights we are proud of", "Challenges we faced", "Support we would like from the national team"] },
-      { kind: "prompts", heading: "Next semester", items: ["Goals for next semester", "Who is leading next semester?", "Links to photos, posts, or press"] },
-    ],
-  },
-];
+type RawSection = { kind?: unknown; heading?: unknown; note?: unknown; items?: unknown; columns?: unknown; rows?: unknown };
+type RawTemplate = { slug?: unknown; title?: unknown; short?: unknown; summary?: unknown; sections?: unknown };
+const strings = (v: unknown) => arr<unknown>(v).map(x => str(x)).filter(Boolean);
+const slugOf = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+export const templates: Template[] = arr<RawTemplate>(templatesFile.templates)
+  .filter(t => str(t.title))
+  .map(t => {
+    const title = str(t.title);
+    const sections = arr<RawSection>(t.sections).filter(s => str(s.heading)).map((s): TemplateSection => {
+      const heading = str(s.heading);
+      const note = str(s.note) || undefined;
+      const kind = str(s.kind);
+      if (kind === "table") return { kind, heading, note, columns: strings(s.columns).length ? strings(s.columns) : ["Item"], rows: Math.min(Math.max(Number(s.rows) || 5, 1), 30) };
+      return { kind: kind === "checklist" || kind === "prompts" ? kind : "fields", heading, note, items: strings(s.items) };
+    });
+    return { slug: slugOf(str(t.slug) || title), title, short: str(t.short) || title, summary: str(t.summary), sections };
+  })
+  .filter((t, i, all) => t.slug && all.findIndex(o => o.slug === t.slug) === i);
+
+const BLANK = "________________________________________";
+
+/** The editable Markdown copy offered as a download (for Google Docs, Word or Notion). */
+export function templateMarkdown(t: Template) {
+  const out: string[] = [`# ${t.title}`, "", `_${ORG_NAME} · Chapter toolkit_`, ""];
+  if (t.summary) out.push(t.summary, "");
+  for (const s of t.sections) {
+    out.push(`## ${s.heading}`, "");
+    if (s.note) out.push(`_${s.note}_`, "");
+    if (s.kind === "fields") for (const item of s.items) out.push(`**${item}:** ${BLANK}`, "");
+    if (s.kind === "checklist") { for (const item of s.items) out.push(`- [ ] ${item}`); out.push(""); }
+    if (s.kind === "prompts") for (const item of s.items) out.push(`**${item}**`, "", BLANK, "", BLANK, "");
+    if (s.kind === "table") {
+      out.push(`| ${s.columns.join(" | ")} |`, `| ${s.columns.map(() => "---").join(" | ")} |`);
+      for (let r = 0; r < s.rows; r++) out.push(`| ${s.columns.map(() => " ").join(" | ")} |`);
+      out.push("");
+    }
+  }
+  out.push("---", "", `Questions or ideas for this template? Email ${CONTACT_EMAIL}.`, "");
+  return out.join("\n");
+}
 
 export const findTemplate = (slug: string) => templates.find(t => t.slug === slug);
-export const templateFile = (t: Template) => `/toolkit/docs/${t.slug}.md`;
+export const templateFile = (t: Template) => `/toolkits/${t.slug}/download`;
 
 // Brand kit: a Google Drive folder the national team keeps up to date. Its link is edited in
 // /admin -> Pages -> Toolkits page -> "Brand kit link"; while it is empty the section is hidden.

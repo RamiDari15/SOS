@@ -113,5 +113,6 @@
   "closingButton": {
     "label": "Build with us",
     "url": "/get-involved"
-  }
+  },
+  "extraSections": []
 }
