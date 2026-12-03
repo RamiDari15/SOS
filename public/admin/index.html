@@ -30,14 +30,7 @@
     <script src="https://unpkg.com/decap-cms@3.16.3/dist/decap-cms.js"></script>
     <script>
       // Sign in through this site's own /api/admin-auth (see app/lib/admin-auth.ts).
-      window.CMS.init({ config: { backend: { base_url: window.location.origin } } });
-      // The sign-in button says "Login with GitHub" by default, but with password sign-in switched on
-      // it opens the password box, so give it a plainer name.
-      new MutationObserver(function () {
-        document.querySelectorAll("button").forEach(function (b) {
-          if (b.textContent.trim() === "Login with GitHub") b.lastChild.textContent = "Sign in";
-        });
-      }).observe(document.body, { childList: true, subtree: true });
+      window.CMS.init({ config: { display_url: window.location.origin, backend: { base_url: window.location.origin } } });
     </script>
   </body>
 </html>

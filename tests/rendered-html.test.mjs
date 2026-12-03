@@ -216,45 +216,20 @@ test("/admin content editor is wired to the content files and GitHub sign-in", a
   const files = [...config.matchAll(/file: (content\/[\w/-]+\.json)/g)].map((m) => m[1]);
   assert.ok(files.length >= 24, "every content file is editable");
   for (const page of ["home", "about", "our-work", "campaigns", "chapters", "conferences", "media", "news", "newsletter", "donate", "get-involved", "contact", "toolkits", "not-found"]) assert.ok(files.includes(`content/pages/${page}.json`), `${page} page is in the editor`);
-  assert.ok(files.includes("content/site.json"), "header, menu and footer are in the editor");
+  for (const file of ["site", "theme", "forms", "extra-pages", "toolkit-templates"]) assert.ok(files.includes(`content/${file}.json`), `${file} is in the editor`);
+  for (const collection of ["pages", "site", "extra", "content"]) assert.match(config, new RegExp(`^  - name: ${collection}$`, "m"));
   for (const file of files) JSON.parse(await readFile(new URL(`../${file}`, import.meta.url), "utf8"));
-  // Without the OAuth env vars the sign-in popup explains what is missing instead of crashing.
+  // Without GitHub App credentials the sign-in popup fails closed instead of requesting broad scope.
   const auth = await request("/api/admin-auth?provider=github&scope=repo");
-  assert.ok([302, 500].includes(auth.status), `sign-in route status ${auth.status}`);
-  if (auth.status === 500) assert.match(await auth.text(), /ADMIN_PASSWORD/);
+  assert.equal(auth.status, 503);
+  assert.match(await auth.text(), /GITHUB_APP_CLIENT_ID/);
   const callback = await request("/api/admin-auth/callback?code=x&state=y");
   assert.ok(callback.status >= 400, "callback rejects a request without the matching state cookie");
 });
 
-test("/admin password sign-in: shows a password box, refuses wrong or cross-site tries, hands over the token", async () => {
-  process.env.ADMIN_PASSWORD = "correct horse battery staple";
-  process.env.ADMIN_GITHUB_TOKEN = "github_pat_test_token";
-  try {
-    const page = await request("/api/admin-auth?provider=github&scope=repo");
-    assert.equal(page.status, 200);
-    const html = await page.text();
-    assert.match(html, /<input[^>]*type="password"/);
-    assert.doesNotMatch(html, /github_pat_test_token/, "token is never on the password page");
-
-    const post = (password, headers = {}) => request("/api/admin-auth", {
-      method: "POST",
-      headers: { "content-type": "application/x-www-form-urlencoded", "cf-connecting-ip": "192.0.2.10", ...headers },
-      body: new URLSearchParams({ password }).toString(),
-    });
-    const wrong = await post("not it");
-    assert.equal(wrong.status, 401);
-    assert.doesNotMatch(await wrong.text(), /github_pat_test_token/);
-    assert.equal((await post("correct horse battery staple", { origin: "https://evil.example" })).status, 403);
-    const right = await post("correct horse battery staple", { origin: ORIGIN });
-    assert.equal(right.status, 200);
-    assert.match(await right.text(), /authorization:github:success:.*github_pat_test_token/);
-
-    process.env.ADMIN_PASSWORD = "short";
-    assert.equal((await request("/api/admin-auth")).status, 500, "a weak password is refused");
-  } finally {
-    delete process.env.ADMIN_PASSWORD;
-    delete process.env.ADMIN_GITHUB_TOKEN;
-  }
+test("/admin does not accept a shared password", async () => {
+  const response = await request("/api/admin-auth", { method: "POST" });
+  assert.equal(response.status, 405);
 });
 
 test("page words come from the editor's content files", async () => {

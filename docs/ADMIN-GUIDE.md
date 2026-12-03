@@ -1,11 +1,11 @@
 # How to update the SOS website
 
-**A step-by-step guide for the person who looks after the Students Organize For Syria website.** You do not need to know anything about code. Almost every word, picture, button and link on the site can be changed from a private, password-protected editor (the few exceptions are listed in section 12). So can the site's colours, the wording and choices on every form, the order of the home page sections, and the printable toolkit templates. You can also add new sections to any page and create brand-new pages.
+**A step-by-step guide for the people who look after the Students Organize For Syria website.** You do not need to know anything about code. The editor lets approved editors change page text, pictures, buttons, links, site colours, form wording and choices, homepage section order, and printable toolkit templates. You can add extra sections and create pages. Each editor signs in with their own GitHub account; the site editor cannot write to other repositories.
 
 > **The short version**
 >
-> 1. Go to **organize4syria.com/admin** and click **Sign in**.
-> 2. Type the editor password.
+> 1. Open the [SOS website editor](https://sos-kappa-one.vercel.app/admin/).
+> 2. Click **Login with GitHub**, then use the GitHub account you were invited with.
 > 3. On the left, pick one of the four groups: **Pages** · **Header, menu, footer, colours & forms** · **New pages** · **Lists**. Open the page you want.
 > 4. Change the words, pictures or links.
 > 5. Click **Publish**, then **Publish now**.
@@ -32,26 +32,15 @@ Contents
 
 ## 1. Signing in
 
-1. Open **https://organize4syria.com/admin** in Chrome, Safari, Edge or Firefox on a computer. (A laptop or desktop is easiest. Phones work but are cramped.) If the site owner gave you a different web address (for example one ending in `.vercel.app`), use that address with `/admin` at the end instead.
-2. Click **Sign in**. The button shows a small GitHub logo: ignore it. You do not need a GitHub account, only the editor password.
-
-   ![The editor's sign-in screen with a dark Sign in button](admin-guide/01-sign-in-button.jpg)
-
-3. A small window opens asking for the password. Type the editor password and click **Sign in**.
-
-   ![The password box](admin-guide/02-password-box.jpg)
-
-4. The small window closes by itself and the editor opens.
+1. Accept the one-time GitHub invitation to the SOS repository. If you were not invited yet, give the site owner your GitHub username. You do not need to share your password.
+2. Open the [SOS website editor](https://sos-kappa-one.vercel.app/admin/) on a computer and click **Login with GitHub**.
+3. In the popup, sign in with the account you were invited with. On your first visit, authorize **SOS Repository Editor**. Do not authorize the older **SOS Website Editor** OAuth app or any prompt for broad `repo` access.
+4. The popup closes and the editing menu opens. You do not need to install the GitHub App on your own account or repositories.
 
 **Good to know**
 
-- If nothing happens when you click **Sign in**, your browser blocked the pop-up window. Look for a small "pop-up blocked" icon at the right end of the address bar, choose **Always allow pop-ups from this site**, and click **Sign in** again.
-- If you type the wrong password you will see a red message. Check Caps Lock and try again. After 5 wrong tries the editor makes you wait 15 minutes.
-
-  ![A red "That password is not right" message](admin-guide/03-wrong-password.jpg)
-
-- You stay signed in on that computer until you sign out. To sign out, click the round person icon at the top right of the editor and choose **Log Out**. Always sign out on a shared or public computer.
-- Never send the password by text or in a group chat. If you think someone else knows it, ask the site owner to change it (section 13).
+- If nothing opens, allow popups for the SOS editor and try again.
+- If sign-in expires, log out with the person icon in the upper right, then log in again. Always sign out on a shared computer.
 
 ---
 
@@ -444,8 +433,8 @@ To delete a page, click its **✕** and publish. Remove its menu link too.
 **I clicked Sign in and nothing happened.**
 Your browser blocked the pop-up. Allow pop-ups for the site (icon at the right of the address bar) and try again.
 
-**"That password is not right."**
-Check Caps Lock and spelling. After 5 tries, wait 15 minutes. If you have forgotten it, ask the site owner.
+**"Your GitHub account needs write access to the SOS repository."**
+Accept your GitHub invitation, then sign out and sign back in with the invited account. If you still cannot sign in, ask the SOS site owner to check your repository access.
 
 **"Sign-in did not work … not set up yet."**
 The one-time setup (section 13) has not been finished. Send the message to the site owner.
@@ -465,52 +454,23 @@ Something in the editor's setup file was changed by mistake. Contact a developer
 
 ## 13. For the site owner: one-time setup
 
-This part is for Rami or whoever manages the Vercel and GitHub accounts. It takes about 15 minutes and is done once.
+### Give someone access
 
-### A. Turn on the password sign-in (recommended)
+1. Open the SOS repository on GitHub and choose **Settings → Collaborators**. Invite a trusted editor's GitHub username with write access. Repository write access is not limited to the editor's fields, so grant it only to people you trust to manage the site.
+2. Ask the editor to accept the invitation and send them the [editor link](https://sos-kappa-one.vercel.app/admin/). They can use the steps at the top of this guide without a shared password or token.
+3. When someone leaves the team, remove them in **Collaborators**. This also stops their editor session from being able to write to SOS.
 
-The editor saves changes into the website's GitHub repository, so it needs a GitHub "key" (token). The owner makes the key once; editors only ever need the password.
-
-1. **Create the key.** Sign in to GitHub as an account that can write to `RamiDari15/SOS`, then go to https://github.com/settings/personal-access-tokens/new (Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token).
-   - **Token name:** `SOS website editor`
-   - **Expiration:** the longest you are comfortable with (for example 1 year). Put a reminder in your calendar to renew it.
-   - **Repository access:** **Only select repositories** → `RamiDari15/SOS`.
-   - **Permissions → Repository permissions → Contents:** **Read and write**. (Metadata: Read-only is added automatically.) Nothing else.
-   - Click **Generate token** and copy it (it starts with `github_pat_`). GitHub shows it only once.
-2. **Choose the editor password.** At least 12 characters; a short sentence works well, for example `olive-branch-rally-2026!` (do not use this example). Keep it in a password manager.
-3. **Add both to Vercel.** Vercel → the SOS project → **Settings → Environment Variables** → add, for **Production**:
-   - `ADMIN_PASSWORD` = the password
-   - `ADMIN_GITHUB_TOKEN` = the token
-4. **Redeploy:** Vercel → **Deployments** → newest → **⋯ → Redeploy**.
-5. **Test:** open `/admin`, click **Sign in**, type the password, change one word on the Contact page, publish, check the live page, and change it back.
-6. **Give the password to the person who will edit the site**, in person or by phone, together with this guide.
-
-**Changing the password** (for example when an editor leaves): change `ADMIN_PASSWORD` in Vercel and redeploy. Anyone who was signed in stays signed in on their own computer until they sign out, so if someone should lose access immediately, also delete the token on GitHub (Settings → Personal access tokens → Delete), make a new one, put it in `ADMIN_GITHUB_TOKEN`, and redeploy.
-
-**When the key expires** the editor will say it cannot save. Make a new token (step 1), replace `ADMIN_GITHUB_TOKEN`, redeploy.
-
-Changes made with the password show up in the GitHub history under the account that created the token.
-
-### B. Optional: GitHub sign-in for people with their own GitHub accounts
-
-The editor can also let people sign in with their own GitHub account (each change is then recorded under their own name). If both are set up, the password window shows a small "Sign in with GitHub instead" link.
-
-1. GitHub → Settings → Developer settings → OAuth Apps → **New OAuth App** (https://github.com/settings/applications/new): name `SOS website editor`, homepage `https://organize4syria.com`, callback `https://organize4syria.com/api/admin-auth/callback` (use the real live address, e.g. the `.vercel.app` one until the domain moves).
-2. Copy the Client ID; generate and copy a client secret.
-3. In Vercel add `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET`, then redeploy.
-4. Add each person as a collaborator with **Write** access: GitHub → repository → Settings → Collaborators.
-
-### C. Where things live (owner reference)
+### Where things live (owner reference)
 
 | What | Where |
 | --- | --- |
-| Editor password and key | Vercel → Settings → Environment Variables: `ADMIN_PASSWORD`, `ADMIN_GITHUB_TOKEN` |
-| GitHub sign-in (optional) | `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET` |
+| GitHub App | **SOS Repository Editor**, installed on `RamiDari15/SOS` only with **Contents: Read and write** and **Metadata: Read-only** |
+| Editor connection | Vercel Production: `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `SOS_ADMIN_ORIGIN` |
 | Form email delivery | `RESEND_API_KEY` and `FORMS_FROM_EMAIL` (or `FORMS_WEBHOOK_URL`, or `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`) |
 | Website address | Vercel → Settings → Domains |
 | See or undo a publish | Vercel → Deployments (each publish appears here; **⋯ → Promote** an older one to roll back) |
 
-The editor only works on the live site address (organize4syria.com, or the main `.vercel.app` address until the domain is switched). Preview links behind a Vercel login do not work with it.
+The editor currently uses the main `.vercel.app` address. When moving it to a new domain, update the GitHub App callback URL and Vercel's `SOS_ADMIN_ORIGIN` together. Do not use a preview URL for editing.
 
 ---
 
@@ -522,9 +482,9 @@ The editor only works on the live site address (organize4syria.com, or the main 
   - `fill` swaps `{active}`, `{past}`, `{location}`, `{guide}`, `{legalName}`, `{ein}`, `{email}`.
   - `link`/`linkProps` turn `{label, url}` objects into links (empty = hidden; `https://` = new tab).
   - `str`/`arr` make every field tolerant of being emptied or removed in the editor.
-- **Sign-in:** `app/api/admin-auth/route.ts` (GET shows the password box or starts GitHub OAuth; POST checks the password) and `app/api/admin-auth/callback/route.ts`, helpers in `app/lib/admin-auth.ts`. Password check is constant-time; 5 failures per IP lock for 15 minutes (in-memory, per instance); `ADMIN_PASSWORD` under 12 characters is refused; cross-origin POSTs are rejected. On success the popup hands Decap the `ADMIN_GITHUB_TOKEN` via Decap's postMessage handshake, so keep that token fine-grained to this one repo with Contents read/write only.
+- **Sign-in:** `app/api/admin-auth/route.ts` and `app/api/admin-auth/callback/route.ts` use the GitHub App OAuth flow with PKCE and the exact production origin. The server narrows the user's token to SOS and checks for write access before handing it to Decap. It never passes the original token or supports a shared password.
 - **Uploads:** general media to `public/uploads/`; chapter logos to `public/college-logos/`; donate photos to `public/donate/`.
 - **Still code-only:** fonts and layout CSS (`app/globals.css`, `app/styles/`), which fields each form has and their validation (`app/lib/forms.ts`, `app/api/forms`), chapter redirects (`next.config.ts`).
 - **Editor config:** `public/admin/config.yml` is large; the Pages/site/new-pages collections were generated by a script, but are plain YAML and safe to edit by hand. `public/admin/index.html` relabels the config response as YAML because Decap ignores it otherwise and some hosts serve `.yml` as `application/octet-stream`.
-- **Local editing:** `npx decap-server` plus `npm run dev`, then open `/admin/index.html` on the dev address; `local_backend` writes to your working copy. To try the password box locally, put `ADMIN_PASSWORD` and `ADMIN_GITHUB_TOKEN` in `.dev.vars` (git-ignored).
+- **Local editing:** `npx decap-server` plus `npm run dev`, then open `/admin/index.html` on the dev address; `local_backend` writes to your working copy.
 - **Adding a field:** add it to the JSON file, to the matching entry in `config.yml` (field `name` = JSON key), and read it in the page with `str()`/`arr()`/`link()`. `npm test` checks every `file:` in the config parses and that each page JSON is wired in.

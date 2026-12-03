@@ -1,115 +1,136 @@
-/**
- * Sign-in for the content editor at /admin (Decap CMS). Two ways, either or both can be switched on:
- *
- * A) PASSWORD (simplest for a non-technical owner)
- *   ADMIN_PASSWORD       the password the owner types (at least 12 characters)
- *   ADMIN_GITHUB_TOKEN   a GitHub fine-grained token limited to this one repository with
- *                        "Contents: Read and write". After the right password is typed it is handed to
- *                        the editor in the owner's browser, so the editor can save. Changes are saved
- *                        under the GitHub account that made the token.
- *   Change the password: edit ADMIN_PASSWORD in Vercel and redeploy. Everyone is signed out
- *   the next time they sign in; to cut off a stolen sign-in at once, also replace the token.
- *
- * B) GITHUB ACCOUNT (each editor uses their own GitHub login)
- *
- * Decap opens a popup at /api/admin-auth, which sends the person to GitHub to approve.
- * GitHub returns to /api/admin-auth/callback with a code, which is swapped for an access
- * token and handed back to the /admin window. The token never leaves the browser of the
- * person signing in, and GitHub only lets them save if they have write access to the repo.
- *
- * Needs two environment variables (Vercel -> Project -> Settings -> Environment Variables):
- *   GITHUB_OAUTH_CLIENT_ID      from a GitHub OAuth App
- *   GITHUB_OAUTH_CLIENT_SECRET  from the same OAuth App
- * The OAuth App's "Authorization callback URL" must be https://<site>/api/admin-auth/callback.
- */
+/** Decap's GitHub App sign-in. Only the repository-scoped user token reaches the editor. */
+const STATE_COOKIE = "sos_admin_app_state";
+const COOKIE_PATH = "/api/admin-auth";
+const CALLBACK_PATH = `${COOKIE_PATH}/callback`;
+const OWNER = "RamiDari15";
+const REPO = "SOS";
+const GITHUB_API = "https://api.github.com";
+const GITHUB_API_HEADERS = { accept: "application/vnd.github+json", "x-github-api-version": "2026-03-10" };
+const htmlHeaders = {
+  "content-type": "text/html; charset=utf-8",
+  "cache-control": "no-store",
+  "referrer-policy": "no-referrer",
+  "x-content-type-options": "nosniff",
+};
 
-const htmlHeaders = { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-frame-options": "DENY" };
+type AdminConfig = { clientId: string; clientSecret: string; origin: string };
 
-export const STATE_COOKIE = "sos_admin_oauth_state";
-export const CALLBACK_PATH = "/api/admin-auth/callback";
+function githubAppConfig(): AdminConfig | null {
+  const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
+  const clientId = env.GITHUB_APP_CLIENT_ID?.trim();
+  const clientSecret = env.GITHUB_APP_CLIENT_SECRET?.trim();
+  const origin = env.SOS_ADMIN_ORIGIN?.trim();
+  if (!clientId || !clientSecret || !origin) return null;
 
-const readEnv = () => (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
-
-export const MIN_PASSWORD_LENGTH = 12;
-
-/** Password sign-in settings, or null when they are missing. `tooShort` means ADMIN_PASSWORD is set but weak. */
-export function passwordEnv() {
-  const env = readEnv();
-  const password = env.ADMIN_PASSWORD ?? "";
-  const token = env.ADMIN_GITHUB_TOKEN?.trim();
-  if (!password || !token) return null;
-  return { password, token, tooShort: password.length < MIN_PASSWORD_LENGTH };
-}
-
-/** Compares two strings in constant time (via SHA-256), so response timing reveals nothing about the password. */
-export async function sameSecret(given: string, expected: string) {
-  const enc = new TextEncoder();
-  const [a, b] = await Promise.all([given, expected].map(v => crypto.subtle.digest("SHA-256", enc.encode(v))));
-  const x = new Uint8Array(a), y = new Uint8Array(b);
-  let diff = 0;
-  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
-  return diff === 0;
-}
-
-// Slows down password guessing: after 5 wrong tries from one address, that address waits 15 minutes.
-// (Kept in memory, so it is per server instance; the long password is the real protection.)
-const failures = new Map<string, { count: number; until: number }>();
-const MAX_TRIES = 5;
-const LOCK_MS = 15 * 60 * 1000;
-
-export function clientAddress(request: Request) {
-  return request.headers.get("cf-connecting-ip") ?? request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-}
-
-export function isLockedOut(ip: string) {
-  const entry = failures.get(ip);
-  if (!entry) return false;
-  if (entry.until && entry.until < Date.now()) { failures.delete(ip); return false; }
-  return entry.count >= MAX_TRIES;
-}
-
-export function recordFailure(ip: string) {
-  const entry = failures.get(ip) ?? { count: 0, until: 0 };
-  entry.count += 1;
-  entry.until = Date.now() + LOCK_MS;
-  failures.set(ip, entry);
-  if (failures.size > 5000) failures.delete(failures.keys().next().value!);
-}
-
-export const clearFailures = (ip: string) => failures.delete(ip);
-
-const esc = (v: string) => v.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]!);
-
-/** The password box shown in the sign-in popup. */
-export function passwordPage({ error, githubToo }: { error?: string; githubToo: boolean }) {
-  return new Response(
-    `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Sign in · SOS website editor</title>
-<style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f3f0ea;color:#1b1c1a;margin:0;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{background:#fff;border-top:6px solid #36592c;padding:32px;max-width:380px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.08)}h1{font-size:22px;margin:0 0 6px}p{line-height:1.5;margin:0 0 18px;color:#444}label{display:block;font-weight:600;margin-bottom:6px}input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px;border:2px solid #bbb;border-radius:6px}input:focus{outline:3px solid #36592c;border-color:#36592c}button{margin-top:16px;width:100%;font:inherit;font-weight:700;font-size:17px;padding:13px;border:0;border-radius:6px;background:#36592c;color:#fff;cursor:pointer}.err{background:#fbe9ea;color:#8c0011;padding:10px 12px;border-radius:6px;font-weight:600}.alt{margin-top:18px;font-size:14px;text-align:center}.alt a{color:#36592c}</style>
-<main><h1>SOS website editor</h1><p>Type the editor password to sign in.</p>${error ? `<p class="err" role="alert">${esc(error)}</p>` : ""}
-<form method="post" action="/api/admin-auth"><label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password" required autofocus><button type="submit">Sign in</button></form>
-${githubToo ? `<p class="alt">Have a GitHub account with access? <a href="/api/admin-auth?github=1">Sign in with GitHub instead</a></p>` : ""}</main></html>`,
-    { status: error ? 401 : 200, headers: htmlHeaders },
-  );
-}
-
-export function oauthEnv() {
-  const env = readEnv();
-  const clientId = env.GITHUB_OAUTH_CLIENT_ID?.trim();
-  const clientSecret = env.GITHUB_OAUTH_CLIENT_SECRET?.trim();
-  return clientId && clientSecret ? { clientId, clientSecret } : null;
-}
-
-export function readCookie(request: Request, name: string) {
-  for (const part of (request.headers.get("cookie") ?? "").split(";")) {
-    const [key, ...rest] = part.trim().split("=");
-    if (key === name) return decodeURIComponent(rest.join("="));
+  try {
+    const url = new URL(origin);
+    if (url.protocol !== "https:" || origin !== url.origin) return null;
+    return { clientId, clientSecret, origin };
+  } catch {
+    return null;
   }
-  return undefined;
 }
 
+function randomHex() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function flowCookie(value: string, maxAge: number) {
+  return `${STATE_COOKIE}=${value}; Path=${COOKIE_PATH}; Max-Age=${maxAge}; HttpOnly; SameSite=Lax; Secure`;
+}
+
+function readFlow(request: Request) {
+  const prefix = `${STATE_COOKIE}=`;
+  const cookie = request.headers.get("cookie")?.split(/;\s*/).find((part) => part.startsWith(prefix));
+  const value = cookie?.slice(prefix.length) ?? "";
+  if (!/^[a-f0-9]{64}\.[a-f0-9]{64}$/.test(value)) return null;
+  const [state, verifier] = value.split(".");
+  return { state, verifier };
+}
+
+export async function startAdminSignIn(request: Request) {
+  const config = githubAppConfig();
+  if (!config) return errorPage("The editor's SOS-only GitHub sign-in is not configured (GITHUB_APP_CLIENT_ID, GITHUB_APP_CLIENT_SECRET, SOS_ADMIN_ORIGIN).", 503);
+  if (new URL(request.url).origin !== config.origin) return errorPage("Open the editor from its production website address.");
+
+  const state = randomHex();
+  const verifier = randomHex();
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
+  const challenge = btoa(String.fromCharCode(...digest)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const authorize = new URL("https://github.com/login/oauth/authorize");
+  authorize.searchParams.set("client_id", config.clientId);
+  authorize.searchParams.set("redirect_uri", `${config.origin}${CALLBACK_PATH}`);
+  authorize.searchParams.set("state", state);
+  authorize.searchParams.set("code_challenge", challenge);
+  authorize.searchParams.set("code_challenge_method", "S256");
+  // Ignore the legacy OAuth scope sent by Decap; GitHub App permissions apply instead.
+  return new Response(null, { status: 302, headers: {
+    location: authorize.href,
+    "set-cookie": flowCookie(`${state}.${verifier}`, 600),
+    "cache-control": "no-store",
+    "referrer-policy": "no-referrer",
+  } });
+}
+
+function isGitHubAppUserToken(value: unknown): value is string {
+  return typeof value === "string" && /^ghu_[A-Za-z0-9]+$/.test(value);
+}
+
+export async function finishAdminSignIn(request: Request) {
+  const config = githubAppConfig();
+  if (!config) return errorPage("The editor's SOS-only GitHub sign-in is not configured.", 503);
+  const url = new URL(request.url);
+  if (url.origin !== config.origin) return errorPage("Open the editor from its production website address.");
+  const flow = readFlow(request);
+  if (!flow || flow.state !== url.searchParams.get("state")) return errorPage("This sign-in link expired or was opened in a different browser.");
+
+  const complete = (result: { token: string } | { error: string }) => {
+    const response = handoffPage(result);
+    response.headers.set("set-cookie", flowCookie("", 0));
+    return response;
+  };
+  const code = url.searchParams.get("code");
+  if (url.searchParams.has("error") || !code) return complete({ error: "GitHub sign-in was not completed." });
+
+  try {
+    const exchange = await fetch("https://github.com/login/oauth/access_token", {
+      method: "POST", redirect: "error", signal: AbortSignal.timeout(8000),
+      headers: { accept: "application/json", "content-type": "application/json" },
+      body: JSON.stringify({ client_id: config.clientId, client_secret: config.clientSecret, code,
+        code_verifier: flow.verifier, redirect_uri: `${config.origin}${CALLBACK_PATH}` }),
+    });
+    if (!exchange.ok) return complete({ error: "GitHub could not complete sign-in. Please try again." });
+    const { access_token: token } = await exchange.json();
+    if (!isGitHubAppUserToken(token)) return complete({ error: "GitHub did not issue a GitHub App user token." });
+
+    const scoped = await fetch(`${GITHUB_API}/applications/${encodeURIComponent(config.clientId)}/token/scoped`, {
+      method: "POST", redirect: "error", signal: AbortSignal.timeout(8000),
+      headers: { ...GITHUB_API_HEADERS, "content-type": "application/json",
+        authorization: `Basic ${btoa(`${config.clientId}:${config.clientSecret}`)}` },
+      body: JSON.stringify({ access_token: token, target: OWNER, repositories: [REPO],
+        permissions: { contents: "write", metadata: "read" } }),
+    });
+    if (!scoped.ok) return complete({ error: "Could not limit GitHub access to SOS. Ask the site owner to check the app installation and your SOS write access." });
+    const { token: editorToken } = await scoped.json();
+    if (!isGitHubAppUserToken(editorToken) || editorToken === token) {
+      return complete({ error: "GitHub did not issue a separate SOS-only token. No editor access was granted." });
+    }
+
+    const repo = await fetch(`${GITHUB_API}/repos/${OWNER}/${REPO}`, {
+      redirect: "error", signal: AbortSignal.timeout(8000),
+      headers: { ...GITHUB_API_HEADERS, authorization: `Bearer ${editorToken}` },
+    });
+    if (!repo.ok || (await repo.json()).permissions?.push !== true) {
+      return complete({ error: "Your GitHub account needs write access to the SOS repository before you can use the editor." });
+    }
+    return complete({ token: editorToken });
+  } catch {
+    return complete({ error: "Could not complete the SOS-only GitHub sign-in. Please try again." });
+  }
+}
 
 /** A small page shown in the sign-in popup when something is wrong. */
-export function errorPage(message: string, status = 400) {
+function errorPage(message: string, status = 400) {
   const safe = message.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]!);
   return new Response(
     `<!doctype html><meta charset="utf-8"><title>Sign-in problem</title><body style="font-family:system-ui;padding:24px;max-width:520px"><h1 style="font-size:20px">Sign-in did not work</h1><p>${safe}</p><p>Close this window and try again. If it keeps happening, send this message to the site developer.</p></body>`,
@@ -121,7 +142,7 @@ export function errorPage(message: string, status = 400) {
  * The popup page that hands the result back to the /admin window, using Decap's
  * postMessage handshake. It only answers a window on this same site.
  */
-export function handoffPage(result: { token: string } | { error: string }) {
+function handoffPage(result: { token: string } | { error: string }) {
   const message = "token" in result
     ? `authorization:github:success:${JSON.stringify({ token: result.token, provider: "github" })}`
     : `authorization:github:error:${JSON.stringify({ message: result.error })}`;
@@ -132,7 +153,7 @@ export function handoffPage(result: { token: string } | { error: string }) {
   var message = ${literal};
   if (!window.opener) { document.body.textContent = "Open the editor at /admin and sign in from there."; return; }
   function reply(event) {
-    if (event.origin !== window.location.origin) return;
+    if (event.origin !== window.location.origin || event.source !== window.opener) return;
     window.removeEventListener("message", reply);
     window.opener.postMessage(message, event.origin);
   }
