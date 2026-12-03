@@ -227,9 +227,13 @@ test("/admin content editor is wired to the content files and GitHub sign-in", a
   assert.ok(callback.status >= 400, "callback rejects a request without the matching state cookie");
 });
 
-test("/admin does not accept a shared password", async () => {
+test("password mode is off by default and the OAuth endpoint doesn't accept passwords", async () => {
   const response = await request("/api/admin-auth", { method: "POST" });
   assert.equal(response.status, 405);
+  const status = await request("/api/admin-session");
+  assert.equal(status.status, 200);
+  assert.deepEqual(await status.json(), { mode: "github" });
+  assert.equal((await request("/api/admin-git/user")).status, 401);
 });
 
 test("page words come from the editor's content files", async () => {

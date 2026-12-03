@@ -7,9 +7,23 @@
     <title>SOS website editor</title>
     <link rel="icon" href="/favicon.svg" />
     <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+    <link rel="stylesheet" href="/admin/sign-in.css" />
   </head>
   <body>
     <!-- Decap CMS: edits the files in content/ and saves them to GitHub. Guide: docs/ADMIN-GUIDE.md -->
+    <main class="editor-entry" id="editor-entry">
+      <section class="editor-sign-in" aria-labelledby="editor-title">
+        <p class="editor-name">Students Organize For Syria</p>
+        <h1 id="editor-title">Website editor</h1>
+        <form id="editor-password-form" method="post" hidden>
+          <label for="editor-password">Editor password</label>
+          <input id="editor-password" type="password" maxlength="512" autocomplete="current-password" required />
+          <button type="submit">Sign in <span aria-hidden="true">↗</span></button>
+        </form>
+        <p id="editor-status" role="status" aria-live="polite">Loading the editor…</p>
+        <a href="/">Back to the website</a>
+      </section>
+    </main>
     <script src="/admin/session.js"></script>
     <script>
       window.CMS_MANUAL_INIT = true;
@@ -28,10 +42,7 @@
         };
       })();
     </script>
-    <script src="https://unpkg.com/decap-cms@3.16.3/dist/decap-cms.js"></script>
-    <script>
-      // Sign in through this site's own /api/admin-auth (see app/lib/admin-auth.ts).
-      window.CMS.init({ config: { display_url: window.location.origin, backend: { base_url: window.location.origin } } });
-    </script>
+    <script id="editor-bootstrap" src="/admin/editor.js" data-cms-src="https://unpkg.com/decap-cms@3.16.3/dist/decap-cms.js"></script>
+    <noscript>Enable JavaScript to use the SOS website editor.</noscript>
   </body>
 </html>

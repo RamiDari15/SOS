@@ -1,11 +1,11 @@
 # How to update the SOS website
 
-**A step-by-step guide for the people who look after the Students Organize For Syria website.** You do not need to know anything about code. The editor lets approved editors change page text, pictures, buttons, links, site colours, form wording and choices, homepage section order, and printable toolkit templates. You can add extra sections and create pages. Each editor signs in with their own GitHub account; the site editor cannot write to other repositories.
+**A step-by-step guide for the people who look after the Students Organize For Syria website.** You do not need to know anything about code. The editor lets approved editors change page text, pictures, buttons, links, site colours, form wording and choices, homepage section order, and printable toolkit templates. You can add extra sections and create pages. With password sign-in enabled, no editor needs an email address, GitHub account, or invitation.
 
 > **The short version**
 >
 > 1. Open the [SOS website editor](https://sos-kappa-one.vercel.app/admin/).
-> 2. Click **Login with GitHub**, then use the GitHub account you were invited with.
+> 2. Enter the editor password from the site owner and click **Sign in**.
 > 3. On the left, pick one of the four groups: **Pages** · **Header, menu, footer, colours & forms** · **New pages** · **Lists**. Open the page you want.
 > 4. Change the words, pictures or links.
 > 5. Click **Publish**, then **Publish now**.
@@ -32,15 +32,13 @@ Contents
 
 ## 1. Signing in
 
-1. Accept the one-time GitHub invitation to the SOS repository. If you were not invited yet, give the site owner your GitHub username. You do not need to share your password.
-2. Open the [SOS website editor](https://sos-kappa-one.vercel.app/admin/) on a computer and click **Login with GitHub**.
-3. In the popup, sign in with the account you were invited with. On your first visit, authorize **SOS Repository Editor**. Do not authorize the older **SOS Website Editor** OAuth app or any prompt for broad `repo` access.
-4. The popup closes and the editing menu opens. You do not need to install the GitHub App on your own account or repositories.
+1. Open the [SOS website editor](https://sos-kappa-one.vercel.app/admin/).
+2. Enter the editor password provided by the site owner and click **Sign in**. The editing menu opens right there.
 
 **Good to know**
 
-- If nothing opens, allow popups for the SOS editor and try again.
 - If sign-in expires, log out with the person icon in the upper right, then log in again. Always sign out on a shared computer.
+- If you still see **Login with GitHub**, the owner has not switched on password sign-in yet. Ask them before sharing this guide.
 
 ---
 
@@ -430,11 +428,11 @@ To delete a page, click its **✕** and publish. Remove its menu link too.
 
 ## 12. If something goes wrong
 
-**I clicked Sign in and nothing happened.**
-Your browser blocked the pop-up. Allow pop-ups for the site (icon at the right of the address bar) and try again.
+**"That password didn’t match."**
+Check with the site owner that you have the current editor password. Do not send the password in a screenshot.
 
-**"Your GitHub account needs write access to the SOS repository."**
-Accept your GitHub invitation, then sign out and sign back in with the invited account. If you still cannot sign in, ask the SOS site owner to check your repository access.
+**I can’t upload a picture.**
+Use a JPG, PNG, WebP, GIF or AVIF that is 3 MB or smaller.
 
 **"Sign-in did not work … not set up yet."**
 The one-time setup (section 13) has not been finished. Send the message to the site owner.
@@ -456,21 +454,26 @@ Something in the editor's setup file was changed by mistake. Contact a developer
 
 ### Give someone access
 
-1. Open the SOS repository on GitHub and choose **Settings → Collaborators**. Invite a trusted editor's GitHub username with write access. Repository write access is not limited to the editor's fields, so grant it only to people you trust to manage the site.
-2. Ask the editor to accept the invitation and send them the [editor link](https://sos-kappa-one.vercel.app/admin/). They can use the steps at the top of this guide without a shared password or token.
-3. When someone leaves the team, remove them in **Collaborators**. This also stops their editor session from being able to write to SOS.
+Share the [editor link](https://sos-kappa-one.vercel.app/admin/) and password privately with approved editors after password mode is active. No account invitation is needed. Everyone with the password has the same editing permissions, and publishes appear under the app’s name. If someone should no longer have access, changing the password and redeploying invalidates their existing session.
+
+### Turn on password sign-in
+
+1. Keep the **SOS Repository Editor** GitHub App installed on `RamiDari15/SOS` only. In the GitHub App settings generate a private key for server-side publishing. Store it directly as the sensitive Vercel Production variable `SOS_GITHUB_APP_PRIVATE_KEY`. Do not send the key to editors or commit it.
+2. Set `SOS_GITHUB_APP_ID` and `SOS_GITHUB_INSTALLATION_ID` from the GitHub App settings. Set `SOS_ADMIN_PASSWORD` to the chosen password (at least 16 characters), and `SOS_ADMIN_SESSION_SECRET` to an independent generated secret (at least 32 bytes). Set `SOS_ADMIN_ORIGIN` to the exact HTTPS editor origin with no trailing slash.
+3. Before enabling it, [configure a Vercel Firewall rate limit](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) for **POST** requests to `/api/admin-session` (for example, 5 attempts per IP per minute). Do not apply it to ordinary website requests.
+4. Set `SOS_ADMIN_MODE=password` and redeploy. Verify password sign-in, sign-out, and one approved content publish through the production editor, including its Vercel deployment. If setup is incomplete, leave the flag unset to keep GitHub sign-in working. To roll back, remove the flag and redeploy.
 
 ### Where things live (owner reference)
 
 | What | Where |
 | --- | --- |
 | GitHub App | **SOS Repository Editor**, installed on `RamiDari15/SOS` only with **Contents: Read and write** and **Metadata: Read-only** |
-| Editor connection | Vercel Production: `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `SOS_ADMIN_ORIGIN` |
+| Editor connection | Vercel Production secrets for the GitHub App and password session; see setup above |
 | Form email delivery | `RESEND_API_KEY` and `FORMS_FROM_EMAIL` (or `FORMS_WEBHOOK_URL`, or `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`) |
 | Website address | Vercel → Settings → Domains |
 | See or undo a publish | Vercel → Deployments (each publish appears here; **⋯ → Promote** an older one to roll back) |
 
-The editor currently uses the main `.vercel.app` address. When moving it to a new domain, update the GitHub App callback URL and Vercel's `SOS_ADMIN_ORIGIN` together. Do not use a preview URL for editing.
+The editor currently uses the main `.vercel.app` address. If it moves to a new domain, update `SOS_ADMIN_ORIGIN` and the editor link in this guide. If using GitHub sign-in, update the GitHub App callback URL too.
 
 ---
 
@@ -482,7 +485,7 @@ The editor currently uses the main `.vercel.app` address. When moving it to a ne
   - `fill` swaps `{active}`, `{past}`, `{location}`, `{guide}`, `{legalName}`, `{ein}`, `{email}`.
   - `link`/`linkProps` turn `{label, url}` objects into links (empty = hidden; `https://` = new tab).
   - `str`/`arr` make every field tolerant of being emptied or removed in the editor.
-- **Sign-in:** `app/api/admin-auth/route.ts` and `app/api/admin-auth/callback/route.ts` use the GitHub App OAuth flow with PKCE and the exact production origin. The server narrows the user's token to SOS and checks for write access before handing it to Decap. It never passes the original token or supports a shared password.
+- **Sign-in and publishing:** In password mode, `app/api/admin-session/route.ts` sets a four-hour signed, HTTP-only cookie after verifying the password. `app/api/admin-git/[...path]/route.ts` receives Decap's same-origin requests and uses a server-only installation token scoped to SOS. The gateway verifies the actual commit before updating `main`: only allowlisted JSON content and supported images can be changed, and force pushes are blocked. GitHub OAuth is disabled in password mode.
 - **Uploads:** general media to `public/uploads/`; chapter logos to `public/college-logos/`; donate photos to `public/donate/`.
 - **Still code-only:** fonts and layout CSS (`app/globals.css`, `app/styles/`), which fields each form has and their validation (`app/lib/forms.ts`, `app/api/forms`), chapter redirects (`next.config.ts`).
 - **Editor config:** `public/admin/config.yml` is large; the Pages/site/new-pages collections were generated by a script, but are plain YAML and safe to edit by hand. `public/admin/index.html` relabels the config response as YAML because Decap ignores it otherwise and some hosts serve `.yml` as `application/octet-stream`.

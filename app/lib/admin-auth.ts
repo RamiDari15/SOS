@@ -1,4 +1,6 @@
 /** Decap's GitHub App sign-in. Only the repository-scoped user token reaches the editor. */
+import { passwordMode } from "./admin-session.ts";
+
 const STATE_COOKIE = "sos_admin_app_state";
 const COOKIE_PATH = "/api/admin-auth";
 const CALLBACK_PATH = `${COOKIE_PATH}/callback`;
@@ -49,6 +51,7 @@ function readFlow(request: Request) {
 }
 
 export async function startAdminSignIn(request: Request) {
+  if (passwordMode()) return errorPage("Go to /admin and sign in with the editor password.", 403);
   const config = githubAppConfig();
   if (!config) return errorPage("The editor's SOS-only GitHub sign-in is not configured (GITHUB_APP_CLIENT_ID, GITHUB_APP_CLIENT_SECRET, SOS_ADMIN_ORIGIN).", 503);
   if (new URL(request.url).origin !== config.origin) return errorPage("Open the editor from its production website address.");
@@ -77,6 +80,7 @@ function isGitHubAppUserToken(value: unknown): value is string {
 }
 
 export async function finishAdminSignIn(request: Request) {
+  if (passwordMode()) return errorPage("Go to /admin and sign in with the editor password.", 403);
   const config = githubAppConfig();
   if (!config) return errorPage("The editor's SOS-only GitHub sign-in is not configured.", 503);
   const url = new URL(request.url);

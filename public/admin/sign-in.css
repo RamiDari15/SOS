@@ -1,0 +1,32 @@
+.editor-entry {
+  min-height: 95vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: #edf3eb;
+  color: #172a22;
+  font-family: system-ui, sans-serif;
+}
+.editor-entry [hidden] { display: none; }
+.editor-sign-in {
+  width: min(100%, 28rem);
+  box-sizing: border-box;
+  padding: clamp(1.5rem, 6vw, 3rem);
+  background: #fff;
+  border: 1px solid #c7d7cb;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 3rem #122d2112;
+}
+.editor-name { margin: 0; font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.editor-sign-in h1 { margin: .6rem 0 1.6rem; font-size: clamp(1.8rem, 7vw, 3rem); line-height: 1; letter-spacing: -.045em; }
+.editor-sign-in form { display: grid; gap: .65rem; }
+.editor-sign-in label { font-weight: 650; }
+.editor-sign-in input, .editor-sign-in button { box-sizing: border-box; font: inherit; border-radius: .5rem; padding: .7rem .85rem; }
+.editor-sign-in input { width: 100%; color: #172a22; background: #fff; border: 1px solid #738878; }
+.editor-sign-in button { background: #0b4d37; color: #fff; border: 0; cursor: pointer; font-weight: 750; text-align: left; }
+.editor-sign-in button span { float: right; }
+.editor-sign-in button:disabled { opacity: .65; cursor: wait; }
+.editor-sign-in a { color: #0b4d37; }
+.editor-sign-in :focus-visible { outline: 3px solid #276954; outline-offset: 3px; }
+#editor-status { min-height: 1.5em; }
