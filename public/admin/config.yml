@@ -2387,7 +2387,7 @@ collections:
         - {name: url, label: Goes to (link), widget: string, required: false, hint: 'Pages on this site start with /  (for example /donate). Other websites: paste the full address starting with https://. Leave both boxes empty to hide it.'}
         hint: Drag to reorder. On phones these show in the Menu button.
       - name: menuButton
-        label: Black button at the end of the menu
+        label: Button at the end of the menu (Take action)
         widget: object
         collapsed: false
         required: false
@@ -2960,7 +2960,7 @@ collections:
             widget: list
             collapsed: true
             summary: "{{fields.date}} · {{fields.title}}"
-            hint: "Newest first. The top one is featured on the Newsletter and News pages. Drag to reorder."
+            hint: "Newest first. The top three are featured on the Newsletter page. Drag to reorder."
             fields:
               - { name: date, label: Date, widget: string, hint: "Written the way it should appear, e.g. Dec 10, 2024" }
               - { name: title, label: Title, widget: string }

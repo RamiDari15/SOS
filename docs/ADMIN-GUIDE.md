@@ -1,12 +1,12 @@
 # How to update the SOS website
 
-**A step-by-step guide for the person who looks after the Students Organize For Syria website.** You do not need to know anything about code. Every word, picture, button and link on the site can be changed from a private, password-protected editor. So can the site's colours, the wording and choices on every form, the order of the home page sections, and the printable toolkit templates. You can also add new sections to any page and create brand-new pages.
+**A step-by-step guide for the person who looks after the Students Organize For Syria website.** You do not need to know anything about code. Almost every word, picture, button and link on the site can be changed from a private, password-protected editor (the few exceptions are listed in section 12). So can the site's colours, the wording and choices on every form, the order of the home page sections, and the printable toolkit templates. You can also add new sections to any page and create brand-new pages.
 
 > **The short version**
 >
 > 1. Go to **organize4syria.com/admin** and click **Sign in**.
 > 2. Type the editor password.
-> 3. On the left, pick **Pages**, **Header, menu, footer, colours & forms**, **New pages**, or **Lists**. Open the page you want.
+> 3. On the left, pick one of the four groups: **Pages** · **Header, menu, footer, colours & forms** · **New pages** · **Lists**. Open the page you want.
 > 4. Change the words, pictures or links.
 > 5. Click **Publish**, then **Publish now**.
 > 6. Wait 1 to 3 minutes and reload the website. Your change is live.
@@ -32,8 +32,8 @@ Contents
 
 ## 1. Signing in
 
-1. Open **https://organize4syria.com/admin** in Chrome, Safari, Edge or Firefox on a computer. (A laptop or desktop is easiest. Phones work but are cramped.)
-2. Click **Sign in**.
+1. Open **https://organize4syria.com/admin** in Chrome, Safari, Edge or Firefox on a computer. (A laptop or desktop is easiest. Phones work but are cramped.) If the site owner gave you a different web address (for example one ending in `.vercel.app`), use that address with `/admin` at the end instead.
+2. Click **Sign in**. The button shows a small GitHub logo: ignore it. You do not need a GitHub account, only the editor password.
 
    ![The editor's sign-in screen with a dark Sign in button](admin-guide/01-sign-in-button.jpg)
 
@@ -63,18 +63,20 @@ After signing in you see four groups on the left:
 
 | Group | What is in it |
 | --- | --- |
-| **Pages (words, pictures, buttons)** | One entry for every page of the site: Home, About, Our work, Campaigns, Chapters, Conferences, Media, News, Newsletter, Donate, Get involved, Contact, Toolkits, the printable toolkit templates, and the "Page not found" message. Each holds that page's headings, paragraphs, pictures and buttons, plus **Extra sections** you can add at the bottom. |
+| **Pages (words, pictures, buttons)** | One entry for every page of the site: Home, About, Our work, Campaigns, Chapters, Conferences, Media, News, Newsletter, Donate, Get involved, Contact, Toolkits, the printable toolkit templates, and the "Page not found" message. Each holds that page's headings, paragraphs, pictures and buttons, plus (on most pages) **Extra sections** you can add at the bottom. |
 | **Header, menu, footer, colours & forms** | Three entries for things that appear across the whole site. **Header, menu & footer**: the green bar at the very top, the logo, the main menu, the footer text and links, and what shows up on Google and when the site is shared. **Colours**: the site's eight colours. **Forms (questions and messages)**: the wording, choices and thank-you messages of every form. |
 | **New pages** | Pages you create yourself, built from sections (section 10). |
 | **Lists (chapters, statements, people, settings)** | Repeating items: chapters, official statements, past campaigns, conferences, press articles, board members, founders, the donate-page photo boxes, plus **Site settings** (contact email, Instagram, Facebook, organizing-guide link). |
 
-Click a group, then click the item you want. The editor opens with every field on that page, in the same order they appear on the website, top to bottom.
-
-![The Home page open in the editor](admin-guide/05-home-page-editor.jpg)
-
-**Tip:** each field has a grey name above it, and many have a short hint under them explaining what they do. "(optional)" means you can leave it empty; usually an empty field simply hides that thing on the website.
+For example, **Header, menu, footer, colours & forms** has three entries:
 
 ![The Header, menu, footer, colours & forms group, with its three entries](admin-guide/22-site-group.jpg)
+
+Click a group, then click the item you want. The editor opens with every field on that page, in the same order they appear on the website, top to bottom.
+
+![The Home page open in the editor, with Section order at the top](admin-guide/05-home-page-editor.jpg)
+
+**Tip:** each field has a grey name above it, and many have a short hint under them explaining what they do. "(optional)" means you can leave it empty; usually an empty field simply hides that thing on the website.
 
 ---
 
@@ -87,7 +89,7 @@ Big headings and some paragraphs understand three simple tricks:
 | You type | The website shows |
 | --- | --- |
 | Press **Enter** in the middle of a heading | The heading breaks onto a new line at that spot |
-| `*words in single stars*` | Those words in the site's accent style (for example the green italic second line of "Born from urgency. *Built for what's next.*") |
+| `*words in single stars*` | Those words in the site's accent style (for example the green second line of "Born from urgency. *Built for what's next.*"; on green or dark backgrounds it shows light green) |
 | `**words in double stars**` | Those words in **bold** |
 
 For example, the About page heading is typed as:
@@ -97,7 +99,7 @@ Born from urgency.
 *Built for what’s next.*
 ```
 
-Some fields fill in numbers for you. Where the hint mentions them, you can type:
+Some fields fill in values for you. Where the hint mentions them, you can type:
 
 - `{active}`: the number of active chapters (counted automatically from the chapter list)
 - `{past}`: the number of past chapters
@@ -111,7 +113,7 @@ So "Explore {active} active chapters" shows as "Explore 14 active chapters", and
 
 ## 4. Changing pictures
 
-Picture fields show the current picture with two buttons under it.
+Picture fields show the current picture with two buttons under it:
 
 ![A picture field with "Choose different image" and "Remove image" buttons](admin-guide/06-picture-field.jpg)
 
@@ -119,7 +121,7 @@ Picture fields show the current picture with two buttons under it.
 
 1. Click **Choose different image** (or **Choose an image** if the field is empty).
 2. A window opens with all pictures already uploaded. Either click one you want, then **Choose selected**, or click **Upload** at the top right and pick a file from your computer. After it uploads it is selected for you; click **Choose selected**.
-3. Fill in the **picture description** field next to it (for example "Students holding a banner at a campus rally"). Blind visitors' screen readers read this out, and Google uses it.
+3. Fill in the description box under the picture (its name ends in "description", for example **Picture description** or **Logo description**). Describe what is in the picture (for example "Students holding a banner at a campus rally"). Blind visitors' screen readers read this out, and Google uses it.
 4. Publish (section 7).
 
 **To remove a picture:** click **Remove image**. On most pages the spot then disappears or shows a placeholder.
@@ -136,7 +138,7 @@ Picture fields show the current picture with two buttons under it.
 
 ## 5. Changing buttons and links
 
-Buttons and links have two boxes: **Button text** (the words people see) and **Goes to (link)** (where it takes them).
+Buttons and links have two boxes: **Button text** (the words people see) and **Goes to (link)** (where it takes them):
 
 ![A button with "Button text" and "Goes to (link)" boxes](admin-guide/07-button-field.jpg)
 
@@ -187,7 +189,7 @@ Nothing you type is public until you publish.
 - You can change many fields on one page and publish once.
 - Each page/list is published separately. If you change the Home page and the Chapters list, publish each one.
 - If you leave a page with unsaved changes, the editor asks whether to leave. Click **Cancel** and publish first if you want to keep them.
-- Every publish is saved in a history with the date and time, so any mistake can be undone (section 12).
+- Every publish is saved in a history with the date and time, so the site owner or a developer can bring back an earlier version (section 12). In the editor itself, you undo a change by changing it back and publishing again.
 
 ---
 
@@ -197,7 +199,7 @@ Nothing you type is public until you publish.
 
 | Editor entry | What you can change on that page |
 | --- | --- |
-| **Home page** | 1. Top of the page: the small tags, the big logo, the sentence and green button, the "Explore chapters" link, the big picture and its dark label, the red "Start a chapter" box, the three points in the dark strip and the "Our story" link. 2. The moving text banner. 3. "The movement": the big opening sentence, the picture, heading, paragraphs and link. 4. "Our work": the intro and the three coloured cards (label, heading, text, arrow link). 5. The chapters section heading, text and buttons. (The moving campus cards come from **Lists → Chapters**.) At the very top of this entry, **Section order** lets you reorder or hide sections 2 to 5 (section 10). |
+| **Home page** | 1. Top of the page: the small tags, the big logo, the sentence and green button, the "Explore chapters" link, the big picture and its dark label, the red "Start a chapter" box, the three points in the dark strip and the "Our story" link. 2. The moving text banner. 3. "The movement": the big opening sentence, the picture, heading, paragraphs and link. 4. "Our work": the intro and the three coloured cards (label, heading, text, arrow link). 5. The chapters section heading, text and buttons. (The moving campus cards come from **Lists → Chapters**.) At the very top of this entry, **Section order** lets you reorder or hide the parts numbered 2 to 5 above (how to: section 10). |
 | **About page** | Heading, opening paragraphs, the whole "Our story" timeline (add, remove, reorder entries, each with an optional link), the mission entry, the four value boxes, the people-section headings and the "Meet the founders" button, the closing sentence and button. (People come from **Lists → Current board** and **Lists → Founders**.) |
 | **Our work page** | Heading, intro, the four work areas, the "How the movement works" heading, the three pillars, the bottom note. |
 | **Campaigns page** | Heading, intro, the "active campaign" box (words and button), the archive headings and note. (Campaigns come from **Lists → Past campaigns**.) |
@@ -212,7 +214,7 @@ Nothing you type is public until you publish.
 | **Toolkits page** | Heading, intro, every section name and heading, the steps to start a chapter, the naming rules, the mission statement and short description people copy, the brand kit link and button, the bottom contact box. |
 | **Toolkit printable templates** | The four printable templates (meeting agenda, event checklist, campaign worksheet, semester report): their titles, summaries and every line, checklist item, question and table. Add a template and it gets its own printable page and download (section 10). |
 | **"Page not found" message** | What people see if they follow a broken link. |
-| **Every page except "Page not found"** | **Extra sections at the bottom of this page**: add your own sections (section 10). |
+| **Every page except "Page not found" and the toolkit templates** | **Extra sections at the bottom of this page**: add your own sections (section 10). |
 
 **Header, menu & footer** (in the **Header, menu, footer, colours & forms** group; shows on every page)
 
@@ -224,7 +226,7 @@ Nothing you type is public until you publish.
 
   ![The main menu list](admin-guide/12-main-menu.jpg)
 
-- **Black button at the end of the menu** ("Take action").
+- **Button at the end of the menu** (the green "Take action" button).
 - **Logo in the footer** (use a light-coloured logo, the footer is dark), **footer text** (Enter = new line), **footer links**, the **copyright line** and the small line at the bottom right.
 - **Home page Google title and description**, and the **picture shown when the site is shared** on social media or in a text message (1200 × 630 pixels is best).
 - **Legal name** and **EIN**, shown on the Donate page and in the toolkit.
@@ -240,7 +242,7 @@ Nothing you type is public until you publish.
 | **Past campaigns** | Name, partner or tagline, short description. Order here = order on the site. |
 | **Official statements** | Date, title, one-sentence summary, link. **Keep newest at the top**: the top three are featured on the Newsletter page. |
 | **Donate page photos** | The three "Where your money goes" boxes: heading, caption, photo, photo description. |
-| **Current board** | Name, role, short bio, photo. Shows on About above the founders. While the list is empty, the founders show instead. |
+| **Current board** | Name, role, short bio, photo. Shows on About above the founders. While the list is empty, the founders are shown open; once a board member is added, the founders fold behind the "Meet the founders" button. |
 | **Founders** | Name and short bio. |
 | **Conferences** | Year, city, dates, theme, speakers. Newest first. |
 | **Press coverage** | Publication, headline, link. |
@@ -282,17 +284,20 @@ Good to know:
 **Post a new official statement**
 
 1. Lists → **Official statements** → **Add statement**.
-2. Date (as it should appear, e.g. `Dec 10, 2024`), title, one-sentence summary, link to the post (`https://…`), and where the link goes (Instagram post).
+2. Fill in the date (as it should appear, e.g. `Dec 10, 2024`), title, one-sentence summary and the link to the post (`https://…`). In **Where the link goes**, choose **Instagram post**.
 3. **Drag it to the top of the list.** Publish.
 4. If it is a milestone, you can also add it to the About page timeline (Pages → About page → Timeline entries → Add timeline entry).
 
 **Add a board member**
+
 Lists → **Current board** → **Add board member** → name, role, bio, square photo (optional, only with their permission) → Publish.
 
 **Add or rename a menu link**
-Header, menu & footer → **Main menu** → **Add menu link** (or open an existing one) → text and link (e.g. `/donate`) → drag into position → Publish. Do the same in **Footer links** if it should appear in the footer too.
+
+Header, menu, footer, colours & forms → **Header, menu & footer** → **Main menu** → **Add menu link** (or open an existing one) → text and link (e.g. `/donate`) → drag into position → Publish. Do the same in **Footer links** if it should appear in the footer too.
 
 **Turn on online donations**
+
 When SOS has an online donation page (PayPal, Stripe, Givebutter, Zeffy, etc.):
 
 1. Pages → **Donate page**.
@@ -304,9 +309,11 @@ When SOS has an online donation page (PayPal, Stripe, Givebutter, Zeffy, etc.):
 4. Publish. A green "Give online" button now appears in the giving box, and the "checkout opens soon" note disappears.
 
 **Change the contact email, Instagram or Facebook**
+
 Lists → **Site settings** → change it → Publish. It updates everywhere on the site at once.
 
 **Hide something for now**
+
 Empty the field (or both boxes of a button) and publish. To bring it back, type it in again. For lists, remove the item.
 
 **Edit the About page timeline**
@@ -329,8 +336,8 @@ Pages → About page → **Timeline entries**. Each entry has a year, a place or
 | --- | --- | --- |
 | Main green | Buttons, links and highlighted words | `#36592c` |
 | Green sections: lighter end | The green sections' shading (top left) | `#4f7a3d` |
-| Green sections: darker end | The green sections' shading (bottom right), and the bar at the very top | `#233d1c` |
-| Red | Accent stars, red boxes and red sections | `#8c0011` |
+| Green sections: darker end | The green sections' shading (bottom right), the bar at the very top, and several dark-green sections (Media gallery, Get involved guide box, toolkit mission box) | `#233d1c` |
+| Red | The small ✦ star symbols, red boxes and red sections (not the `*starred*` words, which use Main green) | `#8c0011` |
 | Black | Text, dark sections and the footer | `#1b1c1a` |
 | Page background | The off-white background of every page | `#f3f0ea` |
 | Second background | The warm beige used for alternate sections | `#e4ddcc` |
@@ -340,13 +347,13 @@ To undo, type the original code back in and publish. Keep text readable: the pag
 
 ### Change the wording on the forms
 
-**Header, menu, footer, colours & forms → Forms (questions and messages).** There is one part for each form: Contact, "Join a chapter", "Start a chapter", Newsletter sign-up and Donate. A last part, **Messages while sending**, covers the messages everyone sees ("Sending…", "Please check the highlighted fields", and so on).
+**Header, menu, footer, colours & forms → Forms (questions and messages).** There is one part for each form: Contact, "Join a chapter", "Start a chapter", Newsletter sign-up and Donate. A last part, **Messages while sending**, covers the messages everyone sees ("Sending…", "Please fix the highlighted fields", and so on).
 
 ![The Forms entry with one part per form](admin-guide/17-form-wording.jpg)
 
 Open a form with its **›** arrow. For each form you can change:
 
-- the small label and number at the top of the form box;
+- the small label at the top and the small text at the top right of the form box;
 - each question's label and the grey example text inside the box (for example "e.g. UCLA");
 - the send button;
 - the thank-you heading and text people see after sending, and the "send another" button;
@@ -354,10 +361,10 @@ Open a form with its **›** arrow. For each form you can change:
 
 **Choices** in drop-down lists are editable too:
 
-- **Contact form → Topic choices:** the choices in "What is this about?". Add, remove, rename or reorder them. The **Shortcut** is a short word used in links: `/contact?topic=press` opens the form with that topic already picked. Leave it as it is unless you also change the links that use it.
-- **"Join a chapter" form → Role choices:** the choices in "How do you want to help?".
+- **Contact form → Topic choices:** the choices in "What can we help with?". Add, remove, rename or reorder them. The **Shortcut** is a short word used in links: `/contact?topic=press` opens the form with that topic already picked. Leave it as it is unless you also change the links that use it.
+- **"Join a chapter" form → Role choices:** the choices in "How would you like to participate?".
 
-Some texts fill in values for you, for example `{firstName}` in the newsletter thank-you heading, `{amount}` on the donate button and `{email}` in the small print. Keep the curly brackets exactly as they are.
+Some fields fill in values for you, for example `{firstName}` in the newsletter thank-you heading, `{amount}` on the donate button and `{email}` in the small print. Keep the curly brackets exactly as they are.
 
 What stays fixed: *which* questions each form asks (name, email and so on), which ones are required, and where the messages are sent. These need a developer, because the delivery system depends on them.
 
@@ -368,12 +375,12 @@ What stays fixed: *which* questions each form asks (name, email and so on), whic
 ![The Section order list on the Home page](admin-guide/18-section-order.jpg)
 
 - Drag sections by the **═** handle to change their order. The section numbers on the page ("01", "02"…) update by themselves.
-- Click **✕** to hide a section. To bring it back, click **Add section** and choose it.
-- The top of the page (logo, photo and buttons) always stays first. Your **Extra sections** always show; put "My extra sections" in the list to choose where they go.
+- Click **✕** to hide a section. To bring it back, click **Add section** and choose it. Keep at least one section in the list: if the list is empty, all sections show.
+- The top of the page (logo, photo and buttons) always stays first. Your **Extra sections** (section below) cannot be hidden this way: if "My extra sections" is not in the list, they show at the very bottom of the page. Put "My extra sections" in the list to choose where they go.
 
 ### Add a new section to any page
 
-Every page (except "Page not found") ends with **Extra sections at the bottom of this page**. Click **Add section** and choose a kind:
+Every page (except "Page not found" and the toolkit templates) ends with **Extra sections at the bottom of this page**. Click **Add section** and choose a kind:
 
 ![The Add section menu showing the kinds of section](admin-guide/19-add-section.jpg)
 
@@ -390,20 +397,22 @@ Every kind has a **Background colour** choice (cream, darker cream, green, red o
 
 ### Edit or add a printable toolkit template
 
-**Pages → Toolkit printable templates.** Each template has a title, a short name, a one-sentence summary, a page address and a list of **Sections**. Each section has a heading, an optional note and a **Kind of section**:
+**Pages → Toolkit printable templates.** You see the list of templates:
 
 ![The toolkit templates list](admin-guide/20-toolkit-templates.jpg)
+
+Open one with its **›** arrow. Each template has a title, a short name, a one-sentence summary, a page address and a list of **Sections**. Each section has a heading, an optional note and a **Kind of section**:
 
 - **Fill-in lines:** each line becomes "Label: ________".
 - **Checklist:** each line becomes a tick box.
 - **Questions with space to write:** each line becomes a question with room for the answer.
 - **Table:** type the column names and choose how many empty rows to print.
 
-The printable page and the **Download .md** file update automatically from these words. A new template appears on the Toolkits page with its own printable page at `/toolkits/<page address>`. Do not change the page address of an existing template, because old links would stop working.
+The printable page and its **Download .md** button (a plain-text copy people can edit) update automatically from these words. A new template appears on the Toolkits page with its own printable page at `/toolkits/<page address>`. Do not change the page address of an existing template, because old links would stop working.
 
 ### Create a brand-new page
 
-**New pages → New pages → Add page.**
+Click **New pages** in the list on the left, then the **New pages** entry (the group and the entry have the same name), then **Add page** at the top right. Click the **›** arrow on the new item to open it.
 
 ![A new page being made, with the Add section menu open](admin-guide/21-new-page.jpg)
 
